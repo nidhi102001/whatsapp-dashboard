@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UrbanYog WhatsApp dashboard</title>
+<meta name="robots" content="noindex">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-anthropic-serif:Georgia,"Times New Roman",serif;
+  --color-bg:#faf9f5;--color-panel:#ffffff;--color-fg:#1f1e1d;--color-fg-muted:#6b6862;--color-border-line:#e6e3da;
+  --color-ok:#2e7d4f;--color-bad:#b3412e;--chart-1:#2f6f8f;
+  --cds-chart-grid:#ece9e1;--cds-text-secondary:#6b6862;--cds-surface-popover:#ffffff;--cds-border:#dedad0;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.08);
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;
+  --cds-pad-sm:6px;--cds-pad-md:10px;--cds-pad-lg:16px;--cds-radius:10px;
+  --cds-font-size-title:28px;--cds-font-size-heading:17px;--cds-font-size-body:15px;--cds-font-size-caption:13px;--cds-font-weight-medium:600;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --color-bg:#1c1b19;--color-panel:#262522;--color-fg:#f0eee8;--color-fg-muted:#a8a49b;--color-border-line:#3a3834;
+  --color-ok:#6cc38f;--color-bad:#ef8a76;--chart-1:#6fb3d6;
+  --cds-chart-grid:#34322e;--cds-text-secondary:#a8a49b;--cds-surface-popover:#2d2c28;--cds-border:#45423d;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.4);
+  color-scheme:dark;
+}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 48px}
+.dash-select{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:5px 8px;max-width:100%}
+.dash-skeleton{animation:uy-pulse 1.4s ease-in-out infinite}
+@keyframes uy-pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion: reduce){.dash-skeleton{animation:none}}
+.uy-fresh{margin:var(--cds-gap-sm) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.uy-fresh.is-stale{color:var(--color-bad)}
+
+.uy{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.uy h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15;margin:0}
+.uy h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.uy-eyebrow{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);letter-spacing:.04em;text-transform:uppercase}
+.uy-lede{margin:var(--cds-gap-sm) 0 0;color:var(--color-fg-muted);max-width:72ch;line-height:1.5}
+.uy-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.uy-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 var(--cds-gap-md);line-height:1.45}
+.uy-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.uy-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg)}
+.uy-field{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);min-width:0}
+.uy-field input[type=date]{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:5px 8px}
+.uy-custom{display:flex;gap:var(--cds-gap-sm);align-items:flex-end;flex-wrap:wrap}
+.uy-range{margin:0 0 0 auto;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-align:right;line-height:1.45}
+.uy-range b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.uy-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-panel);align-self:flex-start}
+.uy-tab{font:inherit;font-size:var(--cds-font-size-body);border:0;background:transparent;color:var(--color-fg-muted);padding:8px 22px;border-radius:999px;cursor:pointer}
+.uy-tab.is-on{background:var(--color-fg);color:var(--color-bg)}
+.uy-tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.uy-panel{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.uy-panel[hidden]{display:none}
+.uy-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.uy-kpi-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.uy-kpi-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0 2px;display:block;min-height:1.2em;line-height:1.2}
+.uy-chg{display:inline-block;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.uy-chg.is-good{color:var(--color-ok);border-color:currentColor}
+.uy-chg.is-bad{color:var(--color-bad);border-color:currentColor}
+.uy-kpi-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0;font-variant-numeric:tabular-nums;line-height:1.45}
+.uy-slots{display:flex;flex-direction:column;gap:6px;min-height:120px}
+.uy-slot{display:grid;grid-template-columns:minmax(84px,120px) minmax(60px,1fr) auto;gap:var(--cds-gap-md);align-items:center;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.uy-slot-label{color:var(--color-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uy-slot-track{position:relative;height:18px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden}
+.uy-slot-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.uy-slot-val{color:var(--color-fg-muted);white-space:nowrap;text-align:right}
+.uy-slot-val b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.uy-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--cds-gap-md)}
+.uy-chart{position:relative;min-height:220px}
+.uy-chart svg{display:block;width:100%}
+.uy-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.uy-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2;line-height:1.5}
+.uy-tip b{display:block}
+.uy-scroll{overflow:auto;max-height:480px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.uy-t{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.uy-t th{position:sticky;top:0;background:var(--color-panel);text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:var(--cds-pad-sm) var(--cds-pad-md);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.uy-t td{padding:var(--cds-pad-sm) var(--cds-pad-md);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.uy-t tr:last-child td{border-bottom:0}
+.uy-t .n{text-align:right;white-space:nowrap}
+.uy-t .w{min-width:180px;max-width:300px;overflow-wrap:anywhere}
+.uy-t .grp td{background:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
+.uy-t .sub{display:block;color:var(--color-fg-muted);font-size:11px}
+.uy h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 0}
+.uy-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--cds-gap-md)}
+.uy-cat{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);background:var(--color-bg);min-height:150px;display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.uy-cat-name{margin:0;font-size:var(--cds-font-size-caption);letter-spacing:.04em;text-transform:uppercase;color:var(--color-fg-muted)}
+.uy-cat-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--cds-gap-md)}
+.uy-cat-k{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.uy-cat-v{margin:2px 0 0;font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.15;font-weight:400}
+.uy-cat-s{margin:2px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.uy-cat-foot{margin:auto 0 0;padding-top:var(--cds-gap-sm);border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.uy-tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:var(--cds-gap-md)}
+.uy-top{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);background:var(--color-bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.uy-top-rank{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.uy-top-name{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);overflow-wrap:anywhere}
+.uy-chip{align-self:flex-start;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.uy-top-v{margin:var(--cds-gap-xs) 0 0;font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.15;font-variant-numeric:tabular-nums}
+.uy-top-s{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.uy-muted{color:var(--color-fg-muted)}
+.uy-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-md) 0;margin:0}
+.uy-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.uy-foot summary{cursor:pointer}
+.uy-foot ul{padding-left:1.2em;line-height:1.6}
+@media (max-width:560px){.uy-range{margin:0;text-align:left}.uy-slot{grid-template-columns:minmax(70px,90px) minmax(40px,1fr);}.uy-slot-val{grid-column:1 / -1;text-align:left}}
+@media print{.uy-tabs,.uy-filters select,.uy-custom{display:none}.uy-panel{break-before:page}.uy-scroll{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="uy">
+  <header id="top">
+    <p class="uy-eyebrow">UrbanYog · KwikEngage · Made by Nidhi Agrawal</p>
+    <h1>WhatsApp automation dashboard</h1>
+    <p class="uy-lede">From <b data-draw="range">—</b>, campaigns brought in <b class="dash-skeleton" data-draw="v" data-source="c_kpi" data-field="sales" data-row="0" data-fmt="inr">—</b> and flows brought in <b class="dash-skeleton" data-draw="v" data-source="f_kpi" data-field="sales" data-row="0" data-fmt="inr">—</b> in sales.</p>
+    <p class="uy-fresh" data-draw="fresh">Loading data…</p>
+  </header>
+
+  <div class="uy-filters" id="filters">
+    <label class="uy-field">Dates
+      <select class="dash-select" id="f-preset" aria-label="Date range">
+        <option value="this_week">This week</option>
+        <option value="last_week">Last week</option>
+        <option value="last_7">Last 7 days</option>
+        <option value="this_month">This month</option>
+        <option value="last_month">Last month</option>
+        <option value="last_30">Last 30 days</option>
+        <option value="all">All data</option>
+        <option value="custom">Custom dates</option>
+      </select>
+    </label>
+    <div class="uy-custom" id="custom-dates" hidden>
+      <label class="uy-field">From <input type="date" id="f-start" min="2025-01-01" max="2030-12-31" aria-label="From date"></label>
+      <label class="uy-field">To <input type="date" id="f-end" min="2025-01-01" max="2030-12-31" aria-label="To date"></label>
+    </div>
+    <label class="uy-field">Category
+      <select class="dash-select" id="f-cat" aria-label="Category">
+        <option value="">All categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Beauty">Beauty</option>
+        <option value="Sitewide">Sitewide</option>
+        <option value="Order updates">Order updates</option>
+      </select>
+    </label>
+    <label class="uy-field">Product
+      <select class="dash-select" id="f-product" data-draw="product-select" aria-label="Product"></select>
+    </label>
+    <p class="uy-range">Changes are against <b data-draw="cmp">—</b></p>
+  </div>
+
+  <div class="uy-tabs" role="tablist" aria-label="Campaigns or flows">
+    <button type="button" class="uy-tab is-on" role="tab" id="tab-campaigns" aria-selected="true" aria-controls="campaigns" data-tab="campaigns">Campaigns</button>
+    <button type="button" class="uy-tab" role="tab" id="tab-flows" aria-selected="false" aria-controls="flows" data-tab="flows">Flows</button>
+  </div>
+
+  <!-- ===================== CAMPAIGNS ===================== -->
+  <section class="uy-panel" id="campaigns" role="tabpanel" aria-labelledby="tab-campaigns">
+    <div class="uy-kpis" id="c-kpis">
+      <div class="uy-card" id="c-kpi-sales">
+        <p class="uy-kpi-label">Campaign sales</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="c_kpi" data-field="sales" data-row="0" data-fmt="inr">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="c_kpi" data-field="sales_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub">WhatsApp cost <span data-draw="v" data-source="c_kpi" data-field="cost" data-row="0" data-fmt="inr">—</span></p>
+      </div>
+      <div class="uy-card" id="c-kpi-orders">
+        <p class="uy-kpi-label">Orders</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="c_kpi" data-field="orders" data-row="0" data-fmt="n">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="c_kpi" data-field="orders_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub"><span data-draw="v" data-source="c_kpi" data-field="conv" data-row="0" data-fmt="dec">—</span> orders per 1,000 messages</p>
+      </div>
+      <div class="uy-card" id="c-kpi-roas">
+        <p class="uy-kpi-label">Return on spend (ROAS)</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="c_kpi" data-field="roas" data-row="0" data-fmt="x">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="c_kpi" data-field="roas_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub">Sales for every ₹1 spent on messages</p>
+      </div>
+      <div class="uy-card" id="c-kpi-count">
+        <p class="uy-kpi-label">Campaigns sent</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="c_kpi" data-field="count" data-row="0" data-fmt="n">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="c_kpi" data-field="count_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub"><span data-draw="v" data-source="c_kpi" data-field="sent" data-row="0" data-fmt="n">—</span> messages · <span data-draw="v" data-source="c_kpi" data-field="ctr" data-row="0" data-fmt="pct">—</span> clicked</p>
+      </div>
+    </div>
+
+    <div class="uy-card" id="c-time">
+      <h2>Best time to send campaigns</h2>
+      <p class="uy-note">From campaigns sent in the picked dates. The best time is the send hour (IST) that brought the most orders; the best day is the weekday that did.</p>
+      <div class="uy-cats">
+        <div class="uy-cat dash-skeleton" data-draw="cat-pick" data-source="c_cat" data-cat="Electronics"></div>
+        <div class="uy-cat dash-skeleton" data-draw="cat-pick" data-source="c_cat" data-cat="Beauty"></div>
+      </div>
+      <h3>By product</h3>
+      <p class="uy-note">Pick a category or product above to narrow this table.</p>
+      <div class="uy-scroll">
+        <table class="uy-t">
+          <thead><tr><th>Product</th><th>Best time to send</th><th>Best day</th><th class="n">Orders</th><th class="n">Campaigns</th><th class="n">Orders per 1,000 messages</th></tr></thead>
+          <tbody data-draw="pb-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="uy-two">
+      <div class="uy-card" id="c-daily-card">
+        <h2>Campaign sales by day</h2>
+        <p class="uy-note">Sales credited to each campaign, on the day it was sent</p>
+        <div class="uy-chart dash-skeleton" id="c-daily" data-draw="daily" data-source="c_daily"></div>
+      </div>
+      <div class="uy-card" id="c-prod-card">
+        <h2>Campaign sales by product</h2>
+        <p class="uy-note">With return on spend for each product</p>
+        <div class="uy-slots dash-skeleton" id="c-prod" data-draw="prodbars" data-source="c_prod"></div>
+      </div>
+    </div>
+
+    <div class="uy-card" id="c-list-card">
+      <h2>Every campaign in these dates</h2>
+      <p class="uy-note">Newest first</p>
+      <div class="uy-scroll">
+        <table class="uy-t">
+          <thead><tr><th>Sent</th><th>Campaign</th><th>Product</th><th class="n">Messages</th><th class="n">Clicks</th><th class="n">Orders</th><th class="n">Sales</th><th class="n">ROAS</th></tr></thead>
+          <tbody data-draw="c-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FLOWS ===================== -->
+  <section class="uy-panel" id="flows" role="tabpanel" aria-labelledby="tab-flows" hidden>
+    <div class="uy-kpis" id="f-kpis">
+      <div class="uy-card" id="f-kpi-sales">
+        <p class="uy-kpi-label">Flow sales</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="f_kpi" data-field="sales" data-row="0" data-fmt="inr">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="f_kpi" data-field="sales_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub">WhatsApp cost <span data-draw="v" data-source="f_kpi" data-field="cost" data-row="0" data-fmt="inr">—</span></p>
+      </div>
+      <div class="uy-card" id="f-kpi-orders">
+        <p class="uy-kpi-label">Orders</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="f_kpi" data-field="orders" data-row="0" data-fmt="n">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="f_kpi" data-field="orders_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub"><span data-draw="v" data-source="f_kpi" data-field="conv" data-row="0" data-fmt="dec">—</span> orders per 1,000 messages</p>
+      </div>
+      <div class="uy-card" id="f-kpi-roas">
+        <p class="uy-kpi-label">Return on spend (ROAS)</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="f_kpi" data-field="roas" data-row="0" data-fmt="x">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="f_kpi" data-field="roas_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub">Sales for every ₹1 spent on messages</p>
+      </div>
+      <div class="uy-card" id="f-kpi-sent">
+        <p class="uy-kpi-label">Flow messages sent</p>
+        <span class="uy-kpi-val dash-skeleton" data-draw="v" data-source="f_kpi" data-field="sent" data-row="0" data-fmt="n">—</span>
+        <span class="uy-chg" data-draw="chg" data-source="f_kpi" data-field="sent_chg" data-row="0">—</span>
+        <p class="uy-kpi-sub"><span data-draw="v" data-source="f_kpi" data-field="ctr" data-row="0" data-fmt="pct">—</span> clicked · <span data-draw="v" data-source="f_kpi" data-field="live" data-row="0" data-fmt="n">—</span> flows live now</p>
+      </div>
+    </div>
+
+    <div class="uy-card" id="f-top">
+      <h2>Top 3 flows</h2>
+      <p class="uy-note">The flows that brought the most orders in the picked dates.</p>
+      <div class="uy-tops" data-draw="top-flows" data-source="f_list"></div>
+    </div>
+
+    <div class="uy-two">
+      <div class="uy-card" id="f-daily-card">
+        <h2>Flow sales by day</h2>
+        <p class="uy-note">Sales KwikEngage credits to flows each day</p>
+        <div class="uy-chart dash-skeleton" id="f-daily" data-draw="daily" data-source="f_daily"></div>
+      </div>
+      <div class="uy-card" id="f-prod-card">
+        <h2>Flow sales by product</h2>
+        <p class="uy-note">With return on spend for each product</p>
+        <div class="uy-slots dash-skeleton" id="f-prod" data-draw="prodbars" data-source="f_prod"></div>
+      </div>
+    </div>
+
+    <div class="uy-card" id="f-list-card">
+      <h2>All flows, ranked by orders</h2>
+      <p class="uy-note">Flows that sent messages in the picked dates. Checkout flows are left out because KwikEngage reports no numbers for them.</p>
+      <div class="uy-scroll">
+        <table class="uy-t">
+          <thead><tr><th class="n">#</th><th>Flow</th><th>Product</th><th class="n">Messages</th><th class="n">Orders</th><th class="n">Orders per 1,000</th><th class="n">Sales</th><th class="n">ROAS</th></tr></thead>
+          <tbody data-draw="f-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <details class="uy-foot" id="definitions">
+    <summary>How these numbers work</summary>
+    <ul>
+      <li>All numbers come from KwikEngage. They refresh at about 1 PM and 9 PM every day, when the Mac that runs the update is awake. The line under the title says when they last did.</li>
+      <li>Sales and orders are what KwikEngage credits to WhatsApp, including its Smart Retry resends. A campaign's sales count on the day it was sent.</li>
+      <li>ROAS is sales divided by WhatsApp message cost. Orders per 1,000 messages is orders ÷ messages sent × 1,000.</li>
+      <li>Changes compare the picked dates with the same number of days just before them. Data starts on the 1st of the month two months ago, so the oldest dates have nothing to compare with.</li>
+      <li>Categories follow urbanyog.com. Electronics: 7-in-1 trimmer, FHR, DualHead, FuzzOff, Callus remover, Roll-on wax heater, Electric bath brush. Beauty: BFW, BBW (both sizes), HRS, wax strips, wax powder, nose strips, acne pimple patch, gel moisturisers, body lotions, sunscreen, foot care. Sitewide: all-product campaigns and flows (Pay Day, Black Friday, 999 offers).</li>
+      <li>Best time and best day count orders, so a time you send at often can win just by volume. Orders per 1,000 messages shows how well that product converts overall.</li>
+      <li>Flows run around the clock, so they are ranked by the orders they bring rather than by time. MakeMeeBold is not included.</li>
+    </ul>
+  </details>
+</div>
+</div>
+
+<script>
+/* Loader: reads the CSV files next to this page, keeps the filters in the link, and redraws. */
+window.dash = (() => {
+  const FILES = { campaigns: 'data/campaigns.csv', flows: 'data/flows.csv', flow_daily: 'data/flow_daily.csv' };
+  const DEFAULTS = { preset: 'last_30', cat: '', product: '', start: '', end: '' };
+  const sources = {}; const calcs = {}; const draws = {}; let cache = {};
+  Object.keys(FILES).forEach((id) => { sources[id] = { status: 'loading', data: [] }; });
+  let params = (() => { const q = new URLSearchParams(location.search); const p = { ...DEFAULTS }; Object.keys(DEFAULTS).forEach((k) => { if (q.has(k)) p[k] = q.get(k); }); return p; })();
+  const saveParams = () => { const q = new URLSearchParams(); Object.entries(params).forEach(([k, v]) => { if (v && v !== DEFAULTS[k]) q.set(k, v); }); const s = q.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); };
+  function data(id) {
+    if (sources[id]) return sources[id];
+    const c = calcs[id];
+    if (!c) return { status: 'missing', data: [] };
+    if (cache[id]) return cache[id];
+    const ins = c.inputs.map(data);
+    const bad = ins.find((d) => d.status !== 'ok');
+    if (bad) return { status: bad.status, data: null, message: bad.message };
+    try { cache[id] = { status: 'ok', data: c.fn(...ins.map((d) => d.data)) }; } catch (e) { console.error(id, e); cache[id] = { status: 'error', data: null, message: String(e) }; }
+    return cache[id];
+  }
+  function render() {
+    cache = {};
+    Object.entries(draws).forEach(([name, fn]) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error(name, e); } }));
+  }
+  let raf = 0; const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
+  async function start() {
+    render();
+    const v = '?v=' + Date.now();
+    await Promise.all(Object.entries(FILES).map(async ([id, f]) => {
+      try { sources[id] = { status: 'ok', data: await d3.csv(f + v) }; } catch (e) { sources[id] = { status: 'error', data: [], message: String(e) }; }
+    }));
+    try { sources.updated = { status: 'ok', data: await d3.json('data/updated.json' + v) }; } catch (e) { sources.updated = { status: 'error', data: null }; }
+    render();
+    let w = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; redraw(); } });
+  }
+  return {
+    data, start,
+    calc: (id, o) => { calcs[id] = o; },
+    draw: (name, fn) => { draws[name] = fn; },
+    params: () => ({ ...params }),
+    setParams: (o) => { Object.entries(o).forEach(([k, v]) => { params[k] = v == null ? (DEFAULTS[k] ?? '') : v; }); saveParams(); redraw(); },
+    resetParams: () => { params = { ...DEFAULTS }; saveParams(); redraw(); },
+    setLink: (name) => history.replaceState(null, '', location.pathname + location.search + '#' + name),
+    colors: ['var(--chart-1)'],
+  };
+})();
+</script>
+
+<script>
+/* Shared helpers: dates, filters, sums, formats. */
+window.UY = (() => {
+  const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const add = (d, k) => new Date(Date.parse(d + 'T00:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+  const days = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5) + 1;
+  const monthStart = (d) => d.slice(0, 8) + '01';
+  const prevMonth = (ms) => { const [y, m] = ms.split('-').map(Number); return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 10); };
+  const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const minDate = (...lists) => { let m = ''; lists.forEach((l) => (l || []).forEach((r) => { if (r.date && (!m || r.date < m)) m = r.date; })); return m || '2026-10-01'; };
+
+  function range(p, dataStart) {
+    const t = today();
+    const dow = (new Date(t + 'T00:00:00Z').getUTCDay() + 6) % 7;
+    const ms = monthStart(t);
+    let s, e, ps, pe;
+    switch (p.preset) {
+      case 'this_week': s = add(t, -dow); e = t; ps = add(s, -7); pe = add(e, -7); break;
+      case 'last_week': s = add(t, -dow - 7); e = add(s, 6); ps = add(s, -7); pe = add(e, -7); break;
+      case 'last_7': s = add(t, -6); e = t; ps = add(s, -7); pe = add(s, -1); break;
+      case 'this_month': { s = ms; e = t; ps = prevMonth(ms); const cap = add(ms, -1); pe = add(ps, days(s, e) - 1); if (pe > cap) pe = cap; break; }
+      case 'last_month': s = prevMonth(ms); e = add(ms, -1); ps = prevMonth(s); pe = add(s, -1); break;
+      case 'all': s = dataStart; e = t; ps = null; pe = null; break;
+      case 'custom':
+        if (isDate(p.start) && isDate(p.end) && p.start <= p.end) { s = p.start; e = p.end; const len = days(s, e); ps = add(s, -len); pe = add(s, -1); break; }
+      // falls through to last 30 days when custom dates are missing
+      default: s = add(t, -29); e = t; ps = add(s, -30); pe = add(s, -1);
+    }
+    if (ps && dataStart && ps < dataStart) { ps = null; pe = null; }
+    return { s, e, ps, pe };
+  }
+  const match = (r, p) => r.category !== 'MakeMeeBold' && (!p.cat || r.category === p.cat) && (!p.product || r.product === p.product);
+  const inRange = (r, s, e) => r.date >= s && r.date <= e;
+  function sum(rows) {
+    const o = { count: rows.length, sent: 0, clicked: 0, orders: 0, sales: 0, cost: 0 };
+    rows.forEach((r) => { o.sent += n(r.sent); o.clicked += n(r.clicked); o.orders += n(r.orders); o.sales += n(r.sales); o.cost += n(r.cost); });
+    return o;
+  }
+  const chg = (a, b) => (b && b > 0 ? r1(((a - b) / b) * 100) : null);
+  function kpi(cur, prev) {
+    const roas = (x) => (x.cost > 0 ? r2(x.sales / x.cost) : 0);
+    const o = {
+      sales: cur.sales, orders: cur.orders, cost: cur.cost, sent: cur.sent, count: cur.count, clicked: cur.clicked,
+      roas: roas(cur), conv: cur.sent ? r2((cur.orders / cur.sent) * 1000) : 0, ctr: cur.sent ? r1((cur.clicked / cur.sent) * 100) : 0,
+      sales_chg: null, orders_chg: null, roas_chg: null, count_chg: null, sent_chg: null,
+    };
+    if (prev) {
+      o.sales_chg = chg(cur.sales, prev.sales); o.orders_chg = chg(cur.orders, prev.orders);
+      o.roas_chg = chg(roas(cur), roas(prev)); o.count_chg = chg(cur.count, prev.count); o.sent_chg = chg(cur.sent, prev.sent);
+    }
+    return o;
+  }
+  const h12 = (h) => ({ h: (h % 12) || 12, ap: h < 12 || h === 24 ? 'AM' : 'PM' });
+  const slotLabel = (h) => { const a = h12(h), b = h12((h + 1) % 24 === 0 ? 24 : h + 1); return a.ap === b.ap ? a.h + '–' + b.h + ' ' + b.ap : a.h + ' ' + a.ap + '–' + b.h + ' ' + b.ap; };
+  const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const wdOf = (d) => (new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7;
+  // Group rows into slots and tag the one with most orders and the one with best orders per 1,000 sent.
+  function slots(rows, keyOf, labelOf, countOf, minCount) {
+    const m = new Map();
+    rows.forEach((r) => {
+      const k = keyOf(r);
+      const g = m.get(k) || { key: k, slot: labelOf(k), count: 0, sent: 0, orders: 0, sales: 0, cost: 0, _c: new Set() };
+      g._c.add(countOf(r)); g.sent += n(r.sent); g.orders += n(r.orders); g.sales += n(r.sales); g.cost += n(r.cost);
+      m.set(k, g);
+    });
+    const out = [...m.values()].sort((a, b) => a.key - b.key).map((g) => ({ key: g.key, slot: g.slot, count: g._c.size, sent: g.sent, orders: g.orders, sales: g.sales, conv: g.sent ? r2((g.orders / g.sent) * 1000) : 0, tag: '' }));
+    let most = null, best = null;
+    out.forEach((g) => { if (g.orders > 0 && (!most || g.orders > most.orders || (g.orders === most.orders && g.conv > most.conv))) most = g; });
+    const pool = out.filter((g) => g.orders > 0 && g.count >= minCount);
+    pool.forEach((g) => { if (!best || g.conv > best.conv || (g.conv === best.conv && g.orders > best.orders)) best = g; });
+    if (most) most.tag = 'most';
+    if (best) best.tag = best.tag ? 'most best' : 'best';
+    return { rows: out, most, best };
+  }
+  // Best send hour and weekday for a set of campaigns: the slot with the most orders (ties: better rate).
+  function bestOf(rows) {
+    const t = sum(rows);
+    const h = slots(rows, (c) => n(c.hour), slotLabel, (c) => c.campaign, 1).most;
+    const d = slots(rows, (c) => wdOf(c.date), (k) => WD[k], (c) => c.campaign, 1).most;
+    return { count: t.count, sent: t.sent, orders: t.orders, sales: t.sales, conv: t.sent ? r2((t.orders / t.sent) * 1000) : 0,
+      time: h ? h.slot : '', time_orders: h ? h.orders : 0, time_count: h ? h.count : 0,
+      day: d ? d.slot : '', day_orders: d ? d.orders : 0, day_count: d ? d.count : 0 };
+  }
+  const CAT_ORDER = ['Electronics', 'Beauty', 'Sitewide', 'Order updates'];
+  function bestTable(rows) {
+    const out = [];
+    const cats = [...new Set(rows.map((r) => r.category))].sort((a, b) => (CAT_ORDER.indexOf(a) + 99) % 99 - (CAT_ORDER.indexOf(b) + 99) % 99);
+    cats.forEach((c) => {
+      const rs = rows.filter((r) => r.category === c);
+      out.push({ group: c, level: 'category', ...bestOf(rs) });
+      const prods = [...new Set(rs.map((r) => r.product))].map((pr) => ({ group: pr, level: 'product', ...bestOf(rs.filter((r) => r.product === pr)) }));
+      prods.sort((a, b) => b.orders - a.orders || b.sales - a.sales).forEach((x) => { if (x.group !== c) out.push(x); });
+    });
+    return out;
+  }
+  function dailySeries(rows, s, e) {
+    const m = new Map();
+    for (let d = s; d <= e; d = add(d, 1)) m.set(d, { date: d, sales: 0, orders: 0, sent: 0 });
+    rows.forEach((r) => { const g = m.get(r.date); if (g) { g.sales += n(r.sales); g.orders += n(r.orders); g.sent += n(r.sent); } });
+    return [...m.values()];
+  }
+  function byProduct(rows) {
+    const m = new Map();
+    rows.forEach((r) => { const g = m.get(r.product) || { product: r.product, category: r.category, sent: 0, orders: 0, sales: 0, cost: 0 }; g.sent += n(r.sent); g.orders += n(r.orders); g.sales += n(r.sales); g.cost += n(r.cost); m.set(r.product, g); });
+    return [...m.values()].map((g) => ({ ...g, roas: g.cost > 0 ? r2(g.sales / g.cost) : 0 })).filter((g) => g.sent > 0 || g.sales > 0).sort((a, b) => b.sales - a.sales);
+  }
+  function joinFlows(daily, flows) {
+    const meta = new Map((flows || []).map((f) => [f.id, f]));
+    return (daily || []).map((d) => { const f = meta.get(d.id) || {}; return { ...d, flow: f.flow || d.id, product: f.product || 'Other', category: f.category || 'Other', stage: f.stage || '', status: f.status || '' }; });
+  }
+  const inr = (v) => '₹' + Math.round(n(v)).toLocaleString('en-IN');
+  const inrShort = (v) => { v = n(v); if (v >= 1e7) return '₹' + r1(v / 1e7) + 'Cr'; if (v >= 1e5) return '₹' + r1(v / 1e5) + 'L'; if (v >= 1e3) return '₹' + r1(v / 1e3) + 'K'; return '₹' + Math.round(v); };
+  function fmt(v, f) {
+    if (v === null || v === undefined || v === '') return '—';
+    switch (f) {
+      case 'inr': return inr(v);
+      case 'n': return Math.round(n(v)).toLocaleString('en-IN');
+      case 'x': return n(v).toFixed(2) + '×';
+      case 'pct': return n(v).toFixed(1) + '%';
+      case 'dec': return n(v).toFixed(2);
+      default: return String(v);
+    }
+  }
+  const dateLabel = (d) => d3.utcFormat('%-d %b %Y')(new Date(d + 'T00:00:00Z'));
+  const shortDate = (d) => d3.utcFormat('%-d %b')(new Date(d + 'T00:00:00Z'));
+  const timeLabel = (t) => { if (!t) return ''; const [h, m] = t.split(':').map(Number); const a = h12(h); return a.h + ':' + String(m).padStart(2, '0') + ' ' + a.ap; };
+  return { n, r2, today, add, range, match, inRange, sum, kpi, slots, slotLabel, WD, wdOf, bestOf, bestTable, dailySeries, byProduct, joinFlows, minDate, fmt, inr, inrShort, dateLabel, shortDate, timeLabel };
+})();
+</script>
+
+<script>
+/* Calculations: every figure on the page comes from one of these. */
+(() => {
+  const U = window.UY;
+  const cWindow = (campaigns) => { const p = dash.params(); return { p, r: U.range(p, U.minDate(campaigns)) }; };
+  const cPick = (campaigns, s, e, p) => campaigns.filter((c) => U.inRange(c, s, e) && U.match(c, p));
+
+  dash.calc('c_kpi', { inputs: ['campaigns'],
+    fn: (campaigns) => { const { p, r } = cWindow(campaigns); const cur = U.sum(cPick(campaigns, r.s, r.e, p)); const prev = r.ps ? U.sum(cPick(campaigns, r.ps, r.pe, p)) : null; return [U.kpi(cur, prev)]; } });
+
+  dash.calc('c_cat', { inputs: ['campaigns'],
+    fn: (campaigns) => { const { r } = cWindow(campaigns); const rows = campaigns.filter((c) => U.inRange(c, r.s, r.e)); return ['Electronics', 'Beauty'].map((cat) => ({ category: cat, ...U.bestOf(rows.filter((c) => c.category === cat)) })); } });
+
+  dash.calc('c_prodbest', { inputs: ['campaigns'],
+    fn: (campaigns) => { const { p, r } = cWindow(campaigns); return U.bestTable(cPick(campaigns, r.s, r.e, p)); } });
+
+  dash.calc('c_daily', { inputs: ['campaigns'],
+    fn: (campaigns) => { const { p, r } = cWindow(campaigns); return U.dailySeries(cPick(campaigns, r.s, r.e, p), r.s, r.e); } });
+
+  dash.calc('c_prod', { inputs: ['campaigns'],
+    fn: (campaigns) => { const { p, r } = cWindow(campaigns); return U.byProduct(cPick(campaigns, r.s, r.e, p)); } });
+
+  dash.calc('c_list', { inputs: ['campaigns'],
+    fn: (campaigns) => { const { p, r } = cWindow(campaigns); return cPick(campaigns, r.s, r.e, p).map((c) => ({ campaign: c.campaign, date: c.date, time: c.time, product: c.product, category: c.category, audience: c.audience, sent: U.n(c.sent), clicked: U.n(c.clicked), orders: U.n(c.orders), sales: U.n(c.sales), cost: U.n(c.cost), roas: U.n(c.cost) > 0 ? U.r2(U.n(c.sales) / U.n(c.cost)) : 0 })).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)); } });
+
+  // ---- flows
+  const fWindow = (flow_daily) => { const p = dash.params(); return { p, r: U.range(p, U.minDate(flow_daily)) }; };
+  const fPick = (rows, s, e, p) => rows.filter((x) => U.inRange(x, s, e) && U.match(x, p));
+
+  dash.calc('f_kpi', { inputs: ['flow_daily', 'flows'],
+    fn: (flow_daily, flows) => {
+      const { p, r } = fWindow(flow_daily); const rows = U.joinFlows(flow_daily, flows);
+      const cur = U.sum(fPick(rows, r.s, r.e, p)); const prev = r.ps ? U.sum(fPick(rows, r.ps, r.pe, p)) : null;
+      const k = U.kpi(cur, prev); delete k.count; delete k.count_chg;
+      k.live = flows.filter((f) => f.status === 'live' && U.match(f, p)).length;
+      return [k];
+    } });
+
+  dash.calc('f_daily', { inputs: ['flow_daily', 'flows'],
+    fn: (flow_daily, flows) => { const { p, r } = fWindow(flow_daily); return U.dailySeries(fPick(U.joinFlows(flow_daily, flows), r.s, r.e, p), r.s, r.e); } });
+
+  dash.calc('f_prod', { inputs: ['flow_daily', 'flows'],
+    fn: (flow_daily, flows) => { const { p, r } = fWindow(flow_daily); return U.byProduct(fPick(U.joinFlows(flow_daily, flows), r.s, r.e, p)); } });
+
+  dash.calc('f_list', { inputs: ['flow_daily', 'flows'],
+    fn: (flow_daily, flows) => {
+      const { p, r } = fWindow(flow_daily);
+      const rows = fPick(U.joinFlows(flow_daily, flows), r.s, r.e, p);
+      const m = new Map();
+      flows.filter((f) => U.match(f, p)).forEach((f) => m.set(f.id, { flow: f.flow, product: f.product, category: f.category, stage: f.stage, status: f.status, sent: 0, clicked: 0, orders: 0, sales: 0, cost: 0 }));
+      rows.forEach((x) => { const g = m.get(x.id); if (!g) return; g.sent += U.n(x.sent); g.clicked += U.n(x.clicked); g.orders += U.n(x.orders); g.sales += U.n(x.sales); g.cost += U.n(x.cost); });
+      return [...m.values()].filter((g) => g.sent > 0 || g.sales > 0).map((g) => ({ ...g, conv: g.sent ? U.r2((g.orders / g.sent) * 1000) : 0, roas: g.cost > 0 ? U.r2(g.sales / g.cost) : 0 }))
+        .sort((a, b) => b.orders - a.orders || b.sales - a.sales || b.sent - a.sent).map((g, i) => ({ rank: i + 1, ...g }));
+    } });
+})();
+</script>
+
+<script>
+/* Drawings */
+(() => {
+  const U = window.UY;
+  const ready = (d) => d && d.status === 'ok' && Array.isArray(d.data);
+  const say = (el, d, what) => { el.replaceChildren(); if (d.status === 'error') { const p = document.createElement('p'); p.className = 'uy-empty'; p.textContent = 'Couldn’t load ' + what + '.'; el.append(p); } };
+  const skel = (el, d) => el.classList.toggle('dash-skeleton', !d || d.status === 'loading');
+
+  // when the data was last pulled from KwikEngage
+  dash.draw('fresh', (el) => {
+    const d = dash.data('updated');
+    el.classList.remove('is-stale');
+    if (!d || d.status === 'loading') { el.textContent = 'Loading data…'; return; }
+    if (d.status !== 'ok' || !d.data || !d.data.at) { el.textContent = ['campaigns', 'flows', 'flow_daily'].some((id) => dash.data(id).status === 'error') ? 'Couldn’t load the data. Try reloading the page.' : ''; return; }
+    const at = new Date(d.data.at);
+    const hrs = (Date.now() - at.getTime()) / 36e5;
+    const when = at.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    el.textContent = 'Data from KwikEngage, last updated ' + when + ' IST' + (hrs > 14 ? '. This is older than usual: the scheduled update may not have run.' : '');
+    if (hrs > 14) el.classList.add('is-stale');
+  });
+
+  // single values
+  dash.draw('v', (el) => {
+    const d = dash.data(el.dataset.source);
+    skel(el, d);
+    if (!ready(d) || !d.data.length) { el.textContent = '—'; return; }
+    const row = d.data[Number(el.dataset.row || 0)] || {};
+    el.textContent = U.fmt(row[el.dataset.field], el.dataset.fmt);
+  });
+
+  // % change pills
+  dash.draw('chg', (el) => {
+    const d = dash.data(el.dataset.source);
+    el.classList.remove('is-good', 'is-bad');
+    if (!ready(d) || !d.data.length) { el.textContent = '—'; return; }
+    const v = d.data[0][el.dataset.field];
+    if (v === null || v === undefined) { el.textContent = 'No earlier data'; return; }
+    el.textContent = (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '') + Math.abs(v).toFixed(1) + '%';
+    if (v > 0) el.classList.add('is-good'); else if (v < 0) el.classList.add('is-bad');
+  });
+
+  // date range words
+  dash.draw('range', (el) => {
+    const r = U.range(dash.params(), U.minDate(dash.data('campaigns').data, dash.data('flow_daily').data));
+    el.textContent = r.s === r.e ? U.dateLabel(r.s) : U.shortDate(r.s) + ' to ' + U.dateLabel(r.e);
+  });
+  dash.draw('cmp', (el) => {
+    const r = U.range(dash.params(), U.minDate(dash.data('campaigns').data, dash.data('flow_daily').data));
+    el.textContent = r.ps ? U.shortDate(r.ps) + ' to ' + U.dateLabel(r.pe) : 'nothing (no earlier data)';
+  });
+
+  // product choices
+  dash.draw('product-select', (sel) => {
+    const p = dash.params();
+    const c = dash.data('campaigns'), f = dash.data('flows');
+    const set = new Set();
+    [c, f].forEach((d) => { if (ready(d)) d.data.forEach((r) => { if (r.category !== 'MakeMeeBold' && (!p.cat || r.category === p.cat)) set.add(r.product); }); });
+    sel.replaceChildren(new Option('Any product', ''), ...[...set].sort().map((x) => new Option(x, x)));
+    sel.value = set.has(p.product) ? p.product : '';
+    sel.onchange = () => dash.setParams({ product: sel.value || null });
+  });
+
+  // product bars
+  dash.draw('prodbars', (el) => {
+    const d = dash.data(el.dataset.source);
+    skel(el, d);
+    if (!ready(d)) { say(el, d, 'this chart'); return; }
+    el.replaceChildren();
+    if (!d.data.length) { const p = document.createElement('p'); p.className = 'uy-empty'; p.textContent = 'No sales in these dates.'; el.append(p); return; }
+    const max = d3.max(d.data, (r) => r.sales) || 1;
+    d.data.forEach((r) => {
+      const row = document.createElement('div'); row.className = 'uy-slot';
+      const lab = document.createElement('span'); lab.className = 'uy-slot-label'; lab.textContent = r.product; lab.title = r.product;
+      const tr = document.createElement('span'); tr.className = 'uy-slot-track';
+      const fill = document.createElement('span'); fill.className = 'uy-slot-fill'; fill.style.width = (r.sales / max * 100) + '%'; fill.style.background = dash.colors[0];
+      tr.append(fill);
+      const val = document.createElement('span'); val.className = 'uy-slot-val';
+      const b = document.createElement('b'); b.textContent = U.inr(r.sales);
+      val.append(b, document.createTextNode(' · ' + U.fmt(r.orders, 'n') + ' orders · ROAS ' + U.fmt(r.roas, 'x')));
+      row.append(lab, tr, val);
+      el.append(row);
+    });
+  });
+
+  // daily sales bars with tooltip
+  dash.draw('daily', (el) => {
+    const d = dash.data(el.dataset.source);
+    skel(el, d);
+    if (!ready(d)) { say(el, d, 'this chart'); return; }
+    if (!el.offsetParent) return; // hidden tab: drawn when it opens
+    el.replaceChildren();
+    const rows = d.data;
+    const W = Math.max(280, el.clientWidth || 600), H = 220;
+    const yMax = d3.max(rows, (r) => r.sales) || 1;
+    const y = d3.scaleLinear().domain([0, yMax]).nice().range([H - 26, 10]);
+    const ticks = y.ticks(4);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Sales by day for the picked dates');
+    const probe = svg.append('g');
+    const tw = d3.max(ticks, (t) => { const tx = probe.append('text').text(U.inrShort(t)); const w = tx.node().getComputedTextLength(); tx.remove(); return w; }) || 30;
+    probe.remove();
+    const ml = Math.ceil(tw) + 10, mr = 8;
+    const x = d3.scaleBand().domain(rows.map((r) => r.date)).range([ml, W - mr]).padding(rows.length > 40 ? 0.15 : 0.25);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', ml - 8).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text((t) => U.inrShort(t));
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date)).attr('width', x.bandwidth()).attr('y', (r) => y(r.sales)).attr('height', (r) => Math.max(0, y(0) - y(r.sales))).attr('rx', Math.min(3, x.bandwidth() / 3)).style('fill', dash.colors[0]);
+    const every = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor((W - ml) / 64))));
+    svg.append('g').selectAll('text').data(rows.filter((r, i) => i % every === 0)).join('text').attr('x', (r) => x(r.date) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => U.shortDate(r.date));
+    const tip = document.createElement('div'); tip.className = 'uy-tip'; tip.hidden = true; el.append(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', 0).attr('height', H - 22).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = U.dateLabel(r.date);
+        tip.append(b, document.createTextNode(U.inr(r.sales) + ' · ' + U.fmt(r.orders, 'n') + ' orders'), document.createElement('br'), document.createTextNode(U.fmt(r.sent, 'n') + ' messages'));
+        tip.hidden = false;
+        const bx = el.getBoundingClientRect(); const px = ev.clientX - bx.left; const tW = tip.offsetWidth;
+        tip.style.left = Math.min(Math.max(0, px - tW / 2), el.clientWidth - tW) + 'px';
+        tip.style.top = Math.max(0, ev.clientY - bx.top - tip.offsetHeight - 12) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; };
+  const emptyRow = (tb, cols, text) => { const tr = document.createElement('tr'); const c = td(text, 'uy-muted'); c.colSpan = cols; tr.append(c); tb.append(tr); };
+
+  // Electronics / Beauty best-time cards
+  dash.draw('cat-pick', (el) => {
+    const d = dash.data(el.dataset.source);
+    skel(el, d);
+    el.replaceChildren();
+    const mk = (tag, cls, text) => { const x = document.createElement(tag); x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+    el.append(mk('p', 'uy-cat-name', el.dataset.cat));
+    if (!ready(d)) { if (d && d.status === 'error') el.append(mk('p', 'uy-empty', 'Couldn’t load this.')); return; }
+    const r = d.data.find((x) => x.category === el.dataset.cat);
+    if (!r || !r.orders) { el.append(mk('p', 'uy-empty', r && r.count ? 'No orders from ' + el.dataset.cat + ' campaigns in these dates yet.' : 'No ' + el.dataset.cat + ' campaigns in these dates.')); return; }
+    const row = mk('div', 'uy-cat-row');
+    const cell = (k, v, sub) => { const c = mk('div', ''); c.append(mk('p', 'uy-cat-k', k), mk('p', 'uy-cat-v', v), mk('p', 'uy-cat-s', sub)); return c; };
+    row.append(cell('Best time', r.time, U.fmt(r.time_orders, 'n') + ' of ' + U.fmt(r.orders, 'n') + ' orders'), cell('Best day', r.day, U.fmt(r.day_orders, 'n') + ' of ' + U.fmt(r.orders, 'n') + ' orders'));
+    el.append(row, mk('p', 'uy-cat-foot', r.count + ' campaign' + (r.count === 1 ? '' : 's') + ' · ' + U.inr(r.sales) + ' sales · ' + U.fmt(r.conv, 'dec') + ' orders per 1,000 messages'));
+  });
+
+  dash.draw('pb-table', (tb) => {
+    const d = dash.data('c_prodbest');
+    tb.replaceChildren();
+    if (!ready(d)) { if (d && d.status === 'error') emptyRow(tb, 6, 'Couldn’t load this table.'); return; }
+    if (!d.data.length) { emptyRow(tb, 6, 'No campaigns were sent in these dates.'); return; }
+    const slot = (v, o, all) => { const c = document.createElement('td'); if (!o) { c.textContent = '—'; c.className = 'uy-muted'; return c; } c.textContent = v; const s = document.createElement('span'); s.className = 'sub'; s.textContent = o + ' of ' + all + ' orders'; c.append(s); return c; };
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr'); if (r.level === 'category') tr.className = 'grp';
+      tr.append(td(r.level === 'category' ? r.group + ' (all)' : r.group, 'w'), slot(r.time, r.time_orders, r.orders), slot(r.day, r.day_orders, r.orders), td(U.fmt(r.orders, 'n'), 'n'), td(U.fmt(r.count, 'n'), 'n'), td(U.fmt(r.conv, 'dec'), 'n'));
+      tb.append(tr);
+    });
+  });
+
+  // Top 3 flow cards
+  dash.draw('top-flows', (el) => {
+    const d = dash.data(el.dataset.source);
+    skel(el, d);
+    el.replaceChildren();
+    const mk = (tag, cls, text) => { const x = document.createElement(tag); x.className = cls; if (text !== undefined) x.textContent = text; return x; };
+    if (!ready(d)) { if (d && d.status === 'error') el.append(mk('p', 'uy-empty', 'Couldn’t load flows.')); return; }
+    const top = d.data.filter((r) => r.orders > 0).slice(0, 3);
+    if (!top.length) { el.append(mk('p', 'uy-empty', 'No flow orders in these dates yet.')); return; }
+    top.forEach((r, i) => {
+      const c = mk('div', 'uy-top');
+      c.append(mk('p', 'uy-top-rank', ['Top flow', 'Second', 'Third'][i]), mk('p', 'uy-top-name', r.flow), mk('span', 'uy-chip', r.product + ' · ' + r.category),
+        mk('p', 'uy-top-v', U.fmt(r.orders, 'n') + ' orders'),
+        mk('p', 'uy-top-s', U.inr(r.sales) + ' sales · ROAS ' + U.fmt(r.roas, 'x')),
+        mk('p', 'uy-top-s', U.fmt(r.conv, 'dec') + ' orders per 1,000 of ' + U.fmt(r.sent, 'n') + ' messages'));
+      el.append(c);
+    });
+  });
+
+  dash.draw('c-table', (tb) => {
+    const d = dash.data('c_list');
+    tb.replaceChildren();
+    if (!ready(d)) { if (d && d.status === 'error') emptyRow(tb, 8, 'Couldn’t load campaigns.'); return; }
+    if (!d.data.length) { emptyRow(tb, 8, 'No campaigns were sent in these dates.'); return; }
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.append(td(U.shortDate(r.date) + ', ' + U.timeLabel(r.time)), td(r.campaign, 'w'), td(r.product), td(U.fmt(r.sent, 'n'), 'n'), td(U.fmt(r.clicked, 'n'), 'n'), td(U.fmt(r.orders, 'n'), 'n'), td(U.inr(r.sales), 'n'), td(U.fmt(r.roas, 'x'), 'n'));
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('f-table', (tb) => {
+    const d = dash.data('f_list');
+    tb.replaceChildren();
+    if (!ready(d)) { if (d && d.status === 'error') emptyRow(tb, 8, 'Couldn’t load flows.'); return; }
+    if (!d.data.length) { emptyRow(tb, 8, 'No flows match these filters.'); return; }
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.append(td(r.rank, 'n'), td(r.flow + (r.status === 'live' ? '' : ' (paused)'), 'w'), td(r.product), td(U.fmt(r.sent, 'n'), 'n'), td(U.fmt(r.orders, 'n'), 'n'), td(U.fmt(r.conv, 'dec'), 'n'), td(U.inr(r.sales), 'n'), td(U.fmt(r.roas, 'x'), 'n'));
+      tb.append(tr);
+    });
+  });
+})();
+</script>
+
+<script>
+/* Controls: tabs, date range, category. */
+(() => {
+  const all = (s) => [...document.querySelectorAll(s)];
+  function openTab(id) {
+    all('.uy-tab').forEach((b) => { const on = b.dataset.tab === id; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    all('.uy-panel').forEach((s) => { s.hidden = s.id !== id; });
+  }
+  all('.uy-tab').forEach((b) => b.addEventListener('click', () => { openTab(b.dataset.tab); dash.setLink(b.dataset.tab); dash.setParams({}); }));
+  if (location.hash === '#flows') openTab('flows');
+
+  const p = dash.params();
+  all('#f-preset').forEach((sel) => {
+    sel.value = p.preset || 'last_30';
+    sel.addEventListener('change', () => {
+      all('#custom-dates').forEach((c) => { c.hidden = sel.value !== 'custom'; });
+      dash.setParams({ preset: sel.value });
+    });
+  });
+  all('#custom-dates').forEach((c) => { c.hidden = (p.preset || 'last_30') !== 'custom'; });
+  all('#f-start').forEach((el) => { el.value = p.start || ''; });
+  all('#f-end').forEach((el) => { el.value = p.end || ''; });
+  ['#f-start', '#f-end'].forEach((id) => all(id).forEach((el) => {
+    el.addEventListener('change', () => { if (el.value && el.validity.valid) dash.setParams(id === '#f-start' ? { start: el.value } : { end: el.value }); });
+    el.addEventListener('blur', () => { const q = dash.params(); el.value = (id === '#f-start' ? q.start : q.end) || ''; });
+  }));
+  all('#f-cat').forEach((sel) => {
+    sel.value = p.cat || '';
+    sel.addEventListener('change', () => dash.setParams({ cat: sel.value || null, product: null }));
+  });
+
+  // print every tab
+  let shown = null;
+  window.addEventListener('beforeprint', () => { if (shown === null) shown = all('.uy-panel').filter((s) => !s.hidden).map((s) => s.id); all('.uy-panel').forEach((s) => { s.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (shown) { all('.uy-panel').forEach((s) => { s.hidden = !shown.includes(s.id); }); shown = null; } });
+
+  dash.start();
+})();
+</script>
+</body>
+</html>

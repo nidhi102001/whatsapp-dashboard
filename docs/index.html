@@ -53,7 +53,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .uy-tab.is-on{background:var(--color-fg);color:var(--color-bg)}
 .uy-tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
 .uy-panel{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
-.uy-panel[hidden]{display:none}
+.uy-panel[hidden],.uy-custom[hidden]{display:none}
 .uy-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
 .uy-kpi-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
 .uy-kpi-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0 2px;display:block;min-height:1.2em;line-height:1.2}

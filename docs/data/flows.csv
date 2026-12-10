@@ -3,9 +3,9 @@ f01,7in1 - Cart,7-in-1,Electronics,Cart,live,7_in_1_100off_payday_7dec
 f02,7in1 - Checkout,7-in-1,Electronics,Checkout,live,7_in_1_100off_checkout_payday_7dec
 f03,7in1 - Product Page,7-in-1,Electronics,Product page,live,7_in_1_pageview_payday_7dec
 f04,All - Cart,All products,Sitewide,Cart,live,add_to_cart_16oct_nostop
-f05,All - Cart Headless,All products,Sitewide,Cart,live,checkout_allproduct_7dec
+f05,All - Cart Headless,All products,Sitewide,Cart,live,checkout_allproduct_9dec
 f06,All - Checkout,All products,Sitewide,Checkout,live,checkout_allproduct_22oct
-f07,All - Checkout Headless,All products,Sitewide,Checkout,live,allproduct_checkout_upi_7dec
+f07,All - Checkout Headless,All products,Sitewide,Checkout,live,allproduct_checkout_upi_9dec
 f08,All - Homepage,All products,Sitewide,Homepage,live,homepage_21oct_nostop
 f09,All - Product Page,All products,Sitewide,Product page,live,productpage_12march26_nostop
 f10,All - Product Page 2,All products,Sitewide,Product page,live,all_product_page_22oct_nostop

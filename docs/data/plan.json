@@ -1,0 +1,3588 @@
+{
+ "updated": "2026-12-11",
+ "campaigns": [
+  {
+   "id": "C001",
+   "date": "2026-12-01",
+   "occasion": "Pay Day",
+   "label": "Pay Day sale",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C001-Discount",
+     "rid": "C001-1",
+     "product": "All products",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Discount",
+     "offer": "Pay Day: discount on all products",
+     "frm": "2026-11-16",
+     "to": "2026-11-30",
+     "days": 15,
+     "segment": "All - Cart 15D",
+     "keys": [
+      "7in1|Added to cart",
+      "FHR|Added to cart",
+      "BFW|Added to cart",
+      "Strips|Added to cart",
+      "HRS|Added to cart",
+      "Callus|Added to cart",
+      "BBW|Added to cart",
+      "Electronics|Added to cart"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    },
+    {
+     "send": "C001-Discount",
+     "rid": "C001-2",
+     "product": "All products",
+     "stage": "Checkout drop-offs",
+     "code": "CHK",
+     "kind": "Discount",
+     "offer": "Pay Day: discount on all products",
+     "frm": "2026-11-16",
+     "to": "2026-11-30",
+     "days": 15,
+     "segment": "All - Checkout 15D",
+     "keys": [
+      "ALL|Checkout drop-offs"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    }
+   ]
+  },
+  {
+   "id": "C003",
+   "date": "2026-12-04",
+   "occasion": "Pay Day",
+   "label": "Pay Day catch-up (covers missed 2 Dec Electronics + 3 Dec Pay Day)",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C003-Discount",
+     "rid": "C003-1",
+     "product": "All products",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Pay Day: discount on all products",
+     "frm": "2026-11-19",
+     "to": "2026-12-03",
+     "days": 15,
+     "segment": "All - ProductPage 15D",
+     "keys": [
+      "7in1|Product page visitors",
+      "FHR|Product page visitors",
+      "BFW|Product page visitors",
+      "Strips|Product page visitors",
+      "HRS|Product page visitors",
+      "Callus|Product page visitors",
+      "BBW|Product page visitors",
+      "Electronics|Product page visitors"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Bought in last 60 days (All - Buyers 60D) + already got 1 Dec Pay Day (All - Cart 10D, All - Checkout 30D)"
+    }
+   ]
+  },
+  {
+   "id": "C004",
+   "date": "2026-12-05",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C004-Combo",
+     "rid": "C004-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "7-in-1 combos",
+     "frm": "2026-12-01",
+     "to": "2026-12-04",
+     "days": 4,
+     "segment": "7in1 - Cart 4D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 490
+    },
+    {
+     "send": "C004-Discount",
+     "rid": "C004-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2026-12-04",
+     "to": "2026-12-04",
+     "days": 1,
+     "segment": "7in1 - ProductPage 1D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 240
+    }
+   ]
+  },
+  {
+   "id": "C005",
+   "date": "2026-12-06",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C005-Combo",
+     "rid": "C005-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2026-12-01",
+     "to": "2026-12-05",
+     "days": 5,
+     "segment": "FHR - Cart 5D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 100
+    },
+    {
+     "send": "C005-Discount",
+     "rid": "C005-2",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2026-12-04",
+     "to": "2026-12-05",
+     "days": 2,
+     "segment": "FHR - ProductPage 2D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 90
+    }
+   ]
+  },
+  {
+   "id": "C006",
+   "date": "2026-12-07",
+   "occasion": "Pay Day",
+   "label": "Pay Day sale",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C006-Discount",
+     "rid": "C006-1",
+     "product": "All products",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Pay Day: discount on all products",
+     "frm": "2026-11-22",
+     "to": "2026-12-06",
+     "days": 15,
+     "segment": "All - Website 15D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Bought in last 60 days (All - Buyers 60D) + already got 4 Dec Pay Day (All - ProductPage 15D as sent on 4 Dec)"
+    }
+   ]
+  },
+  {
+   "id": "C007",
+   "date": "2026-12-08",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C007-Discount",
+     "rid": "C007-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2026-12-05",
+     "to": "2026-12-07",
+     "days": 3,
+     "segment": "7in1 - ProductPage 3D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 740
+    }
+   ]
+  },
+  {
+   "id": "C008",
+   "date": "2026-12-08",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C008-Combo",
+     "rid": "C008-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2026-12-01",
+     "to": "2026-12-07",
+     "days": 7,
+     "segment": "BFW - Cart 7D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 100
+    },
+    {
+     "send": "C008-Discount",
+     "rid": "C008-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2026-12-04",
+     "to": "2026-12-07",
+     "days": 4,
+     "segment": "BFW - ProductPage 4D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 90
+    }
+   ]
+  },
+  {
+   "id": "C009",
+   "date": "2026-12-09",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C009-Discount",
+     "rid": "C009-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2026-12-06",
+     "to": "2026-12-08",
+     "days": 3,
+     "segment": "FHR - ProductPage 3D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 140
+    }
+   ]
+  },
+  {
+   "id": "C010",
+   "date": "2026-12-09",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C010-Combo",
+     "rid": "C010-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Strips combos",
+     "frm": "2026-12-01",
+     "to": "2026-12-08",
+     "days": 8,
+     "segment": "Strips - Cart 8D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 80
+    },
+    {
+     "send": "C010-Discount",
+     "rid": "C010-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2026-12-04",
+     "to": "2026-12-08",
+     "days": 5,
+     "segment": "Strips - ProductPage 5D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 100
+    }
+   ]
+  },
+  {
+   "id": "C011",
+   "date": "2026-12-10",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C011-Combo",
+     "rid": "C011-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2026-12-01",
+     "to": "2026-12-09",
+     "days": 9,
+     "segment": "HRS - Cart 9D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 40
+    },
+    {
+     "send": "C011-Discount",
+     "rid": "C011-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2026-12-04",
+     "to": "2026-12-09",
+     "days": 6,
+     "segment": "HRS - ProductPage 6D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 90
+    }
+   ]
+  },
+  {
+   "id": "C012",
+   "date": "2026-12-11",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C012-Discount",
+     "rid": "C012-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2026-12-07",
+     "to": "2026-12-10",
+     "days": 4,
+     "segment": "Beauty - Website 4D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "est": 2000
+    }
+   ]
+  },
+  {
+   "id": "C013",
+   "date": "2026-12-12",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C013-Combo",
+     "rid": "C013-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "7-in-1 combos",
+     "frm": "2026-12-05",
+     "to": "2026-12-11",
+     "days": 7,
+     "segment": "7in1 - Cart 7D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 850
+    },
+    {
+     "send": "C013-Discount",
+     "rid": "C013-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2026-12-08",
+     "to": "2026-12-11",
+     "days": 4,
+     "segment": "7in1 - ProductPage 4D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 980
+    }
+   ]
+  },
+  {
+   "id": "C014",
+   "date": "2026-12-13",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C014-Discount",
+     "rid": "C014-2",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2026-12-09",
+     "to": "2026-12-12",
+     "days": 4,
+     "segment": "FHR - ProductPage 4D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 180
+    }
+   ]
+  },
+  {
+   "id": "C016",
+   "date": "2026-12-14",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Callus"
+   ],
+   "audiences": [
+    {
+     "send": "C016-Discount",
+     "rid": "C016-1",
+     "product": "Callus",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Callus discount code",
+     "frm": "2026-12-04",
+     "to": "2026-12-13",
+     "days": 10,
+     "segment": "Callus - ProductPage 10D",
+     "keys": [
+      "Callus|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought Callus",
+     "est": 60
+    }
+   ]
+  },
+  {
+   "id": "C017",
+   "date": "2026-12-15",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C017-Discount",
+     "rid": "C017-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2026-12-12",
+     "to": "2026-12-14",
+     "days": 3,
+     "segment": "7in1 - ProductPage 3D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_christmas_100off_dec",
+     "est": 740
+    }
+   ]
+  },
+  {
+   "id": "C020",
+   "date": "2026-12-16",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C020-Combo",
+     "rid": "C020-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹449, Pack of 3 at ₹629, Hair Removal Duo at ₹659",
+     "frm": "2026-12-09",
+     "to": "2026-12-15",
+     "days": 7,
+     "segment": "Strips - Cart 7D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_christmas_carousel_dec",
+     "change": "Bundles only, higher value first.",
+     "est": 70
+    },
+    {
+     "send": "C020-Discount",
+     "rid": "C020-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Pack of 2 at ₹399 with code LFS50 (usually ₹449)",
+     "frm": "2026-12-09",
+     "to": "2026-12-15",
+     "days": 7,
+     "segment": "Strips - ProductPage 7D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_christmas_50off_dec",
+     "change": "Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "est": 140
+    }
+   ]
+  },
+  {
+   "id": "D001",
+   "date": "2026-12-18",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "D001-Combo",
+     "rid": "C013-1",
+     "product": "7-in-1",
+     "stage": "Checkout abandon",
+     "code": "CHK",
+     "kind": "Combo",
+     "offer": "Christmas: 7-in-1 combos",
+     "frm": "2026-12-04",
+     "to": "2026-12-17",
+     "days": 14,
+     "segment": "All - Checkout 14D",
+     "keys": [
+      "ALL|CHK"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "segProduct": "All products",
+     "template": "uy_7in1_christmas_carousel_dec",
+     "change": "New: replaces the Electronics send to all website visitors.",
+     "est": 1650
+    }
+   ]
+  },
+  {
+   "id": "C023",
+   "date": "2026-12-19",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C023-Combo",
+     "rid": "C023-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "7-in-1 combos",
+     "frm": "2026-12-12",
+     "to": "2026-12-18",
+     "days": 7,
+     "segment": "7in1 - Cart 7D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_christmas_carousel_dec",
+     "est": 850
+    },
+    {
+     "send": "C023-Discount",
+     "rid": "C023-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2026-12-15",
+     "to": "2026-12-18",
+     "days": 4,
+     "segment": "7in1 - ProductPage 4D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_christmas_100off_dec",
+     "est": 980
+    }
+   ]
+  },
+  {
+   "id": "C024",
+   "date": "2026-12-20",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C024-Combo",
+     "rid": "C024-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2026-12-06",
+     "to": "2026-12-19",
+     "days": 14,
+     "segment": "FHR - Cart 14D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "template": "uy_fhr_christmas_carousel_dec",
+     "est": 280
+    },
+    {
+     "send": "C024-Discount",
+     "rid": "C024-2",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2026-12-13",
+     "to": "2026-12-19",
+     "days": 7,
+     "segment": "FHR - ProductPage 7D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "template": "uy_fhr_christmas_50off_dec",
+     "est": 320
+    }
+   ]
+  },
+  {
+   "id": "C025",
+   "date": "2026-12-21",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C025-Combo",
+     "rid": "C025-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹549, Wax + FHR combo at ₹1,149",
+     "frm": "2026-12-08",
+     "to": "2026-12-20",
+     "days": 13,
+     "segment": "BFW - Cart 13D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_christmas_carousel_dec",
+     "change": "Bundles only, higher value first.",
+     "est": 180
+    },
+    {
+     "send": "C025-Discount",
+     "rid": "C025-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Pack of 2 at ₹499 with code BFW50 (usually ₹549)",
+     "frm": "2026-12-08",
+     "to": "2026-12-20",
+     "days": 13,
+     "segment": "BFW - ProductPage 13D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_christmas_50off_dec_v2",
+     "change": "Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "est": 290
+    }
+   ]
+  },
+  {
+   "id": "C026",
+   "date": "2026-12-22",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C026-Discount",
+     "rid": "C026-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2026-12-19",
+     "to": "2026-12-21",
+     "days": 3,
+     "segment": "7in1 - ProductPage 3D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_christmas_100off_dec",
+     "est": 740
+    }
+   ]
+  },
+  {
+   "id": "D002",
+   "date": "2026-12-26",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "D002-Combo",
+     "rid": "C013-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "New Year: 7-in-1 combos",
+     "frm": "2026-12-19",
+     "to": "2026-12-25",
+     "days": 7,
+     "segment": "7in1 - Cart 7D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_newyear_carousel_dec",
+     "change": "New: replaces the eight-audience Christmas electronics send.",
+     "est": 850
+    },
+    {
+     "send": "D002-Discount",
+     "rid": "C013-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: ₹100 off 7-in-1 code",
+     "frm": "2026-12-22",
+     "to": "2026-12-25",
+     "days": 4,
+     "segment": "7in1 - ProductPage 4D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_newyear_100off_dec",
+     "change": "New: replaces the eight-audience Christmas electronics send.",
+     "est": 980
+    }
+   ]
+  },
+  {
+   "id": "C035",
+   "date": "2026-12-27",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C035-Combo",
+     "rid": "C035-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹449, Pack of 3 at ₹629, Hair Removal Duo at ₹659",
+     "frm": "2026-12-16",
+     "to": "2026-12-26",
+     "days": 11,
+     "segment": "Strips - Cart 11D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_newyear_carousel_dec",
+     "change": "Moved from 29 Dec. Bundles only.",
+     "est": 110
+    },
+    {
+     "send": "C035-Discount",
+     "rid": "C035-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Pack of 2 at ₹399 with code LFS50 (usually ₹449)",
+     "frm": "2026-12-16",
+     "to": "2026-12-26",
+     "days": 11,
+     "segment": "Strips - ProductPage 11D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_newyear_50off_dec",
+     "change": "Moved from 29 Dec. Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "est": 220
+    }
+   ]
+  },
+  {
+   "id": "C033",
+   "date": "2026-12-28",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C033-Combo",
+     "rid": "C033-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹549, Wax + FHR combo at ₹1,149",
+     "frm": "2026-12-21",
+     "to": "2026-12-27",
+     "days": 7,
+     "segment": "BFW - Cart 7D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_newyear_carousel_dec",
+     "change": "Bundles only, higher value first.",
+     "est": 100
+    },
+    {
+     "send": "C033-Discount",
+     "rid": "C033-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Pack of 2 at ₹499 with code BFW50 (usually ₹549)",
+     "frm": "2026-12-21",
+     "to": "2026-12-27",
+     "days": 7,
+     "segment": "BFW - ProductPage 7D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_newyear_50off_dec_v2",
+     "change": "Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "est": 150
+    }
+   ]
+  },
+  {
+   "id": "C034",
+   "date": "2026-12-29",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C034-Discount",
+     "rid": "C034-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: ₹50 off FHR code",
+     "frm": "2026-12-20",
+     "to": "2026-12-28",
+     "days": 9,
+     "segment": "FHR - ProductPage 9D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "template": "uy_fhr_newyear_50off_dec",
+     "est": 400
+    },
+    {
+     "send": "C034-Combo",
+     "rid": "C038-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "New Year: FHR combos",
+     "frm": "2026-12-20",
+     "to": "2026-12-28",
+     "days": 9,
+     "segment": "FHR - Cart 9D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "template": "uy_fhr_newyear_carousel_dec",
+     "change": "Moved from 31 Dec.",
+     "est": 180
+    }
+   ]
+  },
+  {
+   "id": "C036",
+   "date": "2026-12-30",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C036-Combo",
+     "rid": "C036-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "New Year: 7-in-1 combos",
+     "frm": "2026-12-26",
+     "to": "2026-12-29",
+     "days": 4,
+     "segment": "7in1 - Cart 4D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_newyear_carousel_dec",
+     "est": 490
+    },
+    {
+     "send": "C036-Discount",
+     "rid": "C013-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: ₹100 off 7-in-1 code",
+     "frm": "2026-12-26",
+     "to": "2026-12-29",
+     "days": 4,
+     "segment": "7in1 - ProductPage 4D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_newyear_100off_dec",
+     "change": "Added: 7-in-1 is your best seller.",
+     "est": 980
+    }
+   ]
+  },
+  {
+   "id": "C040",
+   "date": "2027-01-01",
+   "occasion": "New Year + Pay Day",
+   "label": "New Year + Pay Day sale",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C040-Discount",
+     "rid": "C040-1",
+     "product": "All products",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Discount",
+     "offer": "New Year + Pay Day: discount on all products",
+     "frm": "2026-12-17",
+     "to": "2026-12-31",
+     "days": 15,
+     "segment": "All - Cart 15D",
+     "keys": [
+      "7in1|Added to cart",
+      "FHR|Added to cart",
+      "BFW|Added to cart",
+      "Strips|Added to cart",
+      "HRS|Added to cart",
+      "Callus|Added to cart",
+      "BBW|Added to cart",
+      "Electronics|Added to cart"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    },
+    {
+     "send": "C040-Discount",
+     "rid": "C040-2",
+     "product": "All products",
+     "stage": "Checkout drop-offs",
+     "code": "CHK",
+     "kind": "Discount",
+     "offer": "New Year + Pay Day: discount on all products",
+     "frm": "2026-12-17",
+     "to": "2026-12-31",
+     "days": 15,
+     "segment": "All - Checkout 15D",
+     "keys": [
+      "ALL|Checkout drop-offs"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    }
+   ]
+  },
+  {
+   "id": "C041",
+   "date": "2027-01-02",
+   "occasion": "New Year",
+   "label": "New Year electronics",
+   "products": [
+    "Callus",
+    "Electronics"
+   ],
+   "audiences": [
+    {
+     "send": "C041-Discount",
+     "rid": "C041-1",
+     "product": "Callus",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: discount on Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-18",
+     "to": "2027-01-01",
+     "days": 15,
+     "segment": "Callus - ProductPage 15D",
+     "keys": [
+      "Callus|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "est": 90
+    },
+    {
+     "send": "C041-Discount",
+     "rid": "C041-2",
+     "product": "Electronics",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: discount on Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-18",
+     "to": "2027-01-01",
+     "days": 15,
+     "segment": "Electronics - ProductPage 15D",
+     "keys": [
+      "Electronics|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "ELECTRONICS",
+     "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "est": 400
+    }
+   ]
+  },
+  {
+   "id": "C042",
+   "date": "2027-01-03",
+   "occasion": "Pay Day",
+   "label": "Pay Day sale",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C042-Discount",
+     "rid": "C042-1",
+     "product": "All products",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Pay Day: discount on all products",
+     "frm": "2026-12-19",
+     "to": "2027-01-02",
+     "days": 15,
+     "segment": "All - ProductPage 15D",
+     "keys": [
+      "7in1|Product page visitors",
+      "FHR|Product page visitors",
+      "BFW|Product page visitors",
+      "Strips|Product page visitors",
+      "HRS|Product page visitors",
+      "Callus|Product page visitors",
+      "BBW|Product page visitors",
+      "Electronics|Product page visitors"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    }
+   ]
+  },
+  {
+   "id": "C043",
+   "date": "2027-01-06",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C043-Discount",
+     "rid": "C043-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2026-12-22",
+     "to": "2027-01-05",
+     "days": 15,
+     "segment": "Beauty - Website 15D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "est": 7500
+    }
+   ]
+  },
+  {
+   "id": "C044",
+   "date": "2027-01-07",
+   "occasion": "Pay Day",
+   "label": "Pay Day sale",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C044-Discount",
+     "rid": "C044-1",
+     "product": "All products",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Pay Day: discount on all products",
+     "frm": "2026-12-23",
+     "to": "2027-01-06",
+     "days": 15,
+     "segment": "All - Website 15D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    }
+   ]
+  },
+  {
+   "id": "C045",
+   "date": "2027-01-08",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C045-Combo",
+     "rid": "C045-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-07",
+     "days": 7,
+     "segment": "BFW - Cart 7D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 100
+    },
+    {
+     "send": "C045-Discount",
+     "rid": "C045-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2027-01-03",
+     "to": "2027-01-07",
+     "days": 5,
+     "segment": "BFW - ProductPage 5D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 110
+    }
+   ]
+  },
+  {
+   "id": "C046",
+   "date": "2027-01-08",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C046-Combo",
+     "rid": "C046-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-07",
+     "days": 7,
+     "segment": "HRS - Cart 7D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 40
+    },
+    {
+     "send": "C046-Discount",
+     "rid": "C046-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-03",
+     "to": "2027-01-07",
+     "days": 5,
+     "segment": "HRS - ProductPage 5D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 80
+    }
+   ]
+  },
+  {
+   "id": "C047",
+   "date": "2027-01-09",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C047-Combo",
+     "rid": "C047-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "7-in-1 combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-08",
+     "days": 8,
+     "segment": "7in1 - Cart 8D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 980
+    },
+    {
+     "send": "C047-Discount",
+     "rid": "C047-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-03",
+     "to": "2027-01-08",
+     "days": 6,
+     "segment": "7in1 - ProductPage 6D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 1470
+    }
+   ]
+  },
+  {
+   "id": "C048",
+   "date": "2027-01-10",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C048-Combo",
+     "rid": "C048-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-09",
+     "days": 9,
+     "segment": "FHR - Cart 9D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 180
+    },
+    {
+     "send": "C048-Discount",
+     "rid": "C048-2",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-03",
+     "to": "2027-01-09",
+     "days": 7,
+     "segment": "FHR - ProductPage 7D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 320
+    }
+   ]
+  },
+  {
+   "id": "C049",
+   "date": "2027-01-11",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C049-Combo",
+     "rid": "C049-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Strips combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-10",
+     "days": 10,
+     "segment": "Strips - Cart 10D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 100
+    },
+    {
+     "send": "C049-Discount",
+     "rid": "C049-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2027-01-03",
+     "to": "2027-01-10",
+     "days": 8,
+     "segment": "Strips - ProductPage 8D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 160
+    }
+   ]
+  },
+  {
+   "id": "C050",
+   "date": "2027-01-11",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Callus"
+   ],
+   "audiences": [
+    {
+     "send": "C050-Discount",
+     "rid": "C050-1",
+     "product": "Callus",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Callus discount code",
+     "frm": "2027-01-03",
+     "to": "2027-01-10",
+     "days": 8,
+     "segment": "Callus - ProductPage 8D",
+     "keys": [
+      "Callus|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought Callus",
+     "est": 50
+    }
+   ]
+  },
+  {
+   "id": "C051",
+   "date": "2027-01-12",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C051-Discount",
+     "rid": "C051-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-09",
+     "to": "2027-01-11",
+     "days": 3,
+     "segment": "7in1 - ProductPage 3D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 740
+    }
+   ]
+  },
+  {
+   "id": "C052",
+   "date": "2027-01-13",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C052-Discount",
+     "rid": "C052-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-10",
+     "to": "2027-01-12",
+     "days": 3,
+     "segment": "FHR - ProductPage 3D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 140
+    }
+   ]
+  },
+  {
+   "id": "C053",
+   "date": "2027-01-13",
+   "occasion": "Lohri",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C053-Discount",
+     "rid": "C053-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Lohri: Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2027-01-07",
+     "to": "2027-01-12",
+     "days": 6,
+     "segment": "Beauty - Website 6D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "est": 3000
+    }
+   ]
+  },
+  {
+   "id": "C054",
+   "date": "2027-01-14",
+   "occasion": "Makar Sankranti",
+   "label": "Sankranti bestsellers",
+   "products": [
+    "7-in-1",
+    "FHR",
+    "BFW",
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C054-Combo",
+     "rid": "C054-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
+     "frm": "2027-01-09",
+     "to": "2027-01-13",
+     "days": 5,
+     "segment": "7in1 - Cart 5D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "est": 610
+    },
+    {
+     "send": "C054-Combo",
+     "rid": "C054-2",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
+     "frm": "2027-01-10",
+     "to": "2027-01-13",
+     "days": 4,
+     "segment": "FHR - Cart 4D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "est": 80
+    },
+    {
+     "send": "C054-Combo",
+     "rid": "C054-3",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
+     "frm": "2027-01-08",
+     "to": "2027-01-13",
+     "days": 6,
+     "segment": "BFW - Cart 6D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "est": 80
+    },
+    {
+     "send": "C054-Combo",
+     "rid": "C054-4",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
+     "frm": "2027-01-11",
+     "to": "2027-01-13",
+     "days": 3,
+     "segment": "Strips - Cart 3D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "est": 30
+    }
+   ]
+  },
+  {
+   "id": "C055",
+   "date": "2027-01-14",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C055-Combo",
+     "rid": "C055-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-08",
+     "to": "2027-01-13",
+     "days": 6,
+     "segment": "HRS - Cart 6D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 30
+    },
+    {
+     "send": "C055-Discount",
+     "rid": "C055-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-08",
+     "to": "2027-01-13",
+     "days": 6,
+     "segment": "HRS - ProductPage 6D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 90
+    }
+   ]
+  },
+  {
+   "id": "C056",
+   "date": "2027-01-15",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BBW"
+   ],
+   "audiences": [
+    {
+     "send": "C056-Discount",
+     "rid": "C056-1",
+     "product": "BBW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "BBW discount code",
+     "frm": "2027-01-03",
+     "to": "2027-01-14",
+     "days": 12,
+     "segment": "BBW - ProductPage 12D",
+     "keys": [
+      "BBW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BBW",
+     "exclude": "Anyone who has bought BBW",
+     "est": 170
+    }
+   ]
+  },
+  {
+   "id": "C057",
+   "date": "2027-01-16",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C057-Discount",
+     "rid": "C057-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-12",
+     "to": "2027-01-15",
+     "days": 4,
+     "segment": "7in1 - ProductPage 4D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 980
+    }
+   ]
+  },
+  {
+   "id": "C058",
+   "date": "2027-01-17",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C058-Discount",
+     "rid": "C058-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-13",
+     "to": "2027-01-16",
+     "days": 4,
+     "segment": "FHR - ProductPage 4D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 180
+    }
+   ]
+  },
+  {
+   "id": "C059",
+   "date": "2027-01-18",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C059-Combo",
+     "rid": "C059-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-17",
+     "days": 4,
+     "segment": "BFW - Cart 4D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 60
+    },
+    {
+     "send": "C059-Discount",
+     "rid": "C059-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2027-01-08",
+     "to": "2027-01-17",
+     "days": 10,
+     "segment": "BFW - ProductPage 10D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 220
+    }
+   ]
+  },
+  {
+   "id": "C060",
+   "date": "2027-01-19",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C060-Discount",
+     "rid": "C060-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-16",
+     "to": "2027-01-18",
+     "days": 3,
+     "segment": "7in1 - ProductPage 3D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 740
+    }
+   ]
+  },
+  {
+   "id": "C061",
+   "date": "2027-01-20",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C061-Discount",
+     "rid": "C061-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-17",
+     "to": "2027-01-19",
+     "days": 3,
+     "segment": "FHR - ProductPage 3D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 140
+    }
+   ]
+  },
+  {
+   "id": "C062",
+   "date": "2027-01-20",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C062-Combo",
+     "rid": "C062-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Strips combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-19",
+     "days": 6,
+     "segment": "Strips - Cart 6D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 60
+    },
+    {
+     "send": "C062-Discount",
+     "rid": "C062-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2027-01-11",
+     "to": "2027-01-19",
+     "days": 9,
+     "segment": "Strips - ProductPage 9D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 180
+    }
+   ]
+  },
+  {
+   "id": "C063",
+   "date": "2027-01-21",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C063-Combo",
+     "rid": "C063-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-20",
+     "days": 7,
+     "segment": "HRS - Cart 7D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 40
+    },
+    {
+     "send": "C063-Discount",
+     "rid": "C063-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-14",
+     "to": "2027-01-20",
+     "days": 7,
+     "segment": "HRS - ProductPage 7D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 100
+    }
+   ]
+  },
+  {
+   "id": "C064",
+   "date": "2027-01-22",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Electronics"
+   ],
+   "audiences": [
+    {
+     "send": "C064-Discount",
+     "rid": "C064-1",
+     "product": "Electronics",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Electronics discount (7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush)",
+     "frm": "2027-01-13",
+     "to": "2027-01-21",
+     "days": 9,
+     "segment": "Electronics - Website 9D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "ELECTRONICS",
+     "exclude": "Anyone who has bought from us",
+     "est": 4720
+    }
+   ]
+  },
+  {
+   "id": "C065",
+   "date": "2027-01-23",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C065-Combo",
+     "rid": "C065-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "7-in-1 combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-22",
+     "days": 9,
+     "segment": "7in1 - Cart 9D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 1100
+    },
+    {
+     "send": "C065-Discount",
+     "rid": "C065-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-19",
+     "to": "2027-01-22",
+     "days": 4,
+     "segment": "7in1 - ProductPage 4D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 980
+    }
+   ]
+  },
+  {
+   "id": "C066",
+   "date": "2027-01-24",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C066-Combo",
+     "rid": "C066-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-23",
+     "days": 10,
+     "segment": "FHR - Cart 10D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 200
+    },
+    {
+     "send": "C066-Discount",
+     "rid": "C066-2",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-20",
+     "to": "2027-01-23",
+     "days": 4,
+     "segment": "FHR - ProductPage 4D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 180
+    }
+   ]
+  },
+  {
+   "id": "C067",
+   "date": "2027-01-25",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C067-Combo",
+     "rid": "C067-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2027-01-18",
+     "to": "2027-01-24",
+     "days": 7,
+     "segment": "BFW - Cart 7D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 100
+    },
+    {
+     "send": "C067-Discount",
+     "rid": "C067-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2027-01-18",
+     "to": "2027-01-24",
+     "days": 7,
+     "segment": "BFW - ProductPage 7D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "est": 150
+    }
+   ]
+  },
+  {
+   "id": "C068",
+   "date": "2027-01-25",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Callus"
+   ],
+   "audiences": [
+    {
+     "send": "C068-Discount",
+     "rid": "C068-1",
+     "product": "Callus",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Callus discount code",
+     "frm": "2027-01-11",
+     "to": "2027-01-24",
+     "days": 14,
+     "segment": "Callus - ProductPage 14D",
+     "keys": [
+      "Callus|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought Callus",
+     "est": 80
+    }
+   ]
+  },
+  {
+   "id": "C069",
+   "date": "2027-01-26",
+   "occasion": "Republic Day",
+   "label": "Republic Day sale",
+   "products": [
+    "All products"
+   ],
+   "audiences": [
+    {
+     "send": "C069-Discount",
+     "rid": "C069-1",
+     "product": "All products",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Discount",
+     "offer": "Republic Day: discount on all products",
+     "frm": "2027-01-11",
+     "to": "2027-01-25",
+     "days": 15,
+     "segment": "All - Cart 15D",
+     "keys": [
+      "7in1|Added to cart",
+      "FHR|Added to cart",
+      "BFW|Added to cart",
+      "Strips|Added to cart",
+      "HRS|Added to cart",
+      "Callus|Added to cart",
+      "BBW|Added to cart",
+      "Electronics|Added to cart"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    },
+    {
+     "send": "C069-Discount",
+     "rid": "C069-2",
+     "product": "All products",
+     "stage": "Checkout drop-offs",
+     "code": "CHK",
+     "kind": "Discount",
+     "offer": "Republic Day: discount on all products",
+     "frm": "2027-01-11",
+     "to": "2027-01-25",
+     "days": 15,
+     "segment": "All - Checkout 15D",
+     "keys": [
+      "ALL|Checkout drop-offs"
+     ],
+     "fixed": true,
+     "pcode": "ALL",
+     "exclude": "Anyone who has bought from us"
+    }
+   ]
+  },
+  {
+   "id": "C070",
+   "date": "2027-01-27",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C070-Discount",
+     "rid": "C070-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-24",
+     "to": "2027-01-26",
+     "days": 3,
+     "segment": "FHR - ProductPage 3D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 140
+    }
+   ]
+  },
+  {
+   "id": "C071",
+   "date": "2027-01-27",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C071-Discount",
+     "rid": "C071-1",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2027-01-20",
+     "to": "2027-01-26",
+     "days": 7,
+     "segment": "Strips - ProductPage 7D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "est": 140
+    }
+   ]
+  },
+  {
+   "id": "C072",
+   "date": "2027-01-28",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C072-Combo",
+     "rid": "C072-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-26",
+     "to": "2027-01-27",
+     "days": 2,
+     "segment": "HRS - Cart 2D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 10
+    },
+    {
+     "send": "C072-Discount",
+     "rid": "C072-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-21",
+     "to": "2027-01-27",
+     "days": 7,
+     "segment": "HRS - ProductPage 7D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "est": 100
+    }
+   ]
+  },
+  {
+   "id": "C073",
+   "date": "2027-01-28",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C073-Discount",
+     "rid": "C073-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-23",
+     "to": "2027-01-27",
+     "days": 5,
+     "segment": "7in1 - ProductPage 5D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 1220
+    }
+   ]
+  },
+  {
+   "id": "C074",
+   "date": "2027-01-29",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C074-Discount",
+     "rid": "C074-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2027-01-22",
+     "to": "2027-01-28",
+     "days": 7,
+     "segment": "Beauty - Website 7D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "est": 3500
+    }
+   ]
+  },
+  {
+   "id": "C075",
+   "date": "2027-01-29",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BBW"
+   ],
+   "audiences": [
+    {
+     "send": "C075-Discount",
+     "rid": "C075-1",
+     "product": "BBW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "BBW discount code",
+     "frm": "2027-01-15",
+     "to": "2027-01-28",
+     "days": 14,
+     "segment": "BBW - ProductPage 14D",
+     "keys": [
+      "BBW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BBW",
+     "exclude": "Anyone who has bought BBW",
+     "est": 200
+    }
+   ]
+  },
+  {
+   "id": "C076",
+   "date": "2027-01-30",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C076-Combo",
+     "rid": "C076-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "7-in-1 combos",
+     "frm": "2027-01-26",
+     "to": "2027-01-29",
+     "days": 4,
+     "segment": "7in1 - Cart 4D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 490
+    },
+    {
+     "send": "C076-Discount",
+     "rid": "C076-2",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹100 off 7-in-1 code",
+     "frm": "2027-01-28",
+     "to": "2027-01-29",
+     "days": 2,
+     "segment": "7in1 - ProductPage 2D",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "est": 490
+    }
+   ]
+  },
+  {
+   "id": "C077",
+   "date": "2027-01-31",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C077-Combo",
+     "rid": "C077-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2027-01-26",
+     "to": "2027-01-30",
+     "days": 5,
+     "segment": "FHR - Cart 5D",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 100
+    },
+    {
+     "send": "C077-Discount",
+     "rid": "C077-2",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2027-01-27",
+     "to": "2027-01-30",
+     "days": 4,
+     "segment": "FHR - ProductPage 4D",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "est": 180
+    }
+   ]
+  }
+ ],
+ "festivals": [
+  {
+   "name": "Christmas",
+   "start": "2026-12-15",
+   "end": "2026-12-25"
+  },
+  {
+   "name": "New Year",
+   "start": "2026-12-26",
+   "end": "2027-01-05"
+  },
+  {
+   "name": "Lohri",
+   "start": "2027-01-13",
+   "end": "2027-01-13"
+  },
+  {
+   "name": "Makar Sankranti",
+   "start": "2027-01-14",
+   "end": "2027-01-15"
+  },
+  {
+   "name": "Republic Day",
+   "start": "2027-01-26",
+   "end": "2027-01-26"
+  }
+ ],
+ "paydays": [
+  "2026-12-01",
+  "2026-12-03",
+  "2026-12-07",
+  "2027-01-01",
+  "2027-01-03",
+  "2027-01-07"
+ ],
+ "cut": [
+  {
+   "id": "C014",
+   "date": "2026-12-13",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C014-Combo",
+     "rid": "C014-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2026-12-06",
+     "to": "2026-12-12",
+     "days": 7,
+     "segment": "FHR_ATC_06DEC-12DEC",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR"
+    }
+   ],
+   "why": "FHR sends to cart visitors brought 1 order from 7 campaigns. The FHR cart flow already reaches them."
+  },
+  {
+   "id": "C015",
+   "date": "2026-12-14",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C015-Combo",
+     "rid": "C015-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2026-12-08",
+     "to": "2026-12-13",
+     "days": 6,
+     "segment": "BFW_ATC_08DEC-13DEC",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW"
+    },
+    {
+     "send": "C015-Discount",
+     "rid": "C015-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2026-12-08",
+     "to": "2026-12-13",
+     "days": 6,
+     "segment": "BFW_PP_08DEC-13DEC",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW"
+    }
+   ],
+   "why": "Single Face Wax sends lose money. Moved into one Christmas bundle send on 21 Dec."
+  },
+  {
+   "id": "C018",
+   "date": "2026-12-15",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BBW"
+   ],
+   "audiences": [
+    {
+     "send": "C018-Discount",
+     "rid": "C018-1",
+     "product": "BBW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "BBW discount code",
+     "frm": "2026-12-03",
+     "to": "2026-12-14",
+     "days": 12,
+     "segment": "BBW_PP_03DEC-14DEC",
+     "keys": [
+      "BBW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BBW",
+     "exclude": "Anyone who has bought BBW"
+    }
+   ],
+   "why": "Low order value and only one order so far."
+  },
+  {
+   "id": "C019",
+   "date": "2026-12-16",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C019-Discount",
+     "rid": "C019-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2026-12-13",
+     "to": "2026-12-15",
+     "days": 3,
+     "segment": "FHR_PP_13DEC-15DEC",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR"
+    }
+   ],
+   "why": "Three days after the last FHR send. The 20 Dec send now covers these visitors."
+  },
+  {
+   "id": "C021",
+   "date": "2026-12-17",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C021-Combo",
+     "rid": "C021-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2026-12-10",
+     "to": "2026-12-16",
+     "days": 7,
+     "segment": "HRS_ATC_10DEC-16DEC",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS"
+    },
+    {
+     "send": "C021-Discount",
+     "rid": "C021-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2026-12-10",
+     "to": "2026-12-16",
+     "days": 7,
+     "segment": "HRS_PP_10DEC-16DEC",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS"
+    }
+   ],
+   "why": "No HRS campaign has brought an order since October. The HRS flows do, so HRS stays on flows only."
+  },
+  {
+   "id": "C022",
+   "date": "2026-12-18",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Electronics"
+   ],
+   "audiences": [
+    {
+     "send": "C022-Discount",
+     "rid": "C022-1",
+     "product": "Electronics",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Electronics discount (7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush)",
+     "frm": "2026-12-11",
+     "to": "2026-12-17",
+     "days": 7,
+     "segment": "ELECTRONICS_SITE_11DEC-17DEC",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "ELECTRONICS",
+     "exclude": "Anyone who has bought from us"
+    }
+   ],
+   "why": "Replaced by a 7-in-1 combo send to people who left at checkout: fewer messages, higher order value."
+  },
+  {
+   "id": "C027",
+   "date": "2026-12-23",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C027-Discount",
+     "rid": "C027-1",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off FHR code",
+     "frm": "2026-12-20",
+     "to": "2026-12-22",
+     "days": 3,
+     "segment": "FHR_PP_20DEC-22DEC",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR"
+    }
+   ],
+   "why": "Three days after the last FHR send. The 29 Dec send covers these visitors."
+  },
+  {
+   "id": "C028",
+   "date": "2026-12-23",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C028-Combo",
+     "rid": "C028-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Strips combos",
+     "frm": "2026-12-16",
+     "to": "2026-12-22",
+     "days": 7,
+     "segment": "STRIPS_ATC_16DEC-22DEC",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips"
+    },
+    {
+     "send": "C028-Discount",
+     "rid": "C028-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2026-12-16",
+     "to": "2026-12-22",
+     "days": 7,
+     "segment": "STRIPS_PP_16DEC-22DEC",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips"
+    }
+   ],
+   "why": "Strips sell better as a bundle. One Christmas send (16 Dec) and one New Year send (27 Dec) are enough."
+  },
+  {
+   "id": "C029",
+   "date": "2026-12-24",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C029-Combo",
+     "rid": "C029-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2026-12-17",
+     "to": "2026-12-23",
+     "days": 7,
+     "segment": "HRS_ATC_17DEC-23DEC",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS"
+    },
+    {
+     "send": "C029-Discount",
+     "rid": "C029-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2026-12-17",
+     "to": "2026-12-23",
+     "days": 7,
+     "segment": "HRS_PP_17DEC-23DEC",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS"
+    }
+   ],
+   "why": "No HRS campaign has brought an order since October. The HRS flows do, so HRS stays on flows only."
+  },
+  {
+   "id": "C030",
+   "date": "2026-12-25",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C030-Discount",
+     "rid": "C030-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Christmas: Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2026-12-18",
+     "to": "2026-12-24",
+     "days": 7,
+     "segment": "BEAUTY_SITE_18DEC-24DEC",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us"
+    }
+   ],
+   "why": "Messages to all website visitors cost the most and return the least. Beauty ones gave back ₹0.14 for every ₹1."
+  },
+  {
+   "id": "C031",
+   "date": "2026-12-26",
+   "occasion": "Christmas",
+   "label": "Christmas electronics",
+   "products": [
+    "7-in-1",
+    "FHR",
+    "Callus",
+    "Electronics"
+   ],
+   "audiences": [
+    {
+     "send": "C031-Combo",
+     "rid": "C031-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Christmas: combos on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-19",
+     "to": "2026-12-25",
+     "days": 7,
+     "segment": "7IN1_ATC_19DEC-25DEC",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Combo",
+     "rid": "C031-2",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Christmas: combos on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-20",
+     "to": "2026-12-25",
+     "days": 6,
+     "segment": "FHR_ATC_20DEC-25DEC",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Combo",
+     "rid": "C031-3",
+     "product": "Callus",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Christmas: combos on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-01",
+     "to": "2026-12-25",
+     "days": 25,
+     "segment": "CALLUS_ATC_01DEC-25DEC",
+     "keys": [
+      "Callus|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Combo",
+     "rid": "C031-4",
+     "product": "Electronics",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Christmas: combos on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-01",
+     "to": "2026-12-25",
+     "days": 25,
+     "segment": "ELECTRONICS_ATC_01DEC-25DEC",
+     "keys": [
+      "Electronics|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "ELECTRONICS",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Discount",
+     "rid": "C031-5",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Christmas: discount on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-22",
+     "to": "2026-12-25",
+     "days": 4,
+     "segment": "7IN1_PP_22DEC-25DEC",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Discount",
+     "rid": "C031-6",
+     "product": "FHR",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Christmas: discount on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-23",
+     "to": "2026-12-25",
+     "days": 3,
+     "segment": "FHR_PP_23DEC-25DEC",
+     "keys": [
+      "FHR|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Discount",
+     "rid": "C031-7",
+     "product": "Callus",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Christmas: discount on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-14",
+     "to": "2026-12-25",
+     "days": 12,
+     "segment": "CALLUS_PP_14DEC-25DEC",
+     "keys": [
+      "Callus|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    },
+    {
+     "send": "C031-Discount",
+     "rid": "C031-8",
+     "product": "Electronics",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Christmas: discount on 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "frm": "2026-12-03",
+     "to": "2026-12-25",
+     "days": 23,
+     "segment": "ELECTRONICS_PP_03DEC-25DEC",
+     "keys": [
+      "Electronics|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "ELECTRONICS",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR, Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush"
+    }
+   ],
+   "why": "Eight audiences at once, and Christmas is over by then. Replaced by 7-in-1 only, with the New Year message."
+  },
+  {
+   "id": "C032",
+   "date": "2026-12-28",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "7-in-1"
+   ],
+   "audiences": [
+    {
+     "send": "C032-Discount",
+     "rid": "C032-1",
+     "product": "7-in-1",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: ₹100 off 7-in-1 code",
+     "frm": "2026-12-26",
+     "to": "2026-12-27",
+     "days": 2,
+     "segment": "7IN1_PP_26DEC-27DEC",
+     "keys": [
+      "7in1|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1"
+    }
+   ],
+   "why": "Two days after the 26 Dec 7-in-1 send. The 30 Dec send covers these visitors."
+  },
+  {
+   "id": "C037",
+   "date": "2026-12-30",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C037-Combo",
+     "rid": "C037-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "New Year: HRS combos",
+     "frm": "2026-12-24",
+     "to": "2026-12-29",
+     "days": 6,
+     "segment": "HRS_ATC_24DEC-29DEC",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS"
+    },
+    {
+     "send": "C037-Discount",
+     "rid": "C037-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: ₹50 off HRS code",
+     "frm": "2026-12-24",
+     "to": "2026-12-29",
+     "days": 6,
+     "segment": "HRS_PP_24DEC-29DEC",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS"
+    }
+   ],
+   "why": "No HRS campaign has brought an order since October. The HRS flows do, so HRS stays on flows only."
+  },
+  {
+   "id": "C039",
+   "date": "2026-12-31",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C039-Discount",
+     "rid": "C039-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "New Year: Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2026-12-25",
+     "to": "2026-12-30",
+     "days": 6,
+     "segment": "BEAUTY_SITE_25DEC-30DEC",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us"
+    }
+   ],
+   "why": "Messages to all website visitors cost the most and return the least. Beauty ones gave back ₹0.14 for every ₹1."
+  },
+  {
+   "id": "C038",
+   "date": "2026-12-31",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C038-Combo",
+     "rid": "C038-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "New Year: FHR combos",
+     "frm": "2026-12-26",
+     "to": "2026-12-30",
+     "days": 5,
+     "segment": "FHR_ATC_26DEC-30DEC",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR"
+    }
+   ],
+   "why": "Joined with the 29 Dec FHR send."
+  }
+ ],
+ "proposed": true,
+ "plan": {
+  "month": "2026-12",
+  "from": "2026-12-12",
+  "oldSends": 41,
+  "newSends": 25,
+  "oldCost": 22030,
+  "newCost": 12770
+ },
+ "flowTemplates": {
+  "7in1 - Product Page": {
+   "Christmas": "uy_7in1_christmas_pageview_dec_v2",
+   "New Year": "uy_7in1_newyear_pageview_dec"
+  },
+  "7in1 - Cart": {
+   "Christmas": "uy_7in1_christmas_cart_dec_v2",
+   "New Year": "uy_7in1_newyear_cart_dec"
+  },
+  "7in1 - Checkout": {
+   "Christmas": "uy_7in1_christmas_checkout_dec_v2",
+   "New Year": "uy_7in1_newyear_checkout_dec"
+  },
+  "FHR - Product Page": {
+   "Christmas": "uy_fhr_christmas_pageview_dec",
+   "New Year": "uy_fhr_newyear_pageview_dec"
+  },
+  "FHR - Cart": {
+   "Christmas": "uy_fhr_christmas_cart_dec",
+   "New Year": "uy_fhr_newyear_cart_dec"
+  },
+  "FHR - Checkout": {
+   "Christmas": "uy_fhr_christmas_checkout_dec",
+   "New Year": "uy_fhr_newyear_checkout_dec"
+  },
+  "BFW - Product Page": {
+   "Christmas": "uy_bfw_christmas_pageview_dec_v2",
+   "New Year": "uy_bfw_newyear_pageview_dec_v2"
+  },
+  "BFW - Cart": {
+   "Christmas": "uy_bfw_christmas_cart_dec_v2",
+   "New Year": "uy_bfw_newyear_cart_dec_v2"
+  },
+  "BFW - Checkout": {
+   "Christmas": "uy_bfw_christmas_checkout_dec_v2",
+   "New Year": "uy_bfw_newyear_checkout_dec_v2"
+  },
+  "Strips - Product Page": {
+   "Christmas": "uy_lfs_christmas_pageview_dec",
+   "New Year": "uy_lfs_newyear_pageview_dec"
+  },
+  "Strips - Cart": {
+   "Christmas": "uy_lfs_christmas_cart_dec",
+   "New Year": "uy_lfs_newyear_cart_dec"
+  },
+  "Strips - Checkout": {
+   "Christmas": "uy_lfs_christmas_checkout_dec",
+   "New Year": "uy_lfs_newyear_checkout_dec"
+  }
+ },
+ "flowNotes": {
+  "All - Product Page": "It was edited on 8 December and now leaves out 83 products, including the 7-in-1."
+ }
+}

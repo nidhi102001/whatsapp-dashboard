@@ -1,9 +1,13 @@
 # UrbanYog WhatsApp dashboard
 
-Campaign and flow results from KwikEngage, as a web page on GitHub Pages.
+One page for everything on WhatsApp: home (campaigns and flows together),
+campaign schedule, campaign results and flow results. Hosted on GitHub Pages.
 
 - `docs/index.html` is the dashboard.
 - `docs/data/*.csv` holds the numbers. `docs/data/updated.json` says when they were pulled.
+- `docs/data/plan.json` is the campaign schedule (`campaigns`), what was removed
+  from it (`cut`) and the festive message for each flow (`flowTemplates`).
+  `"proposed": true` marks a plan that isn't approved yet.
 - `publish.sh` copies fresh CSVs into `docs/data` and pushes them to GitHub.
 
 ## How it stays up to date

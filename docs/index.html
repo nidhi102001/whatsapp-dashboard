@@ -165,6 +165,7 @@ const sum = (rows) => rows.reduce((o, r) => { o.n++; ['sent', 'clicked', 'orders
 const group = (rows, key) => { const m = new Map(); rows.forEach((r) => { const k = key(r); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); }); return m; };
 const hit = (r) => (!S.cat || r.category === S.cat) && (!S.product || r.product === S.product);
 const within = (rows, a, b) => rows.filter((r) => r.date >= a && r.date <= b && hit(r));
+const lastDay = () => { const a = at ? new Date(Date.parse(at) + 5.5 * 36e5).toISOString().slice(0, 10) : today(); return a < today() ? a : today(); };
 const first = () => [...C, ...FD].reduce((m, r) => r.date < m ? r.date : m, today());
 function range() {
   const t = today(), m1 = t.slice(0, 8) + '01', pm = (d) => { const [y, m] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 10); };
@@ -179,6 +180,8 @@ function range() {
     default: s = m1; ps = pm(m1); pe = add(ps, gap(s, e)); if (pe >= m1) pe = add(m1, -1);
   }
   if (!ps) { pe = add(s, -1); ps = add(pe, -gap(s, e)); }
+  // compare like with like: stop both periods at the last day that has data
+  const L = lastDay(); if (e > L && L >= s) { if (pe) pe = add(pe, -gap(L, e)); e = L; }
   return ps < first() ? { s, e } : { s, e, ps, pe };
 }
 const label = (p) => p === 'All products' ? 'All-product messages' : p;
@@ -196,7 +199,7 @@ let SENDS = [], CUTS = [], EXTRA = [];
 function prepPlan() {
   const byName = new Map(C.map((r) => [norm(r.campaign), r])), used = new Set(), last = {}, t = today();
   const split = (c) => [...group(c.audiences, (a) => a.send)].map(([id, list]) => ({ id, c, date: c.date, list, kind: list[0].kind, offer: list[0].offer, exclude: list[0].exclude, template: list[0].template, change: list[0].change, name: campName(c, list) }));
-  SENDS = P.campaigns.flatMap(split).sort((a, b) => a.date.localeCompare(b.date));
+  SENDS = P.campaigns.flatMap(split).sort((a, b) => a.date.localeCompare(b.date) || (a.list[0].time || '').localeCompare(b.list[0].time || ''));
   SENDS.forEach((s) => {
     s.hit = byName.get(norm(s.name)); if (s.hit) used.add(s.hit);
     s.state = s.hit ? 'sent' : s.date < t ? 'missed' : s.date === t ? 'today' : 'next';
@@ -213,6 +216,47 @@ function prepPlan() {
   const start = P.campaigns[0].date; EXTRA = C.filter((r) => r.date >= start && !used.has(r));
 }
 const past = (s) => { const a = s.list[0], p = DASH[a.segProduct ? 'ALL' : a.pcode]; const r = sum(C.filter((c) => c.product === p && audOf(c) === a.code && c !== s.hit)); return r.n && s.list.length === 1 ? r : null; };
+
+// ---------- best time, day and audience ----------
+// Rank by orders per 1,000 messages. A time, day or audience needs 3+ campaigns and 3+ orders to count;
+// otherwise use the product, then its category, then all products.
+const CATOF = (p) => (C.find((r) => r.product === p) || {}).category;
+function pick(rows, key, byRoas) {
+  const m = new Map(); rows.forEach((r) => { const k = key(r), g = m.get(k) || { k, n: 0, sent: 0, orders: 0, sales: 0, cost: 0, t: {} }; g.n++; g.sent += r.sent; g.orders += r.orders; g.sales += r.sales; g.cost += r.cost; g.t[r.time] = (g.t[r.time] || 0) + 1; m.set(k, g); });
+  const f = (g) => byRoas ? roas(g) : g.orders / g.sent;
+  return [...m.values()].filter((g) => g.n >= 3 && g.orders >= 3).sort((a, b) => f(b) - f(a) || b.orders - a.orders)[0] || null;
+}
+function bestFor(product, what, aud) {
+  const lv = []; if (product && aud) lv.push([label(product) + ', ' + WHO[aud].toLowerCase(), C.filter((r) => r.product === product && audOf(r) === aud)]);
+  if (product) lv.push([label(product), C.filter((r) => r.product === product)]);
+  if (what === 'aud' && product) return (pick(lv[lv.length - 1][1], audOf, true) && { from: lv[lv.length - 1][0], g: pick(lv[lv.length - 1][1], audOf, true) }) || null;
+  const cat = product ? CATOF(product) : null; if (cat && cat !== 'Sitewide') lv.push([cat, C.filter((r) => r.category === cat)]); lv.push(['All products', C]);
+  for (const [from, rows] of lv) { const g = pick(rows, what === 'time' ? (r) => num(r.hour) : what === 'day' ? (r) => r.weekday : audOf, what === 'aud'); if (g) return { from, g }; }
+  return null;
+}
+const hourLabel = (k) => clock(String(k).padStart(2, '0') + ':00').replace(':00', '') + '–' + clock(String((k + 1) % 24).padStart(2, '0') + ':00').replace(':00', '');
+const DAYS = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+function bestCell(b, txt, own) {
+  if (!b) return h('span', { class: 'k' }, 'Not enough data yet');
+  const by = b.g.n + ' campaigns, ' + plural(b.g.orders, 'order');
+  return [txt(b.g.k), h('small', {}, b.from === own ? by : 'From ' + b.from + ': ' + by)];
+}
+function bestTable() {
+  const rows = [], prods = uniq(C.filter((r) => hit(r)).map((r) => r.product)).filter((p) => p !== 'All products' || !S.cat);
+  const line = (name, prod, catRows, aud) => {
+    const t = prod ? bestFor(prod, 'time', aud) : { from: name, g: pick(catRows, (r) => num(r.hour)) }, d = prod ? bestFor(prod, 'day', aud) : { from: name, g: pick(catRows, (r) => r.weekday) }, a = aud ? null : prod ? bestFor(prod, 'aud') : { from: name, g: pick(catRows, audOf, true) };
+    const fix = (b) => b && b.g ? b : null;
+    rows.push([aud ? h('span', { style: 'padding-left:14px' }, '↳ ' + WHO[aud]) : h('b', {}, name), bestCell(fix(t), hourLabel, aud ? label(prod) + ', ' + WHO[aud].toLowerCase() : name), bestCell(fix(d), (k) => DAYS[k], aud ? label(prod) + ', ' + WHO[aud].toLowerCase() : name), aud ? '' : bestCell(fix(a), (k) => WHO[k] + ' (' + x(roas(a.g)) + ')', name)]);
+  };
+  if (!S.cat && !S.product) line('All products', null, C);
+  ['Electronics', 'Beauty'].filter((c) => !S.cat || S.cat === c).forEach((c) => { if (!S.product) line(c, null, C.filter((r) => r.category === c)); });
+  prods.filter((p) => !S.product || p === S.product).sort((a, b) => sum(C.filter((r) => r.product === b)).orders - sum(C.filter((r) => r.product === a)).orders).forEach((p) => {
+    line(label(p), p);
+    uniq(C.filter((r) => r.product === p).map(audOf)).filter((k) => C.filter((r) => r.product === p && audOf(r) === k).length >= 2).forEach((k) => line('', p, null, k));
+  });
+  return card('Best time to send', 'From every campaign since ' + fd(first(), { day: 'numeric', month: 'short' }) + ', whatever dates are picked above. Best means most orders per 1,000 messages; a time, day or audience needs at least 3 campaigns and 3 orders to count. With too little data, the product’s category is used, then all products.',
+    table([['', 'w'], ['Best time', ''], ['Best day', ''], ['Best audience', '']], rows, 'No campaigns yet.'));
+}
 
 // ---------- flow message check ----------
 function season(d) { const f = P.festivals.find((z) => z.start <= d && z.end >= d && ['Christmas', 'New Year'].includes(z.name)); return f || null; }
@@ -300,8 +344,8 @@ const named = (k, v) => h('div', { class: 'row' }, h('span', { class: 'k' }, k),
 function sendCard(s) {
   const st = { sent: ['good', '✓ Sent'], missed: ['bad', 'Not sent'], today: ['acc', 'Today'], next: ['', 'Planned'] }[s.state], pr = s.state !== 'sent' && past(s);
   return h('div', { class: 'send' }, h('div', { class: 'row' }, h('b', {}, s.c.products.join(', ')), h('span', { class: 'pill acc' }, s.kind === 'Combo' ? 'Combos' : 'Offer'), h('span', { class: 'grow' }), h('span', { class: 'pill ' + st[0] }, st[1])),
-    h('div', {}, s.offer), h('div', { class: 'k' }, s.list.map((a) => WHO[a.code] + (s.state === 'sent' ? '' : ', last ' + plural(a.days, 'day'))).join(' · ')),
-    s.hit ? h('div', {}, h('b', {}, inr(s.hit.sales)), ' sales · ' + plural(s.hit.orders, 'order') + ' · ' + inr(s.hit.cost) + ' spent · ', rp(s.hit)) : h('div', { class: 'k' }, (s.est ? 'About ' + inr(s.est) + ' to send. ' : '') + (pr ? 'Sends like this have returned ' + x(roas(pr)) + ' (' + plural(pr.n, 'campaign') + ', ' + plural(pr.orders, 'order') + ').' : '')),
+    h('div', {}, s.offer), s.state !== 'sent' && s.list[0].time && h('div', {}, h('b', {}, 'Send at ' + clock(s.list[0].time)), h('span', { class: 'k' }, ' · ' + s.list[0].timeWhy)), h('div', { class: 'k' }, s.list.map((a) => WHO[a.code] + (s.state === 'sent' ? '' : ', last ' + plural(a.days, 'day'))).join(' · ')),
+    s.hit ? h('div', {}, h('span', { class: 'k' }, 'Sent ' + clock(s.hit.time) + ' · '), h('b', {}, inr(s.hit.sales)), ' sales · ' + plural(s.hit.orders, 'order') + ' · ' + inr(s.hit.cost) + ' spent · ', rp(s.hit)) : h('div', { class: 'k' }, (s.est ? 'About ' + inr(s.est) + ' to send. ' : '') + (pr ? 'Sends like this have returned ' + x(roas(pr)) + ' (' + plural(pr.n, 'campaign') + ', ' + plural(pr.orders, 'order') + ').' : '')),
     s.change && s.state !== 'sent' && h('div', { class: 'k' }, h('span', { class: 'pill warn' }, 'Changed'), ' ' + s.change),
     s.state !== 'sent' && h('details', {}, h('summary', { class: 'k' }, 'Names for KwikEngage'), named('Campaign', s.name), s.list.map((a) => named('Segment', a.seg)), s.template && named('Template', s.template), h('div', { class: 'k' }, 'Leave out: ' + s.exclude)));
 }
@@ -324,16 +368,16 @@ function planCard() {
   const line = (b, t) => h('li', {}, h('div', {}, h('p', {}, h('b', {}, b)), h('small', {}, t)));
   return card(P.proposed ? 'December plan (proposed)' : 'December plan', (P.proposed ? 'Until this is approved, the daily drafts still follow the old plan. ' : '') + 'Built from November: flows returned ' + x(roas(novF)) + ', campaigns only ' + x(roas(nov)) + '.',
     h('div', { class: 'vs' }, h('div', {}, h('h3', {}, 'Sends left in December'), h('p', { class: 'big' }, p.newSends + ' sends'), h('p', {}, 'The old plan had ' + p.oldSends)), h('div', {}, h('h3', {}, 'Cost of those sends'), h('p', { class: 'big' }, 'About ' + inr(p.newCost)), h('p', {}, cut + '% less than the old plan (about ' + inr(p.oldCost) + ')')), h('div', {}, h('h3', {}, 'Spent so far this month'), h('p', { class: 'big' }, inr(now.cost)), h('p', {}, 'November total was ' + inr(nov.cost)))),
-    h('ul', { class: 'todo' }, line('More 7-in-1', 'Electronics campaigns returned ' + x(roas(el)) + ' in November with an average order of ' + inr(aov(el)) + '. 7-in-1 to people who added to cart returned ' + x(roas(sum(N.filter((r) => r.product === '7-in-1' && audOf(r) === 'ATC')))) + ', so it goes out every week.'), line('Beauty sells bundles only', 'Beauty campaigns returned ' + x(roas(be)) + ' with an average order of ' + inr(aov(be)) + '. Face Wax and Strips now lead with the Pack of 2 and combos, once for Christmas and once for New Year.'), line('No more sends to all website visitors in December', 'Beauty and Electronics sends to everyone who visited are the biggest of the regular sends and sell the least per rupee. HRS and BBW campaigns stop too; their flows keep running.'), line('Flows come first', 'Every live flow is checked against the season and the offer on the Flow results page.')));
+    h('ul', { class: 'todo' }, line('More 7-in-1', 'Electronics campaigns returned ' + x(roas(el)) + ' in November with an average order of ' + inr(aov(el)) + '. 7-in-1 to people who added to cart returned ' + x(roas(sum(N.filter((r) => r.product === '7-in-1' && audOf(r) === 'ATC')))) + ', so it goes out every week.'), line('Beauty sells bundles only', 'Beauty campaigns returned ' + x(roas(be)) + ' with an average order of ' + inr(aov(be)) + '. Face Wax and Strips now lead with the Pack of 2 and combos, once for Christmas and once for New Year.'), line('No more sends to all website visitors in December', 'Beauty and Electronics sends to everyone who visited are the biggest of the regular sends and sell the least per rupee. HRS and BBW campaigns stop too; their flows keep running.'), line('Each send at its best day, time and audience', 'Every send below shows its time and why. 7-in-1 goes out on Thursdays and Saturdays; FHR on Mondays; Strips and Face Wax on Thursdays. FHR, Strips and Face Wax go to product page visitors only, because their cart sends returned under ₹0.60 for every ₹1.'), line('Flows come first', 'Every live flow is checked against the season and the offer on the Flow results page.')));
 }
 function campaigns() {
   const r = range(), c = within(C, r.s, r.e), s = sum(c);
-  const best = (rows, key, lab) => { let b = null; group(rows, key).forEach((g, k) => { const o = sum(g).orders; if (o && (!b || o > b.o)) b = { k, o }; }); return b ? [lab(b.k), h('small', {}, b.o + ' of ' + plural(sum(rows).orders, 'order'))] : '—'; };
-  const hr = (k) => clock(String(k).padStart(2, '0') + ':00') + ' to ' + clock(String((num(k) + 1) % 24).padStart(2, '0') + ':00'), prods = [...group(c, (q) => q.product)].map(([p, g]) => ({ p, g, s: sum(g) })).sort((a, b) => b.s.sales - a.s.sales || b.s.cost - a.s.cost);
+  const prods = [...group(c, (q) => q.product)].map(([p, g]) => ({ p, g, s: sum(g) })).sort((a, b) => b.s.sales - a.s.sales || b.s.cost - a.s.cost);
   const auds = [...group(c, audOf)].map(([k, g]) => ({ k, s: sum(g) })).sort((a, b) => roas(b.s) - roas(a.s));
   return h('section', {}, kpis(s, r.ps && sum(within(C, r.ps, r.pe)), plural(s.n, 'campaign') + ' sent'),
     h('div', { class: 'two' }, card('Campaign sales by day', 'On the day each campaign was sent', chart([{ name: 'Campaigns', rows: c, color: 'var(--camps)' }], r)), card('Who the campaigns went to', 'Best return first', table([['Audience', 'w'], ['Spent', 'n'], ['Sales', 'n'], ['Orders', 'n'], ['ROAS', 'n']], auds.map((a) => [WHO[a.k], inr(a.s.cost), inr(a.s.sales), int(a.s.orders), rp(a.s)]), 'No campaigns in these dates.'))),
-    card('Results by product', 'Best time and day are the ones that brought the most orders', table([['Product', 'w'], ['Campaigns', 'n'], ['Spent', 'n'], ['Sales', 'n'], ['Orders', 'n'], ['Average order', 'n'], ['ROAS', 'n'], ['Best time', ''], ['Best day', '']], prods.map((q) => [label(q.p), int(q.s.n), inr(q.s.cost), inr(q.s.sales), int(q.s.orders), q.s.orders ? inr(aov(q.s)) : '—', rp(q.s), best(q.g, (z) => z.hour, hr), best(q.g, (z) => z.weekday, (k) => k)]), 'No campaigns in these dates.')),
+    bestTable(),
+    card('Results by product', 'For the dates picked above', table([['Product', 'w'], ['Campaigns', 'n'], ['Spent', 'n'], ['Sales', 'n'], ['Orders', 'n'], ['Average order', 'n'], ['ROAS', 'n']], prods.map((q) => [label(q.p), int(q.s.n), inr(q.s.cost), inr(q.s.sales), int(q.s.orders), q.s.orders ? inr(aov(q.s)) : '—', rp(q.s)]), 'No campaigns in these dates.')),
     card('Every campaign', 'Newest first', table([['Sent', ''], ['Campaign', 'w'], ['Product', ''], ['Messages', 'n'], ['Clicks', 'n'], ['Orders', 'n'], ['Spent', 'n'], ['Sales', 'n'], ['ROAS', 'n']], [...c].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).map((q) => [[fd(q.date), h('small', {}, clock(q.time))], q.campaign, label(q.product), int(q.sent), int(q.clicked), int(q.orders), inr(q.cost), inr(q.sales), rp(q)]), 'No campaigns in these dates.')));
 }
 function flows() {

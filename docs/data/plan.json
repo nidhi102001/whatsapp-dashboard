@@ -34,7 +34,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     },
     {
      "send": "C001-Discount",
@@ -53,7 +55,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "21:30",
+     "timeWhy": "Best time for All products checkout drop-offs: 15 orders from 3 campaigns sent between 9 and 10 PM"
     }
    ]
   },
@@ -90,7 +94,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Bought in last 60 days (All - Buyers 60D) + already got 1 Dec Pay Day (All - Cart 10D, All - Checkout 30D)"
+     "exclude": "Bought in last 60 days (All - Buyers 60D) + already got 1 Dec Pay Day (All - Cart 10D, All - Checkout 30D)",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     }
    ]
   },
@@ -121,6 +127,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 490
     },
     {
@@ -141,6 +149,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 240
     }
    ]
@@ -172,6 +182,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "20:30",
+     "timeWhy": "Best time for FHR: 15 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 100
     },
     {
@@ -192,6 +204,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 90
     }
    ]
@@ -222,7 +236,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Bought in last 60 days (All - Buyers 60D) + already got 4 Dec Pay Day (All - ProductPage 15D as sent on 4 Dec)"
+     "exclude": "Bought in last 60 days (All - Buyers 60D) + already got 4 Dec Pay Day (All - ProductPage 15D as sent on 4 Dec)",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     }
    ]
   },
@@ -253,6 +269,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 740
     }
    ]
@@ -284,6 +302,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 100
     },
     {
@@ -304,6 +324,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 90
     }
    ]
@@ -335,6 +357,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 140
     }
    ]
@@ -366,6 +390,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips: 4 orders from 6 campaigns sent between 8 and 9 PM",
      "est": 80
     },
     {
@@ -386,6 +412,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 4 orders from 5 campaigns sent between 8 and 9 PM",
      "est": 100
     }
    ]
@@ -417,6 +445,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 40
     },
     {
@@ -437,6 +467,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 90
     }
    ]
@@ -468,6 +500,8 @@
      "fixed": false,
      "pcode": "BEAUTY",
      "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 2000
     }
    ]
@@ -499,6 +533,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 850
     },
     {
@@ -519,6 +555,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 980
     }
    ]
@@ -550,44 +588,15 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 180
     }
    ]
   },
   {
-   "id": "C016",
-   "date": "2026-12-14",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "Callus"
-   ],
-   "audiences": [
-    {
-     "send": "C016-Discount",
-     "rid": "C016-1",
-     "product": "Callus",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "Callus discount code",
-     "frm": "2026-12-04",
-     "to": "2026-12-13",
-     "days": 10,
-     "segment": "Callus - ProductPage 10D",
-     "keys": [
-      "Callus|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "CALLUS",
-     "exclude": "Anyone who has bought Callus",
-     "est": 60
-    }
-   ]
-  },
-  {
    "id": "C017",
-   "date": "2026-12-15",
+   "date": "2026-12-17",
    "occasion": "Christmas",
    "label": "",
    "products": [
@@ -595,17 +604,41 @@
    ],
    "audiences": [
     {
+     "send": "C017-Combo",
+     "rid": "C013-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Christmas: 7-in-1 combos",
+     "frm": "2026-12-12",
+     "to": "2026-12-16",
+     "days": 5,
+     "segment": "7in1 - Cart 5D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_christmas_carousel_dec",
+     "change": "Moved from 15 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹6.22 back for every ₹1).",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
+     "est": 610
+    },
+    {
      "send": "C017-Discount",
      "rid": "C017-1",
      "product": "7-in-1",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "₹100 off 7-in-1 code",
+     "offer": "Christmas: ₹100 off 7-in-1 code",
      "frm": "2026-12-12",
-     "to": "2026-12-14",
-     "days": 3,
-     "segment": "7in1 - ProductPage 3D",
+     "to": "2026-12-16",
+     "days": 5,
+     "segment": "7in1 - ProductPage 5D",
      "keys": [
       "7in1|Product page visitors"
      ],
@@ -613,13 +646,16 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_100off_dec",
-     "est": 740
+     "change": "Moved from 15 Dec to Thursday, a strong day for 7-in-1.",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
+     "est": 1220
     }
    ]
   },
   {
    "id": "C020",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "occasion": "Christmas",
    "label": "",
    "products": [
@@ -627,39 +663,17 @@
    ],
    "audiences": [
     {
-     "send": "C020-Combo",
-     "rid": "C020-1",
-     "product": "Strips",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Bundles: Pack of 2 at ₹449, Pack of 3 at ₹629, Hair Removal Duo at ₹659",
-     "frm": "2026-12-09",
-     "to": "2026-12-15",
-     "days": 7,
-     "segment": "Strips - Cart 7D",
-     "keys": [
-      "Strips|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "template": "uy_lfs_christmas_carousel_dec",
-     "change": "Bundles only, higher value first.",
-     "est": 70
-    },
-    {
      "send": "C020-Discount",
      "rid": "C020-2",
      "product": "Strips",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "Pack of 2 at ₹399 with code LFS50 (usually ₹449)",
+     "offer": "Christmas: Pack of 2 at ₹399 with code LFS50 (usually ₹449)",
      "frm": "2026-12-09",
-     "to": "2026-12-15",
-     "days": 7,
-     "segment": "Strips - ProductPage 7D",
+     "to": "2026-12-16",
+     "days": 8,
+     "segment": "Strips - ProductPage 8D",
      "keys": [
       "Strips|Product page visitors"
      ],
@@ -667,8 +681,10 @@
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
      "template": "uy_lfs_christmas_50off_dec",
-     "change": "Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
-     "est": 140
+     "change": "Moved from 16 Dec to Thursday, the best day for Wax strips. Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 4 orders from 5 campaigns sent between 8 and 9 PM",
+     "est": 160
     }
    ]
   },
@@ -702,7 +718,43 @@
      "segProduct": "All products",
      "template": "uy_7in1_christmas_carousel_dec",
      "change": "New: replaces the Electronics send to all website visitors.",
+     "time": "21:30",
+     "timeWhy": "Best time for All products checkout drop-offs: 15 orders from 3 campaigns sent between 9 and 10 PM",
      "est": 1650
+    }
+   ]
+  },
+  {
+   "id": "C016",
+   "date": "2026-12-19",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Callus"
+   ],
+   "audiences": [
+    {
+     "send": "C016-Discount",
+     "rid": "C016-1",
+     "product": "Callus",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "Callus discount code",
+     "frm": "2026-12-04",
+     "to": "2026-12-18",
+     "days": 15,
+     "segment": "Callus - ProductPage 15D",
+     "keys": [
+      "Callus|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "CALLUS",
+     "exclude": "Anyone who has bought Callus",
+     "change": "Moved from 14 Dec to Saturday, the best day for Electronics.",
+     "time": "17:30",
+     "timeWhy": "Too few Callus remover campaigns yet, so this uses Electronics. Best time for Electronics: 5 orders from 3 campaigns sent between 5 and 6 PM",
+     "est": 90
     }
    ]
   },
@@ -722,11 +774,11 @@
      "stage": "Added to cart",
      "code": "ATC",
      "kind": "Combo",
-     "offer": "7-in-1 combos",
-     "frm": "2026-12-12",
+     "offer": "Christmas: 7-in-1 combos",
+     "frm": "2026-12-17",
      "to": "2026-12-18",
-     "days": 7,
-     "segment": "7in1 - Cart 7D",
+     "days": 2,
+     "segment": "7in1 - Cart 2D",
      "keys": [
       "7in1|Added to cart"
      ],
@@ -734,7 +786,9 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_carousel_dec",
-     "est": 850
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
+     "est": 240
     },
     {
      "send": "C023-Discount",
@@ -743,11 +797,11 @@
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "₹100 off 7-in-1 code",
-     "frm": "2026-12-15",
+     "offer": "Christmas: ₹100 off 7-in-1 code",
+     "frm": "2026-12-17",
      "to": "2026-12-18",
-     "days": 4,
-     "segment": "7in1 - ProductPage 4D",
+     "days": 2,
+     "segment": "7in1 - ProductPage 2D",
      "keys": [
       "7in1|Product page visitors"
      ],
@@ -755,13 +809,15 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_100off_dec",
-     "est": 980
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
+     "est": 490
     }
    ]
   },
   {
    "id": "C024",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "occasion": "Christmas",
    "label": "",
    "products": [
@@ -769,38 +825,17 @@
    ],
    "audiences": [
     {
-     "send": "C024-Combo",
-     "rid": "C024-1",
-     "product": "FHR",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "FHR combos",
-     "frm": "2026-12-06",
-     "to": "2026-12-19",
-     "days": 14,
-     "segment": "FHR - Cart 14D",
-     "keys": [
-      "FHR|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "FHR",
-     "exclude": "Anyone who has bought FHR",
-     "template": "uy_fhr_christmas_carousel_dec",
-     "est": 280
-    },
-    {
      "send": "C024-Discount",
      "rid": "C024-2",
      "product": "FHR",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "₹50 off FHR code",
+     "offer": "Christmas: ₹50 off FHR code",
      "frm": "2026-12-13",
-     "to": "2026-12-19",
-     "days": 7,
-     "segment": "FHR - ProductPage 7D",
+     "to": "2026-12-20",
+     "days": 8,
+     "segment": "FHR - ProductPage 8D",
      "keys": [
       "FHR|Product page visitors"
      ],
@@ -808,13 +843,16 @@
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
      "template": "uy_fhr_christmas_50off_dec",
-     "est": 320
+     "change": "Moved from 20 Dec to Monday, the best day for FHR.",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
+     "est": 360
     }
    ]
   },
   {
    "id": "C025",
-   "date": "2026-12-21",
+   "date": "2026-12-24",
    "occasion": "Christmas",
    "label": "",
    "products": [
@@ -822,39 +860,17 @@
    ],
    "audiences": [
     {
-     "send": "C025-Combo",
-     "rid": "C025-1",
-     "product": "BFW",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Bundles: Pack of 2 at ₹549, Wax + FHR combo at ₹1,149",
-     "frm": "2026-12-08",
-     "to": "2026-12-20",
-     "days": 13,
-     "segment": "BFW - Cart 13D",
-     "keys": [
-      "BFW|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "template": "uy_bfw_christmas_carousel_dec",
-     "change": "Bundles only, higher value first.",
-     "est": 180
-    },
-    {
      "send": "C025-Discount",
      "rid": "C025-2",
      "product": "BFW",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "Pack of 2 at ₹499 with code BFW50 (usually ₹549)",
-     "frm": "2026-12-08",
-     "to": "2026-12-20",
-     "days": 13,
-     "segment": "BFW - ProductPage 13D",
+     "offer": "Christmas: Pack of 2 at ₹499 with code BFW50 (usually ₹549)",
+     "frm": "2026-12-09",
+     "to": "2026-12-23",
+     "days": 15,
+     "segment": "BFW - ProductPage 15D",
      "keys": [
       "BFW|Product page visitors"
      ],
@@ -862,14 +878,16 @@
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
      "template": "uy_bfw_christmas_50off_dec_v2",
-     "change": "Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
-     "est": 290
+     "change": "Moved from 21 Dec to Thursday, the best day for Beauty. Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 330
     }
    ]
   },
   {
    "id": "C026",
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "occasion": "Christmas",
    "label": "",
    "products": [
@@ -877,17 +895,41 @@
    ],
    "audiences": [
     {
+     "send": "C026-Combo",
+     "rid": "C013-1",
+     "product": "7-in-1",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Christmas: 7-in-1 combos",
+     "frm": "2026-12-19",
+     "to": "2026-12-23",
+     "days": 5,
+     "segment": "7in1 - Cart 5D",
+     "keys": [
+      "7in1|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "7IN1",
+     "exclude": "Anyone who has bought 7-in-1",
+     "template": "uy_7in1_christmas_carousel_dec",
+     "change": "Moved from 22 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹6.22 back for every ₹1).",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
+     "est": 610
+    },
+    {
      "send": "C026-Discount",
      "rid": "C026-1",
      "product": "7-in-1",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "₹100 off 7-in-1 code",
+     "offer": "Christmas: ₹100 off 7-in-1 code",
      "frm": "2026-12-19",
-     "to": "2026-12-21",
-     "days": 3,
-     "segment": "7in1 - ProductPage 3D",
+     "to": "2026-12-23",
+     "days": 5,
+     "segment": "7in1 - ProductPage 5D",
      "keys": [
       "7in1|Product page visitors"
      ],
@@ -895,7 +937,10 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_100off_dec",
-     "est": 740
+     "change": "Moved from 22 Dec to Thursday, a strong day for 7-in-1.",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
+     "est": 1220
     }
    ]
   },
@@ -916,10 +961,10 @@
      "code": "ATC",
      "kind": "Combo",
      "offer": "New Year: 7-in-1 combos",
-     "frm": "2026-12-19",
+     "frm": "2026-12-24",
      "to": "2026-12-25",
-     "days": 7,
-     "segment": "7in1 - Cart 7D",
+     "days": 2,
+     "segment": "7in1 - Cart 2D",
      "keys": [
       "7in1|Added to cart"
      ],
@@ -928,7 +973,9 @@
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_newyear_carousel_dec",
      "change": "New: replaces the eight-audience Christmas electronics send.",
-     "est": 850
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
+     "est": 240
     },
     {
      "send": "D002-Discount",
@@ -938,10 +985,10 @@
      "code": "PP",
      "kind": "Discount",
      "offer": "New Year: ₹100 off 7-in-1 code",
-     "frm": "2026-12-22",
+     "frm": "2026-12-24",
      "to": "2026-12-25",
-     "days": 4,
-     "segment": "7in1 - ProductPage 4D",
+     "days": 2,
+     "segment": "7in1 - ProductPage 2D",
      "keys": [
       "7in1|Product page visitors"
      ],
@@ -950,123 +997,15 @@
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_newyear_100off_dec",
      "change": "New: replaces the eight-audience Christmas electronics send.",
-     "est": 980
-    }
-   ]
-  },
-  {
-   "id": "C035",
-   "date": "2026-12-27",
-   "occasion": "New Year",
-   "label": "",
-   "products": [
-    "Strips"
-   ],
-   "audiences": [
-    {
-     "send": "C035-Combo",
-     "rid": "C035-1",
-     "product": "Strips",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Bundles: Pack of 2 at ₹449, Pack of 3 at ₹629, Hair Removal Duo at ₹659",
-     "frm": "2026-12-16",
-     "to": "2026-12-26",
-     "days": 11,
-     "segment": "Strips - Cart 11D",
-     "keys": [
-      "Strips|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "template": "uy_lfs_newyear_carousel_dec",
-     "change": "Moved from 29 Dec. Bundles only.",
-     "est": 110
-    },
-    {
-     "send": "C035-Discount",
-     "rid": "C035-2",
-     "product": "Strips",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "Pack of 2 at ₹399 with code LFS50 (usually ₹449)",
-     "frm": "2026-12-16",
-     "to": "2026-12-26",
-     "days": 11,
-     "segment": "Strips - ProductPage 11D",
-     "keys": [
-      "Strips|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "template": "uy_lfs_newyear_50off_dec",
-     "change": "Moved from 29 Dec. Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
-     "est": 220
-    }
-   ]
-  },
-  {
-   "id": "C033",
-   "date": "2026-12-28",
-   "occasion": "New Year",
-   "label": "",
-   "products": [
-    "BFW"
-   ],
-   "audiences": [
-    {
-     "send": "C033-Combo",
-     "rid": "C033-1",
-     "product": "BFW",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Bundles: Pack of 2 at ₹549, Wax + FHR combo at ₹1,149",
-     "frm": "2026-12-21",
-     "to": "2026-12-27",
-     "days": 7,
-     "segment": "BFW - Cart 7D",
-     "keys": [
-      "BFW|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "template": "uy_bfw_newyear_carousel_dec",
-     "change": "Bundles only, higher value first.",
-     "est": 100
-    },
-    {
-     "send": "C033-Discount",
-     "rid": "C033-2",
-     "product": "BFW",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "Pack of 2 at ₹499 with code BFW50 (usually ₹549)",
-     "frm": "2026-12-21",
-     "to": "2026-12-27",
-     "days": 7,
-     "segment": "BFW - ProductPage 7D",
-     "keys": [
-      "BFW|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "template": "uy_bfw_newyear_50off_dec_v2",
-     "change": "Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
-     "est": 150
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
+     "est": 490
     }
    ]
   },
   {
    "id": "C034",
-   "date": "2026-12-29",
+   "date": "2026-12-28",
    "occasion": "New Year",
    "label": "",
    "products": [
@@ -1081,10 +1020,10 @@
      "code": "PP",
      "kind": "Discount",
      "offer": "New Year: ₹50 off FHR code",
-     "frm": "2026-12-20",
-     "to": "2026-12-28",
-     "days": 9,
-     "segment": "FHR - ProductPage 9D",
+     "frm": "2026-12-21",
+     "to": "2026-12-27",
+     "days": 7,
+     "segment": "FHR - ProductPage 7D",
      "keys": [
       "FHR|Product page visitors"
      ],
@@ -1092,35 +1031,86 @@
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
      "template": "uy_fhr_newyear_50off_dec",
-     "est": 400
-    },
+     "change": "Moved from 29 Dec to Monday, the best day for FHR.",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
+     "est": 320
+    }
+   ]
+  },
+  {
+   "id": "C033",
+   "date": "2026-12-31",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
     {
-     "send": "C034-Combo",
-     "rid": "C038-1",
-     "product": "FHR",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "New Year: FHR combos",
-     "frm": "2026-12-20",
-     "to": "2026-12-28",
-     "days": 9,
-     "segment": "FHR - Cart 9D",
+     "send": "C033-Discount",
+     "rid": "C033-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: Pack of 2 at ₹499 with code BFW50 (usually ₹549)",
+     "frm": "2026-12-24",
+     "to": "2026-12-30",
+     "days": 7,
+     "segment": "BFW - ProductPage 7D",
      "keys": [
-      "FHR|Added to cart"
+      "BFW|Product page visitors"
      ],
      "fixed": false,
-     "pcode": "FHR",
-     "exclude": "Anyone who has bought FHR",
-     "template": "uy_fhr_newyear_carousel_dec",
-     "change": "Moved from 31 Dec.",
-     "est": 180
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_newyear_50off_dec_v2",
+     "change": "Moved from 28 Dec to Thursday, the best day for Beauty. Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 150
+    }
+   ]
+  },
+  {
+   "id": "C035",
+   "date": "2026-12-31",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C035-Discount",
+     "rid": "C035-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "New Year: Pack of 2 at ₹399 with code LFS50 (usually ₹449)",
+     "frm": "2026-12-17",
+     "to": "2026-12-30",
+     "days": 14,
+     "segment": "Strips - ProductPage 14D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_newyear_50off_dec",
+     "change": "Moved from 27 Dec to Thursday, the best day for Wax strips. Moved from 29 Dec. Was “₹50 off”. Now sells the Pack of 2, the only pack the code works on.",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 4 orders from 5 campaigns sent between 8 and 9 PM",
+     "est": 280
     }
    ]
   },
   {
    "id": "C036",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "occasion": "New Year",
    "label": "",
    "products": [
@@ -1136,9 +1126,9 @@
      "kind": "Combo",
      "offer": "New Year: 7-in-1 combos",
      "frm": "2026-12-26",
-     "to": "2026-12-29",
-     "days": 4,
-     "segment": "7in1 - Cart 4D",
+     "to": "2026-12-30",
+     "days": 5,
+     "segment": "7in1 - Cart 5D",
      "keys": [
       "7in1|Added to cart"
      ],
@@ -1146,7 +1136,10 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_newyear_carousel_dec",
-     "est": 490
+     "change": "Moved from 30 Dec to Thursday, a strong day for 7-in-1.",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
+     "est": 610
     },
     {
      "send": "C036-Discount",
@@ -1157,9 +1150,9 @@
      "kind": "Discount",
      "offer": "New Year: ₹100 off 7-in-1 code",
      "frm": "2026-12-26",
-     "to": "2026-12-29",
-     "days": 4,
-     "segment": "7in1 - ProductPage 4D",
+     "to": "2026-12-30",
+     "days": 5,
+     "segment": "7in1 - ProductPage 5D",
      "keys": [
       "7in1|Product page visitors"
      ],
@@ -1167,8 +1160,10 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_newyear_100off_dec",
-     "change": "Added: 7-in-1 is your best seller.",
-     "est": 980
+     "change": "Moved from 30 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 is your best seller.",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
+     "est": 1220
     }
    ]
   },
@@ -1205,7 +1200,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     },
     {
      "send": "C040-Discount",
@@ -1224,7 +1221,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "21:30",
+     "timeWhy": "Best time for All products checkout drop-offs: 15 orders from 3 campaigns sent between 9 and 10 PM"
     }
    ]
   },
@@ -1246,17 +1245,19 @@
      "code": "PP",
      "kind": "Discount",
      "offer": "New Year: discount on Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
-     "frm": "2026-12-18",
+     "frm": "2026-12-19",
      "to": "2027-01-01",
-     "days": 15,
-     "segment": "Callus - ProductPage 15D",
+     "days": 14,
+     "segment": "Callus - ProductPage 14D",
      "keys": [
       "Callus|Product page visitors"
      ],
      "fixed": false,
      "pcode": "CALLUS",
      "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
-     "est": 90
+     "time": "17:30",
+     "timeWhy": "Too few Callus remover campaigns yet, so this uses Electronics. Best time for Electronics: 5 orders from 3 campaigns sent between 5 and 6 PM",
+     "est": 80
     },
     {
      "send": "C041-Discount",
@@ -1276,6 +1277,8 @@
      "fixed": false,
      "pcode": "ELECTRONICS",
      "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "time": "20:30",
+     "timeWhy": "Best time for Electronics range: 20 orders from 3 campaigns sent between 8 and 9 PM",
      "est": 400
     }
    ]
@@ -1313,7 +1316,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     }
    ]
   },
@@ -1344,6 +1349,8 @@
      "fixed": false,
      "pcode": "BEAUTY",
      "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 7500
     }
    ]
@@ -1374,7 +1381,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     }
    ]
   },
@@ -1405,6 +1414,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 100
     },
     {
@@ -1425,6 +1436,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 110
     }
    ]
@@ -1456,6 +1469,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 40
     },
     {
@@ -1476,6 +1491,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 80
     }
    ]
@@ -1507,6 +1524,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 980
     },
     {
@@ -1527,6 +1546,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 1470
     }
    ]
@@ -1558,6 +1579,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "20:30",
+     "timeWhy": "Best time for FHR: 15 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 180
     },
     {
@@ -1578,6 +1601,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 320
     }
    ]
@@ -1609,6 +1634,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips: 4 orders from 6 campaigns sent between 8 and 9 PM",
      "est": 100
     },
     {
@@ -1629,6 +1656,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 4 orders from 5 campaigns sent between 8 and 9 PM",
      "est": 160
     }
    ]
@@ -1660,6 +1689,8 @@
      "fixed": false,
      "pcode": "CALLUS",
      "exclude": "Anyone who has bought Callus",
+     "time": "17:30",
+     "timeWhy": "Too few Callus remover campaigns yet, so this uses Electronics. Best time for Electronics: 5 orders from 3 campaigns sent between 5 and 6 PM",
      "est": 50
     }
    ]
@@ -1691,6 +1722,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 740
     }
    ]
@@ -1722,6 +1755,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 140
     }
    ]
@@ -1753,6 +1788,8 @@
      "fixed": false,
      "pcode": "BEAUTY",
      "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 3000
     }
    ]
@@ -1787,6 +1824,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 610
     },
     {
@@ -1807,6 +1846,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for FHR: 15 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 80
     },
     {
@@ -1827,6 +1868,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 80
     },
     {
@@ -1847,6 +1890,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips: 4 orders from 6 campaigns sent between 8 and 9 PM",
      "est": 30
     }
    ]
@@ -1878,6 +1923,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 30
     },
     {
@@ -1898,6 +1945,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 90
     }
    ]
@@ -1929,6 +1978,8 @@
      "fixed": false,
      "pcode": "BBW",
      "exclude": "Anyone who has bought BBW",
+     "time": "20:30",
+     "timeWhy": "Too few BBW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 170
     }
    ]
@@ -1960,6 +2011,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 980
     }
    ]
@@ -1991,6 +2044,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 180
     }
    ]
@@ -2022,6 +2077,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 60
     },
     {
@@ -2042,6 +2099,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 220
     }
    ]
@@ -2073,6 +2132,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 740
     }
    ]
@@ -2104,6 +2165,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 140
     }
    ]
@@ -2135,6 +2198,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips: 4 orders from 6 campaigns sent between 8 and 9 PM",
      "est": 60
     },
     {
@@ -2155,6 +2220,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 4 orders from 5 campaigns sent between 8 and 9 PM",
      "est": 180
     }
    ]
@@ -2186,6 +2253,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 40
     },
     {
@@ -2206,6 +2275,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 100
     }
    ]
@@ -2237,6 +2308,8 @@
      "fixed": false,
      "pcode": "ELECTRONICS",
      "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Best time for Electronics range, SITE: 20 orders from 3 campaigns sent between 8 and 9 PM",
      "est": 4720
     }
    ]
@@ -2268,6 +2341,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 1100
     },
     {
@@ -2288,6 +2363,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 980
     }
    ]
@@ -2319,6 +2396,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "20:30",
+     "timeWhy": "Best time for FHR: 15 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 200
     },
     {
@@ -2339,6 +2418,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 180
     }
    ]
@@ -2370,6 +2451,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 100
     },
     {
@@ -2390,6 +2473,8 @@
      "fixed": false,
      "pcode": "BFW",
      "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 150
     }
    ]
@@ -2421,6 +2506,8 @@
      "fixed": false,
      "pcode": "CALLUS",
      "exclude": "Anyone who has bought Callus",
+     "time": "17:30",
+     "timeWhy": "Too few Callus remover campaigns yet, so this uses Electronics. Best time for Electronics: 5 orders from 3 campaigns sent between 5 and 6 PM",
      "est": 80
     }
    ]
@@ -2458,7 +2545,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "22:30",
+     "timeWhy": "Best time for All products: 24 orders from 3 campaigns sent between 10 and 11 PM"
     },
     {
      "send": "C069-Discount",
@@ -2477,7 +2566,9 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us"
+     "exclude": "Anyone who has bought from us",
+     "time": "21:30",
+     "timeWhy": "Best time for All products checkout drop-offs: 15 orders from 3 campaigns sent between 9 and 10 PM"
     }
    ]
   },
@@ -2508,6 +2599,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 140
     }
    ]
@@ -2539,6 +2632,8 @@
      "fixed": false,
      "pcode": "STRIPS",
      "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 4 orders from 5 campaigns sent between 8 and 9 PM",
      "est": 140
     }
    ]
@@ -2570,6 +2665,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 10
     },
     {
@@ -2590,6 +2687,8 @@
      "fixed": false,
      "pcode": "HRS",
      "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 100
     }
    ]
@@ -2621,6 +2720,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 1220
     }
    ]
@@ -2652,6 +2753,8 @@
      "fixed": false,
      "pcode": "BEAUTY",
      "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 3500
     }
    ]
@@ -2683,6 +2786,8 @@
      "fixed": false,
      "pcode": "BBW",
      "exclude": "Anyone who has bought BBW",
+     "time": "20:30",
+     "timeWhy": "Too few BBW campaigns yet, so this uses Beauty. Best time for Beauty: 4 orders from 16 campaigns sent between 8 and 9 PM",
      "est": 200
     }
    ]
@@ -2714,6 +2819,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "18:30",
+     "timeWhy": "Best time for 7-in-1 cart visitors: 7 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 490
     },
     {
@@ -2734,6 +2841,8 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
+     "time": "20:30",
+     "timeWhy": "Best time for 7-in-1 product page visitors: 44 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 490
     }
    ]
@@ -2765,6 +2874,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "20:30",
+     "timeWhy": "Best time for FHR: 15 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 100
     },
     {
@@ -2785,6 +2896,8 @@
      "fixed": false,
      "pcode": "FHR",
      "exclude": "Anyone who has bought FHR",
+     "time": "19:30",
+     "timeWhy": "Best time for FHR product page visitors: 6 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 180
     }
    ]
@@ -2970,6 +3083,39 @@
    "why": "Three days after the last FHR send. The 20 Dec send now covers these visitors."
   },
   {
+   "id": "C020",
+   "date": "2026-12-16",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C020-Combo",
+     "rid": "C020-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹449, Pack of 3 at ₹629, Hair Removal Duo at ₹659",
+     "frm": "2026-12-09",
+     "to": "2026-12-15",
+     "days": 7,
+     "segment": "STRIPS_ATC_09DEC-15DEC",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_christmas_carousel_dec",
+     "change": "Bundles only, higher value first."
+    }
+   ],
+   "why": "Sends to this audience have returned under ₹0.60 for every ₹1 (at least 5 campaigns), so this product goes to product page visitors only."
+  },
+  {
    "id": "C021",
    "date": "2026-12-17",
    "occasion": "",
@@ -3049,6 +3195,71 @@
     }
    ],
    "why": "Replaced by a 7-in-1 combo send to people who left at checkout: fewer messages, higher order value."
+  },
+  {
+   "id": "C024",
+   "date": "2026-12-20",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C024-Combo",
+     "rid": "C024-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "FHR combos",
+     "frm": "2026-12-13",
+     "to": "2026-12-19",
+     "days": 7,
+     "segment": "FHR_ATC_13DEC-19DEC",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "template": "uy_fhr_christmas_carousel_dec"
+    }
+   ],
+   "why": "Sends to this audience have returned under ₹0.60 for every ₹1 (at least 5 campaigns), so this product goes to product page visitors only."
+  },
+  {
+   "id": "C025",
+   "date": "2026-12-21",
+   "occasion": "Christmas",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C025-Combo",
+     "rid": "C025-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹549, Wax + FHR combo at ₹1,149",
+     "frm": "2026-12-14",
+     "to": "2026-12-20",
+     "days": 7,
+     "segment": "BFW_ATC_14DEC-20DEC",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_christmas_carousel_dec",
+     "change": "Bundles only, higher value first."
+    }
+   ],
+   "why": "Sends to this audience have returned under ₹0.60 for every ₹1 (at least 5 campaigns), so this product goes to product page visitors only."
   },
   {
    "id": "C027",
@@ -3380,6 +3591,39 @@
    "why": "Eight audiences at once, and Christmas is over by then. Replaced by 7-in-1 only, with the New Year message."
   },
   {
+   "id": "C035",
+   "date": "2026-12-27",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C035-Combo",
+     "rid": "C035-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹449, Pack of 3 at ₹629, Hair Removal Duo at ₹659",
+     "frm": "2026-12-23",
+     "to": "2026-12-28",
+     "days": 6,
+     "segment": "STRIPS_ATC_23DEC-28DEC",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "template": "uy_lfs_newyear_carousel_dec",
+     "change": "Moved from 29 Dec. Bundles only."
+    }
+   ],
+   "why": "Sends to this audience have returned under ₹0.60 for every ₹1 (at least 5 campaigns), so this product goes to product page visitors only."
+  },
+  {
    "id": "C032",
    "date": "2026-12-28",
    "occasion": "New Year",
@@ -3409,6 +3653,72 @@
     }
    ],
    "why": "Two days after the 26 Dec 7-in-1 send. The 30 Dec send covers these visitors."
+  },
+  {
+   "id": "C033",
+   "date": "2026-12-28",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C033-Combo",
+     "rid": "C033-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Bundles: Pack of 2 at ₹549, Wax + FHR combo at ₹1,149",
+     "frm": "2026-12-21",
+     "to": "2026-12-27",
+     "days": 7,
+     "segment": "BFW_ATC_21DEC-27DEC",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "template": "uy_bfw_newyear_carousel_dec",
+     "change": "Bundles only, higher value first."
+    }
+   ],
+   "why": "Sends to this audience have returned under ₹0.60 for every ₹1 (at least 5 campaigns), so this product goes to product page visitors only."
+  },
+  {
+   "id": "C034",
+   "date": "2026-12-29",
+   "occasion": "New Year",
+   "label": "",
+   "products": [
+    "FHR"
+   ],
+   "audiences": [
+    {
+     "send": "C034-Combo",
+     "rid": "C038-1",
+     "product": "FHR",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "New Year: FHR combos",
+     "frm": "2026-12-26",
+     "to": "2026-12-30",
+     "days": 5,
+     "segment": "FHR_ATC_26DEC-30DEC",
+     "keys": [
+      "FHR|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "FHR",
+     "exclude": "Anyone who has bought FHR",
+     "template": "uy_fhr_newyear_carousel_dec",
+     "change": "Moved from 31 Dec."
+    }
+   ],
+   "why": "Sends to this audience have returned under ₹0.60 for every ₹1 (at least 5 campaigns), so this product goes to product page visitors only."
   },
   {
    "id": "C037",
@@ -3523,14 +3833,19 @@
    "why": "Joined with the 29 Dec FHR send."
   }
  ],
+ "rules": {
+  "min": 3,
+  "low": 0.6,
+  "lowMin": 5
+ },
  "proposed": true,
  "plan": {
   "month": "2026-12",
   "from": "2026-12-12",
   "oldSends": 41,
-  "newSends": 25,
+  "newSends": 21,
   "oldCost": 22030,
-  "newCost": 12770
+  "newCost": 12300
  },
  "flowTemplates": {
   "7in1 - Product Page": {

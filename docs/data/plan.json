@@ -3838,7 +3838,7 @@
   "low": 0.6,
   "lowMin": 5
  },
- "proposed": true,
+ "proposed": false,
  "plan": {
   "month": "2026-12",
   "from": "2026-12-12",

@@ -17,6 +17,7 @@ export GIT_TERMINAL_PROMPT=0   # never wait for a password prompt; fail instead
 
 git pull --rebase --quiet origin main 2>/dev/null || true
 cp "$SRC/flows.csv" "$SRC/campaigns.csv" "$SRC/flow_daily.csv" docs/data/
+[ -f "$SRC/drafts.csv" ] && cp "$SRC/drafts.csv" docs/data/   # campaigns not sent yet (drafts); optional
 printf '{"at":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > docs/data/updated.json
 
 git add docs/data

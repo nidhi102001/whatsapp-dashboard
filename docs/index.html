@@ -73,6 +73,19 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr
 .k{color:var(--muted);font-size:13px}code{font:12px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .copy{border:1px solid var(--line);background:none;border-radius:7px;padding:1px 8px;font-size:12px}
 .days{padding:0;overflow:hidden}
+/* schedule */
+.wk{padding:0;overflow:hidden}.wk>h3{padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.wk>h3 small{color:var(--muted);font-weight:400;font-size:13px}
+.sr{border-top:1px solid var(--line)}.wkhead+.sr{border-top:0}
+.sr>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:92px 70px 1.1fr 1.3fr 2fr 128px 14px;gap:10px;align-items:center;width:100%;padding:11px 16px;cursor:pointer;font-size:14px}
+.sr>button:hover{background:var(--bg)}.sr>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sr.today>button{background:var(--accent-soft)}.sr .d b{display:block}.sr .d small,.sr .who{color:var(--muted);font-size:13px}
+.sr .st{justify-self:end;text-align:right}.sr .st small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sr .chev{color:var(--muted);transition:transform .15s}.sr.open .chev{transform:rotate(90deg)}
+.sr .more{padding:4px 16px 14px 118px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.sr.cut>button{color:var(--muted)}.sr.cut .off{text-decoration:line-through}
+.wkhead{display:grid;grid-template-columns:92px 70px 1.1fr 1.3fr 2fr 128px 14px;gap:10px;padding:8px 16px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+.refresh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.refresh .k{font-size:13px}
+@media(max-width:760px){.wkhead{display:none}.sr>button{grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px}.sr .d{grid-column:1;grid-row:1}.sr .tm{grid-column:2;grid-row:1;justify-self:end;font-weight:600}.sr .pr,.sr .who,.sr .off{grid-column:1/-1}.sr .st{grid-column:1/-1;justify-self:start;text-align:left}.sr .chev{display:none}.sr .d b{display:inline;margin-right:6px}.sr .d small{display:inline}.sr .more{padding:4px 14px 14px}}
 details.foot{color:var(--muted);font-size:13px}details.foot li{margin:4px 0}
 .err{background:var(--bad-soft);color:var(--bad);padding:12px 14px;border-radius:10px}
 @media(max-width:640px){.bar{grid-template-columns:1fr auto;gap:3px 10px}.bar .t{grid-column:1/-1;grid-row:2}.day{grid-template-columns:44px 1fr;gap:10px;padding:12px 10px}.cmp{margin:0}.tabs{display:grid;grid-template-columns:1fr 1fr;position:static}.tabs button{padding:9px 6px}.kpis{grid-template-columns:1fr 1fr}.card{padding:14px}.kpi b{font-size:1.4rem}}
@@ -80,7 +93,9 @@ details.foot{color:var(--muted);font-size:13px}details.foot li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Urban Yog <span>WhatsApp</span></h1><p class="fresh" id="fresh">Loading…</p></header>
+  <header><h1>Urban Yog <span>WhatsApp</span></h1><p class="fresh" id="fresh">Loading…</p>
+    <div class="refresh"><button class="btn" id="recheck">Check for new data</button><span class="k" id="rechecked"></span>
+      <details class="k"><summary>Need numbers newer than this?</summary><p style="margin:6px 0 0;max-width:68ch">KwikEngage is read through Chrome on Nidhi’s Mac at about 1 PM and 9 PM. To read it now: open the Claude app, go to the scheduled task “Nidhi’s WhatsApp automation dashboard refresh” and click <b>Run now</b>. Chrome must be open and logged in to KwikEngage. The new numbers show here a couple of minutes after it finishes; then click “Check for new data”.</p></details></div></header>
   <nav class="tabs" role="tablist" aria-label="Pages">
     <button role="tab" data-tab="home">Home</button>
     <button role="tab" data-tab="schedule">Campaign schedule</button>
@@ -138,15 +153,16 @@ function csv(t) { // handles quoted cells
 const NUMS = ['sent', 'delivered', 'read', 'clicked', 'orders', 'sales', 'cost'];
 const S = { tab: 'home', preset: 'this_month', cat: '', product: '', from: '', to: '', month: '', sprod: '', showCut: false };
 const DEF = { ...S };
-let C = [], F = [], FD = [], P = null, at = '';
+let C = [], F = [], FD = [], DR = [], P = null, at = '';
 
 // ---------- data ----------
-const grab = async (f, as) => { if (window.__DATA) return as === 'json' ? JSON.parse(window.__DATA[f]) : window.__DATA[f]; const r = await fetch('data/' + f + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(f + ' ' + r.status); return as === 'json' ? r.json() : r.text(); };
+const grab = async (f, as) => { if (window.__DATA && !(f in window.__DATA)) throw new Error(f); if (window.__DATA) return as === 'json' ? JSON.parse(window.__DATA[f]) : window.__DATA[f]; const r = await fetch('data/' + f + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(f + ' ' + r.status); return as === 'json' ? r.json() : r.text(); };
 async function load(force) {
   try {
     const u = await grab('updated.json', 'json');
     if (u.at === at && !force) { fresh(); return; }
-    const [c, f, d, p] = await Promise.all([grab('campaigns.csv'), grab('flows.csv'), grab('flow_daily.csv'), grab('plan.json', 'json')]);
+    const [c, f, d, p, dr] = await Promise.all([grab('campaigns.csv'), grab('flows.csv'), grab('flow_daily.csv'), grab('plan.json', 'json'), grab('drafts.csv').catch(() => '')]);
+    DR = dr ? csv(dr) : [];
     const toN = (r) => { NUMS.forEach((k) => { if (k in r) r[k] = num(r[k]); }); return r; };
     C = csv(c).map(toN).filter((r) => r.category !== 'MakeMeeBold'); F = csv(f).filter((r) => r.category !== 'MakeMeeBold');
     const m = Object.fromEntries(F.map((r) => [r.id, r]));
@@ -202,7 +218,8 @@ function prepPlan() {
   SENDS = P.campaigns.flatMap(split).sort((a, b) => a.date.localeCompare(b.date) || (a.list[0].time || '').localeCompare(b.list[0].time || ''));
   SENDS.forEach((s) => {
     s.hit = byName.get(norm(s.name)); if (s.hit) used.add(s.hit);
-    s.state = s.hit ? 'sent' : s.date < t ? 'missed' : s.date === t ? 'today' : 'next';
+    s.draft = !s.hit && DR.find((d) => norm(d.name) === norm(s.name));
+    s.state = s.hit ? 'sent' : s.draft ? (s.draft.status === 'draft' ? (s.date < t ? 'stale' : 'draft') : 'queued') : s.date < t ? 'missed' : s.date === t ? 'today' : 'next';
     s.est = s.list.reduce((n, a) => n + num(a.est), 0);
     // reach everyone since the last send that really went out, at most 15 days back
     s.list.forEach((a) => {
@@ -276,9 +293,12 @@ function flowCheck() {
 function alerts() {
   const t = today(), out = [], chk = flowCheck(), bad = chk.filter((f) => f.level === 'bad'), warn = chk.filter((f) => f.level === 'warn');
   if (bad.length) out.push(['bad', 'Change now', plural(bad.length, 'live flow') + (bad.length === 1 ? ' doesn’t' : ' don’t') + ' match the current offer', bad.map((f) => f.flow).join(', '), 'flows']);
-  const full = add(t, -1), old = group(FD.filter((r) => r.date >= add(full, -10) && r.date <= full), (r) => r.flow);
+  const full = add(lastDay(), -1), old = group(FD.filter((r) => r.date >= add(full, -10) && r.date <= full), (r) => r.flow);
   old.forEach((rows, name) => { const a = sum(rows.filter((r) => r.date > add(full, -3))).sent / 3, b = sum(rows.filter((r) => r.date <= add(full, -4))).sent / 7, f = F.find((z) => z.flow === name); if (f && f.status === 'live' && f.category !== 'Order updates' && b > 50 && a < b * .4) out.push(['bad', 'Check', name + ' is sending far fewer messages', int(a) + ' a day now, ' + int(b) + ' a day the week before. ' + (P.flowNotes && P.flowNotes[name] || ''), 'flows']); });
-  group(FD.filter((r) => r.date >= add(t, -29) && r.category !== 'Order updates'), (r) => r.flow).forEach((rows, name) => { const s = sum(rows); if (s.cost > 1000 && roas(s) < 1) out.push(['warn', 'Losing', name + ' costs more than it sells', inr(s.cost) + ' spent, ' + inr(s.sales) + ' sales in the last 30 days', 'flows']); });
+  group(FD.filter((r) => r.date >= add(lastDay(), -29) && r.category !== 'Order updates'), (r) => r.flow).forEach((rows, name) => { const s = sum(rows); if (s.cost > 1000 && roas(s) < 1) out.push(['warn', 'Losing', name + ' costs more than it sells', inr(s.cost) + ' spent, ' + inr(s.sales) + ' sales in the last 30 days', 'flows']); });
+  const dw = DR.filter((d) => d.status === 'draft' && d.date >= t), ds = DR.filter((d) => d.status === 'draft' && d.date && d.date < t);
+  if (ds.length) out.push(['bad', 'Not sent', plural(ds.length, 'draft') + ' passed ' + (ds.length === 1 ? 'its' : 'their') + ' send time without being published', ds.map((d) => d.name).join(', '), 'schedule']);
+  if (dw.length) out.push(['acc', 'Review', plural(dw.length, 'draft') + ' waiting for you in KwikEngage', dw.map((d) => d.name + ' (' + fd(d.date) + ', ' + clock(d.time) + ')').join(', '), 'schedule']);
   const miss = SENDS.filter((s) => s.state === 'missed' && s.date >= add(t, -7));
   if (miss.length) out.push(['warn', 'Not sent', plural(miss.length, 'planned campaign') + ' in the last 7 days didn’t go out', miss.map((s) => s.name).join(', '), 'schedule']);
   if (warn.length) out.push(['warn', 'Get ready', plural(warn.length, 'flow') + ' to switch to the festive message', warn[0].todo.split(' switch')[0] + ': ' + warn.map((f) => f.flow).join(', '), 'flows']);
@@ -331,44 +351,76 @@ const rp = (o) => h('span', { class: 'pill ' + (roas(o) >= 3 ? 'good' : roas(o) 
 function home() {
   const r = range(), c = within(C, r.s, r.e), f = within(FD, r.s, r.e), cs = sum(c), fs = sum(f), pv = r.ps && sum([...within(C, r.ps, r.pe), ...within(FD, r.ps, r.pe)]), all = sum([...c, ...f]);
   const side = (n, col, o, tab, sub) => h('div', {}, h('h3', {}, dot(col), n), h('p', { class: 'big' }, x(roas(o))), h('p', {}, inr(o.sales) + ' sales from ' + inr(o.cost) + ' spent'), h('p', {}, sub), h('p', { style: 'margin-top:8px' }, h('button', { class: 'btn', onclick: () => go(tab) }, 'See ' + n.toLowerCase())));
-  const al = alerts(), t = today(), nx = SENDS.filter((s) => s.date >= t && s.state !== 'sent').slice(0, 4);
+  const al = alerts(), t = today(), nx = SENDS.filter((s) => s.date >= t && s.state !== 'sent' && s.state !== 'queued').slice(0, 5);
   return h('section', {}, kpis(all, pv, 'Campaigns and flows together'),
     card('Campaigns and flows compared', 'ROAS for the dates you picked', h('div', { class: 'vs' }, side('Flows', 'var(--flows)', fs, 'flows', plural(fs.orders, 'order') + ' · ' + (all.sales ? Math.round(fs.sales / all.sales * 100) : 0) + '% of sales, ' + (all.cost ? Math.round(fs.cost / all.cost * 100) : 0) + '% of spend'), side('Campaigns', 'var(--camps)', cs, 'campaigns', plural(cs.orders, 'order') + ' from ' + plural(cs.n, 'campaign') + ' · ' + (all.sales ? Math.round(cs.sales / all.sales * 100) : 0) + '% of sales, ' + (all.cost ? Math.round(cs.cost / all.cost * 100) : 0) + '% of spend'))),
     card('What needs your attention', '', al.length ? h('ul', { class: 'todo' }, al.map((a) => h('li', {}, h('span', { class: 'pill ' + a[0] }, a[1]), h('div', {}, h('p', {}, h('b', {}, a[2])), h('small', {}, a[3]))))) : h('p', { class: 'note' }, 'Nothing right now.')),
     h('div', { class: 'two' }, card('Sales by day', '', legend(), chart([{ name: 'Flows', rows: f, color: 'var(--flows)' }, { name: 'Campaigns', rows: c, color: 'var(--camps)' }], r)),
-      card('Next campaigns', '', nx.length ? h('ul', { class: 'todo', style: 'margin:0' }, nx.map((s) => h('li', {}, h('span', { class: 'pill' }, s.date === t ? 'Today' : fd(s.date)), h('div', {}, h('p', {}, h('b', {}, s.c.products.join(', ')), ' · ' + s.offer), h('small', {}, s.list.map((a) => WHO[a.code]).join(', ')))))) : 'Nothing planned.', h('p', { style: 'margin:8px 0 0' }, h('button', { class: 'btn', onclick: () => go('schedule') }, 'See full schedule')))),
+      card('Next campaigns', '', nx.length ? h('ul', { class: 'todo', style: 'margin:0' }, nx.map((s) => h('li', {}, h('span', { class: 'pill ' + (s.state === 'draft' ? 'acc' : '') }, s.date === t ? 'Today' : fd(s.date)), h('div', {}, h('p', {}, h('b', {}, s.c.products.join(', ')), ' · ' + s.offer), h('small', {}, (s.list[0].time ? clock(s.list[0].time) + ' · ' : '') + s.list.map((a) => WHO[a.code]).join(', ') + (s.state === 'draft' ? ' · draft ready' : '')))))) : 'Nothing planned.', h('p', { style: 'margin:8px 0 0' }, h('button', { class: 'btn', onclick: () => go('schedule') }, 'See full schedule')))),
     card('Sales by product', 'Campaigns and flows together, with what was spent and the ROAS', legend(), prodBars([{ rows: f, color: 'var(--flows)' }, { rows: c, color: 'var(--camps)' }])));
 }
 function copy(t) { navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); }
-const named = (k, v) => h('div', { class: 'row' }, h('span', { class: 'k' }, k), h('code', {}, v), h('button', { class: 'copy', 'aria-label': 'Copy ' + v, onclick: (e) => { copy(v); e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1200); } }, 'Copy'));
-function sendCard(s) {
-  const st = { sent: ['good', '✓ Sent'], missed: ['bad', 'Not sent'], today: ['acc', 'Today'], next: ['', 'Planned'] }[s.state], pr = s.state !== 'sent' && past(s);
-  return h('div', { class: 'send' }, h('div', { class: 'row' }, h('b', {}, s.c.products.join(', ')), h('span', { class: 'pill acc' }, s.kind === 'Combo' ? 'Combos' : 'Offer'), h('span', { class: 'grow' }), h('span', { class: 'pill ' + st[0] }, st[1])),
-    h('div', {}, s.offer), s.state !== 'sent' && s.list[0].time && h('div', {}, h('b', {}, 'Send at ' + clock(s.list[0].time)), h('span', { class: 'k' }, ' · ' + s.list[0].timeWhy)), h('div', { class: 'k' }, s.list.map((a) => WHO[a.code] + (s.state === 'sent' ? '' : ', last ' + plural(a.days, 'day'))).join(' · ')),
-    s.hit ? h('div', {}, h('span', { class: 'k' }, 'Sent ' + clock(s.hit.time) + ' · '), h('b', {}, inr(s.hit.sales)), ' sales · ' + plural(s.hit.orders, 'order') + ' · ' + inr(s.hit.cost) + ' spent · ', rp(s.hit)) : h('div', { class: 'k' }, (s.est ? 'About ' + inr(s.est) + ' to send. ' : '') + (pr ? 'Sends like this have returned ' + x(roas(pr)) + ' (' + plural(pr.n, 'campaign') + ', ' + plural(pr.orders, 'order') + ').' : '')),
-    s.change && s.state !== 'sent' && h('div', { class: 'k' }, h('span', { class: 'pill warn' }, 'Changed'), ' ' + s.change),
-    s.state !== 'sent' && h('details', {}, h('summary', { class: 'k' }, 'Names for KwikEngage'), named('Campaign', s.name), s.list.map((a) => named('Segment', a.seg)), s.template && named('Template', s.template), h('div', { class: 'k' }, 'Leave out: ' + s.exclude)));
+const named = (k, v) => h('div', { class: 'row' }, h('span', { class: 'k', style: 'min-width:72px' }, k), h('code', {}, v), h('button', { class: 'copy', 'aria-label': 'Copy ' + v, onclick: (e) => { copy(v); e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1200); } }, 'Copy'));
+const KE = 'https://app.kwikengage.ai/campaigns';
+const STATE = { sent: ['good', '✓ Sent'], draft: ['acc', 'Draft ready'], stale: ['bad', 'Draft not sent'], queued: ['good', 'Scheduled'], missed: ['bad', 'Not sent'], today: ['acc', 'Today, no draft yet'], next: ['', 'Planned'] };
+const opened = new Set();
+function sendRow(s, cutRow) {
+  const t = today(), st = cutRow ? ['bad', 'Removed'] : STATE[s.state], pr = !cutRow && s.state !== 'sent' && past(s), time = s.hit ? s.hit.time : s.draft ? s.draft.time : s.list[0].time;
+  const id = (cutRow ? 'x' : '') + s.id, isOpen = opened.has(id);
+  const sub = s.hit ? h('small', {}, inr(s.hit.sales) + ' · ' + x(roas(s.hit))) : s.state === 'draft' ? h('small', {}, 'Review in KwikEngage') : s.est && !cutRow ? h('small', {}, 'About ' + inr(s.est)) : null;
+  const more = isOpen && h('div', { class: 'more' },
+    cutRow && h('div', {}, s.why),
+    s.hit && h('div', {}, h('b', {}, inr(s.hit.sales)), ' sales · ' + plural(s.hit.orders, 'order') + ' · ' + inr(s.hit.cost) + ' spent · ', rp(s.hit), h('span', { class: 'k' }, ' · ' + int(s.hit.sent) + ' messages, ' + int(s.hit.clicked) + ' clicks')),
+    !cutRow && !s.hit && s.list[0].timeWhy && h('div', {}, h('b', {}, 'Why ' + clock(s.list[0].time) + ': '), s.list[0].timeWhy + '.'),
+    !cutRow && s.change && h('div', {}, h('b', {}, 'What changed: '), s.change),
+    pr && h('div', { class: 'k' }, 'Sends like this have returned ' + x(roas(pr)) + ' (' + plural(pr.n, 'campaign') + ', ' + plural(pr.orders, 'order') + ').'),
+    (s.state === 'draft' || s.state === 'stale') && h('div', {}, s.state === 'stale' ? 'The send time passed while this was still a draft. Delete it, or change the date and publish. ' : 'Check it in KwikEngage, then publish. ', h('a', { href: KE, target: '_blank', rel: 'noopener' }, 'Open KwikEngage campaigns ↗')),
+    !cutRow && s.state !== 'sent' && [named('Campaign', s.name), s.list.map((a) => named('Segment', a.seg)), s.template && named('Template', s.template), h('div', { class: 'k' }, 'Leave out: ' + s.exclude)]);
+  const who = s.list.map((a) => WHO[a.code] + (s.state === 'sent' || cutRow ? '' : ' · ' + a.days + 'd')).join(', ');
+  return h('div', { class: 'sr' + (s.date === t ? ' today' : '') + (cutRow ? ' cut' : '') + (isOpen ? ' open' : '') },
+    h('button', { 'aria-expanded': isOpen ? 'true' : 'false', onclick: () => { isOpen ? opened.delete(id) : opened.add(id); render(); } },
+      h('span', { class: 'd' }, h('b', {}, fd(s.date, { weekday: 'short' }) + ' ' + fd(s.date)), s.c.occasion && h('small', {}, s.c.occasion)),
+      h('span', { class: 'tm' }, time ? clock(time) : '—'),
+      h('span', { class: 'pr' }, h('b', {}, s.c.products.join(', ')), ' ', h('span', { class: 'pill acc' }, s.kind === 'Combo' ? 'Combos' : 'Offer')),
+      h('span', { class: 'who' }, who), h('span', { class: 'off' }, s.offer),
+      h('span', { class: 'st' }, h('span', { class: 'pill ' + st[0] }, st[1]), sub), h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')),
+    more);
 }
+function weekOf(d) { return add(d, -((new Date(ms(d)).getUTCDay() + 6) % 7)); }
 function schedule() {
   const t = today(), months = uniq(P.campaigns.map((c) => c.date.slice(0, 7))); if (!months.includes(S.month)) S.month = months.includes(t.slice(0, 7)) ? t.slice(0, 7) : months[0];
-  const prods = uniq(P.campaigns.flatMap((c) => c.products)), ok = (c) => !S.sprod || c.products.includes(S.sprod);
-  const mine = SENDS.filter((s) => s.date.startsWith(S.month) && ok(s.c)), cuts = CUTS.filter((s) => s.date.startsWith(S.month) && ok(s.c)), ex = S.sprod ? [] : EXTRA.filter((r) => r.date.startsWith(S.month));
-  const L = new Date(Date.UTC(...S.month.split('-').map((v, i) => num(v)), 0)).getUTCDate(), rows = [], old = [];
-  for (let i = 1; i <= L; i++) { const d = S.month + '-' + String(i).padStart(2, '0'), a = mine.filter((s) => s.date === d), b = S.showCut ? cuts.filter((s) => s.date === d) : [], e = ex.filter((r) => r.date === d); if (!a.length && !b.length && !e.length && (S.sprod || d !== t)) continue;
-    const oc = uniq([...a, ...b].map((s) => s.c.occasion).filter(Boolean));
-    (d < t ? old : rows).push(h('div', { class: 'day' + (d === t ? ' today' : ''), id: 'd' + d }, h('div', {}, h('div', { class: 'dn' }, String(i)), h('div', { class: 'dd' }, fd(d, { weekday: 'short' }))), h('div', { class: 'sends' }, (oc.length || d === t) && h('div', { class: 'row' }, d === t && h('span', { class: 'pill acc' }, 'Today'), oc.map((o) => h('span', { class: 'pill' }, o))), a.map(sendCard), e.map((r) => h('div', { class: 'send' }, h('div', { class: 'row' }, h('b', {}, r.campaign), h('span', { class: 'grow' }), h('span', { class: 'pill' }, 'Sent, not in plan')), h('div', {}, h('b', {}, inr(r.sales)), ' sales · ' + plural(r.orders, 'order') + ' · ' + inr(r.cost) + ' spent · ', rp(r)))), b.map((s) => h('div', { class: 'send cut' }, h('div', { class: 'row' }, h('b', {}, s.c.products.join(', ')), h('span', {}, s.list.length > 1 ? plural(s.list.length, 'audience') : WHO[s.list[0].code]), h('span', { class: 'grow' }), h('span', { class: 'pill bad' }, 'Removed')), h('div', {}, s.why))), !a.length && !b.length && !e.length && h('span', { class: 'k' }, 'No campaigns today')))); }
-  return h('section', {}, S.month === P.plan.month && planCard(),
-    h('div', { class: 'row' }, h('div', { class: 'chips' }, months.map((m) => h('button', { 'aria-pressed': m === S.month, onclick: () => { S.month = m; render(); } }, fd(m + '-01', { month: 'long', year: 'numeric' })))), h('span', { class: 'grow' }), h('label', { class: 'k' }, 'Product ', h('select', { class: 'btn', onchange: (e) => { S.sprod = e.target.value; render(); } }, h('option', { value: '' }, 'Every product'), prods.map((p) => { const o = h('option', { value: p }, label(p)); o.selected = p === S.sprod; return o; }))), cuts.length > 0 && h('button', { class: 'btn', 'aria-pressed': S.showCut, onclick: () => { S.showCut = !S.showCut; render(); } }, (S.showCut ? 'Hide' : 'Show') + ' removed (' + cuts.length + ')')),
-    h('div', { class: 'card days' }, rows.length ? rows : h('div', { class: 'day' }, 'Nothing left to send this month.')),
-    old.length > 0 && h('details', { class: 'card days' }, h('summary', { style: 'padding:14px 16px;font-weight:600' }, 'Already past this month (' + plural(old.length, 'day') + ')'), old.reverse()));
+  const prods = uniq(P.campaigns.flatMap((c) => c.products)), ok = (c) => !S.sprod || c.products.includes(S.sprod), inM = (s) => s.date.startsWith(S.month) && ok(s.c);
+  const all = [...SENDS.filter(inM).map((s) => [s, false]), ...(S.showCut ? CUTS.filter(inM) : []).map((s) => [s, true])].sort((a, b) => a[0].date.localeCompare(b[0].date) || (a[0].list[0].time || '').localeCompare(b[0].list[0].time || ''));
+  const extra = S.sprod ? [] : EXTRA.filter((r) => r.date.startsWith(S.month));
+  const loose = DR.filter((d) => d.status === 'draft' && !SENDS.some((s) => s.draft === d));
+  const weeks = [...group(all, (q) => weekOf(q[0].date))], thisWk = weekOf(t);
+  const head = () => h('div', { class: 'wkhead' }, ['Day', 'Time', 'Product', 'Who gets it', 'Offer', 'Status', ''].map((c) => h('span', { style: c === 'Status' ? 'text-align:right' : '' }, c)));
+  const block = (wk, rows) => h('div', { class: 'card wk' }, h('h3', {}, wk === thisWk ? 'This week' : wk === add(thisWk, 7) ? 'Next week' : 'Week of ' + fd(wk), h('small', {}, fd(wk) + ' – ' + fd(add(wk, 6)) + ' · ' + plural(rows.filter((q) => !q[1]).length, 'send'))), head(), rows.map((q) => sendRow(q[0], q[1])));
+  const pastW = weeks.filter(([w]) => add(w, 6) < t), nowW = weeks.filter(([w]) => add(w, 6) >= t);
+  const waiting = SENDS.filter((s) => s.state === 'draft' || s.state === 'stale');
+  return h('section', {},
+    h('div', { class: 'row' }, h('div', { class: 'chips' }, months.map((m) => h('button', { 'aria-pressed': m === S.month ? 'true' : 'false', onclick: () => { S.month = m; render(); } }, fd(m + '-01', { month: 'long', year: 'numeric' })))), h('span', { class: 'grow' }),
+      h('label', { class: 'k' }, 'Product ', h('select', { class: 'btn', onchange: (e) => { S.sprod = e.target.value; render(); } }, h('option', { value: '' }, 'Every product'), prods.map((p) => { const o = h('option', { value: p }, label(p)); o.selected = p === S.sprod; return o; }))),
+      h('button', { class: 'btn', 'aria-pressed': S.showCut ? 'true' : 'false', onclick: () => { S.showCut = !S.showCut; render(); } }, (S.showCut ? 'Hide' : 'Show') + ' removed sends')),
+    (waiting.length + loose.length) > 0 && card('Drafts in KwikEngage', 'Made by the 12 PM task. Open each one, check it and publish it yourself.', h('ul', { class: 'todo', style: 'margin:0' },
+      waiting.map((s) => h('li', {}, h('span', { class: 'pill ' + STATE[s.state][0] }, STATE[s.state][1]), h('div', {}, h('p', {}, h('b', {}, s.name)), h('small', {}, fd(s.date, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + clock(s.draft.time) + (s.state === 'stale' ? ' · send time has passed: delete it, or change the date and publish' : ''))))),
+      loose.map((d) => h('li', {}, h('span', { class: 'pill ' + (d.date < t ? 'bad' : 'acc') }, d.date < t ? 'Draft not sent' : 'Draft ready'), h('div', {}, h('p', {}, h('b', {}, d.name)), h('small', {}, (d.date ? fd(d.date, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + clock(d.time) + ' · ' : '') + (d.date < t ? 'send time has passed · ' : '') + 'not in the current plan'))))),
+      h('p', { style: 'margin:10px 0 0' }, h('a', { class: 'btn', href: KE, target: '_blank', rel: 'noopener', style: 'text-decoration:none;color:inherit;display:inline-block' }, 'Open KwikEngage campaigns ↗'))),
+    nowW.length ? nowW.map(([w, rows]) => block(w, rows)) : h('div', { class: 'card' }, 'Nothing left to send this month.'),
+    S.month === P.plan.month && planCard(),
+    (pastW.length > 0 || extra.length > 0) && h('details', { class: 'card wk' }, h('summary', { style: 'padding:14px 16px;font-weight:600;cursor:pointer' }, 'Already past this month'), pastW.reverse().map(([w, rows]) => block(w, rows.slice().reverse())),
+      extra.length > 0 && h('div', { style: 'padding:12px 16px' }, h('p', {}, h('b', {}, 'Also sent, not in the plan')), table([['Sent', ''], ['Campaign', 'w'], ['Spent', 'n'], ['Sales', 'n'], ['ROAS', 'n']], extra.map((q) => [fd(q.date) + ', ' + clock(q.time), q.campaign, inr(q.cost), inr(q.sales), rp(q)]), ''))));
 }
 function planCard() {
   const p = P.plan, q = add(p.month + '-01', -1).slice(0, 7), N = C.filter((r) => r.date.startsWith(q)), now = sum(C.filter((r) => r.date.startsWith(p.month))), nov = sum(N), novF = sum(FD.filter((r) => r.date.startsWith(q))), cut = Math.round((1 - p.newCost / p.oldCost) * 100);
   const el = sum(N.filter((r) => r.category === 'Electronics')), be = sum(N.filter((r) => r.category === 'Beauty'));
   const line = (b, t) => h('li', {}, h('div', {}, h('p', {}, h('b', {}, b)), h('small', {}, t)));
-  return card(P.proposed ? 'December plan (proposed)' : 'December plan', (P.proposed ? 'Until this is approved, the daily drafts still follow the old plan. ' : '') + 'Built from November: flows returned ' + x(roas(novF)) + ', campaigns only ' + x(roas(nov)) + '.',
-    h('div', { class: 'vs' }, h('div', {}, h('h3', {}, 'Sends left in December'), h('p', { class: 'big' }, p.newSends + ' sends'), h('p', {}, 'The old plan had ' + p.oldSends)), h('div', {}, h('h3', {}, 'Cost of those sends'), h('p', { class: 'big' }, 'About ' + inr(p.newCost)), h('p', {}, cut + '% less than the old plan (about ' + inr(p.oldCost) + ')')), h('div', {}, h('h3', {}, 'Spent so far this month'), h('p', { class: 'big' }, inr(now.cost)), h('p', {}, 'November total was ' + inr(nov.cost)))),
-    h('ul', { class: 'todo' }, line('More 7-in-1', 'Electronics campaigns returned ' + x(roas(el)) + ' in November with an average order of ' + inr(aov(el)) + '. 7-in-1 to people who added to cart returned ' + x(roas(sum(N.filter((r) => r.product === '7-in-1' && audOf(r) === 'ATC')))) + ', so it goes out every week.'), line('Beauty sells bundles only', 'Beauty campaigns returned ' + x(roas(be)) + ' with an average order of ' + inr(aov(be)) + '. Face Wax and Strips now lead with the Pack of 2 and combos, once for Christmas and once for New Year.'), line('No more sends to all website visitors in December', 'Beauty and Electronics sends to everyone who visited are the biggest of the regular sends and sell the least per rupee. HRS and BBW campaigns stop too; their flows keep running.'), line('Each send at its best day, time and audience', 'Every send below shows its time and why. 7-in-1 goes out on Thursdays and Saturdays; FHR on Mondays; Strips and Face Wax on Thursdays. FHR, Strips and Face Wax go to product page visitors only, because their cart sends returned under ₹0.60 for every ₹1.'), line('Flows come first', 'Every live flow is checked against the season and the offer on the Flow results page.')));
+  return h('details', { class: 'card' }, h('summary', { style: 'cursor:pointer' }, h('b', {}, 'Why December looks like this'), h('span', { class: 'k' }, ' · ' + p.newSends + ' sends from 12 Dec for about ' + inr(p.newCost) + ', ' + cut + '% less than the old plan · ' + inr(now.cost) + ' spent so far')),
+    h('p', { class: 'note', style: 'margin-top:10px' }, 'Built from November: flows returned ' + x(roas(novF)) + ', campaigns only ' + x(roas(nov)) + '. November campaigns cost ' + inr(nov.cost) + ' in all.'),
+    h('ul', { class: 'todo' }, line('More 7-in-1', 'Electronics campaigns returned ' + x(roas(el)) + ' in November with an average order of ' + inr(aov(el)) + '. 7-in-1 cart visitors have returned ' + x(roas(sum(C.filter((r) => r.product === '7-in-1' && audOf(r) === 'ATC')))) + ', so every 7-in-1 send includes them.'),
+      line('Beauty sells the Pack of 2', 'Beauty campaigns returned ' + x(roas(be)) + ' with an average order of ' + inr(aov(be)) + '. Face Wax and Strips go out once for Christmas and once for New Year.'),
+      line('Each send on its best day and time', '7-in-1 on Thursdays and Saturdays, FHR on Mondays, Strips and Face Wax on Thursdays. Open any send to see why its time was picked.'),
+      line('Fewer, cheaper sends', 'No sends to all website visitors in December. HRS and BBW campaigns stop, and FHR, Strips and Face Wax skip cart visitors (under ₹0.60 back for every ₹1); their flows keep running.')));
 }
 function campaigns() {
   const r = range(), c = within(C, r.s, r.e), s = sum(c);
@@ -406,6 +458,7 @@ function render() {
   const r = range(); $('#cmp').textContent = fd(r.s) + ' to ' + fd(r.e) + (r.ps ? ', compared with ' + fd(r.ps) + ' to ' + fd(r.pe) : '');
   $('#view').replaceChildren(PAGES[S.tab]()); charts.forEach((d) => d());
 }
+$('#recheck').addEventListener('click', async (e) => { e.target.disabled = true; $('#rechecked').textContent = 'Checking…'; const before = at; await load(true); e.target.disabled = false; $('#rechecked').textContent = at !== before ? 'New data loaded.' : 'Checked just now: no newer data yet.'; });
 const q0 = new URLSearchParams(location.search); ['preset', 'cat', 'product', 'from', 'to'].forEach((k) => { if (q0.has(k)) S[k] = q0.get(k); });
 if (!['', 'Electronics', 'Beauty'].includes(S.cat)) S.cat = ''; if (!$('#preset option[value="' + CSS.escape(S.preset) + '"]')) S.preset = DEF.preset;
 if (PAGES[location.hash.slice(1)]) S.tab = location.hash.slice(1);

@@ -1,50 +1,50 @@
 date,time,hour,weekday,campaign,product,category,audience,template,sent,delivered,read,clicked,orders,sales,cost
-2026-12-11,20:30,20,Fri,Beauty - Website - 11 Dec 26,Beauty range,Beauty,Website,uy_beauty_singles_11dec,3555,1794,460,4,0,0,1722
-2026-12-10,20:35,20,Thu,HRS - ProductPage - 10 Dec 26,HRS,Beauty,ProductPage,hrs_50off_atc,137,131,59,1,0,0,104
-2026-12-10,18:30,18,Thu,HRS - Cart - 10 Dec 26,HRS,Beauty,Cart,uy_hrs_carouse_12oct,73,61,36,8,0,0,48
-2026-12-09,20:35,20,Wed,FHR - ProductPage - 09 Dec 26,FHR,Electronics,ProductPage,uy_fhr_50off_atc_18nov,235,256,133,9,0,0,179
-2026-12-09,20:30,20,Wed,Strips - ProductPage - 09 Dec 26,Wax strips,Beauty,ProductPage,strips_50off_8thoct,179,164,86,3,0,0,122
-2026-12-09,19:00,19,Wed,Strips - Cart - 09 Dec 26,Wax strips,Beauty,Cart,uy_strips_carousel_9dec,115,118,61,7,0,0,80
-2026-12-08,20:30,20,Tue,BFW - ProductPage - 08 Dec 26,BFW,Beauty,ProductPage,bfw_50off,163,152,65,0,0,0,112
-2026-12-08,20:30,20,Tue,7in1 - ProductPage - 08 Dec 26,7-in-1,Electronics,ProductPage,7_in_1_100off_16nov,1184,1155,618,49,9,11833,828
-2026-12-08,18:30,18,Tue,BFW - Cart - 08 Dec 26,BFW,Beauty,Cart,uy_bfw_carouse_4nov,123,139,74,1,0,0,96
-2026-12-07,20:00,20,Mon,All - Buyers 60-180D - 07 Dec 26 - Pay Day,All products,Sitewide,Buyers 60-180D,uy_payday_winback_7dec,8829,7908,3995,102,1,538,5937
-2026-12-07,19:20,19,Mon,All - Website - 07 Dec 26 - Pay Day,All products,Sitewide,Website,uy_payday_29oct,1162,1214,685,58,1,1379,877
+2026-12-11,20:30,20,Fri,Beauty - Website - 11 Dec 26,Beauty range,Beauty,Website,uy_beauty_singles_11dec,3555,3635,1832,34,0,0,2642
+2026-12-10,20:35,20,Thu,HRS - ProductPage - 10 Dec 26,HRS,Beauty,ProductPage,hrs_50off_atc,137,146,78,1,0,0,111
+2026-12-10,18:30,18,Thu,HRS - Cart - 10 Dec 26,HRS,Beauty,Cart,uy_hrs_carouse_12oct,73,77,43,8,0,0,56
+2026-12-09,20:35,20,Wed,FHR - ProductPage - 09 Dec 26,FHR,Electronics,ProductPage,uy_fhr_50off_atc_18nov,235,256,151,11,0,0,179
+2026-12-09,20:30,20,Wed,Strips - ProductPage - 09 Dec 26,Wax strips,Beauty,ProductPage,strips_50off_8thoct,179,164,91,3,0,0,122
+2026-12-09,19:00,19,Wed,Strips - Cart - 09 Dec 26,Wax strips,Beauty,Cart,uy_strips_carousel_9dec,115,118,64,7,0,0,80
+2026-12-08,20:30,20,Tue,BFW - ProductPage - 08 Dec 26,BFW,Beauty,ProductPage,bfw_50off,163,152,68,0,0,0,112
+2026-12-08,20:30,20,Tue,7in1 - ProductPage - 08 Dec 26,7-in-1,Electronics,ProductPage,7_in_1_100off_16nov,1184,1155,643,49,9,11833,828
+2026-12-08,18:30,18,Tue,BFW - Cart - 08 Dec 26,BFW,Beauty,Cart,uy_bfw_carouse_4nov,123,139,76,1,0,0,96
+2026-12-07,20:00,20,Mon,All - Buyers 60-180D - 07 Dec 26 - Pay Day,All products,Sitewide,Buyers 60-180D,uy_payday_winback_7dec,8829,7911,4057,104,1,538,5939
+2026-12-07,19:20,19,Mon,All - Website - 07 Dec 26 - Pay Day,All products,Sitewide,Website,uy_payday_29oct,1162,1214,700,58,1,1379,877
 2026-12-06,18:05,18,Sun,FHR - ProductPage - 06 Dec 26,FHR,Electronics,ProductPage,uy_fhr_50off_atc_18nov,119,146,90,9,0,0,89
-2026-12-06,16:15,16,Sun,FHR - Cart - 06 Dec 26,FHR,Electronics,Cart,uy_fhr_carousel_18nov,145,144,81,6,0,0,100
-2026-12-05,18:25,18,Sat,7in1 - ProductPage - 05 Dec 26,7-in-1,Electronics,ProductPage,7_in_1_100off_16nov,562,621,355,21,0,0,400
-2026-12-05,16:30,16,Sat,7in1 - Cart - 05 Dec 26,7-in-1,Electronics,Cart,uy_7in1_carousel_100rsoff_11nov,624,691,395,71,4,5200,488
-2026-12-03,22:38,22,Thu,All - ProductPage - 04 Dec 26 - Pay Day,All products,Sitewide,ProductPage,uy_payday_29oct,10159,10734,5844,427,11,14727,7827
-2026-12-01,21:30,21,Tue,All - Cart+Checkout - 01 Dec 26 - Pay Day,All products,Sitewide,Cart+Checkout,uy_payday_29oct,4398,4356,2466,297,8,8871,3213
-2026-11-30,19:30,19,Mon,UY || BBW || 30 Nov || 15D PP,BBW,Beauty,15D PP,uy_bbw_carousel,295,304,198,16,1,539,205
-2026-11-29,20:30,20,Sun,UY || FHR || 29 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_blackfriday_atc_23nov,787,758,513,81,1,859,540
+2026-12-06,16:15,16,Sun,FHR - Cart - 06 Dec 26,FHR,Electronics,Cart,uy_fhr_carousel_18nov,145,144,83,6,0,0,100
+2026-12-05,18:25,18,Sat,7in1 - ProductPage - 05 Dec 26,7-in-1,Electronics,ProductPage,7_in_1_100off_16nov,562,621,358,21,0,0,400
+2026-12-05,16:30,16,Sat,7in1 - Cart - 05 Dec 26,7-in-1,Electronics,Cart,uy_7in1_carousel_100rsoff_11nov,624,691,407,71,4,5200,488
+2026-12-03,22:38,22,Thu,All - ProductPage - 04 Dec 26 - Pay Day,All products,Sitewide,ProductPage,uy_payday_29oct,10159,10734,5920,429,11,14727,7827
+2026-12-01,21:30,21,Tue,All - Cart+Checkout - 01 Dec 26 - Pay Day,All products,Sitewide,Cart+Checkout,uy_payday_29oct,4398,4356,2482,300,8,8871,3213
+2026-11-30,19:30,19,Mon,UY || BBW || 30 Nov || 15D PP,BBW,Beauty,15D PP,uy_bbw_carousel,295,304,200,16,1,539,205
+2026-11-29,20:30,20,Sun,UY || FHR || 29 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_blackfriday_atc_23nov,787,758,517,81,1,859,540
 2026-11-29,18:30,18,Sun,UY || FHR || 29 Nov || ATC 10D,FHR,Electronics,ATC 10D,uy_fhr_carousel_18nov,282,264,163,10,1,829,190
-2026-11-27,20:30,20,Fri,UY || Strips || 27 Nov || PP 10D,Wax strips,Beauty,PP 10D,strips_50off_blackfriday_27thnov,503,423,256,12,1,379,273
-2026-11-27,15:15,15,Fri,UY || Black Friday || 27 Nov || CA Oct,All products,Sitewide,CA Oct,uy_blackfriday_carousel,1983,1926,1084,58,0,0,1379
-2026-11-27,12:00,12,Fri,UY || Black Friday || 27 Nov || 10D WV,All products,Sitewide,10D WV,blackfriday_26thnov,5688,5823,3535,321,16,20043,3884
-2026-11-27,00:00,0,Fri,UY || Black Friday || 26 Nov,All products,Sitewide,,blackfriday_26thnov,9636,9044,4606,244,3,1557,5927
-2026-11-26,20:40,20,Thu,UY || 7 in 1 || 26 Nov || PP 5D,7-in-1,Electronics,PP 5D,7_in_1_100off_blackfriday,1982,2031,1391,191,8,10540,1404
-2026-11-26,20:15,20,Thu,UY || Strips || 26 Nov || PP 60-26D,Wax strips,Beauty,PP 60-26D,strips_50off_blackfriday,1352,1190,609,19,3,987,778
-2026-11-25,21:40,21,Wed,UY || 7 in 1 || 25 Nov || PP 50D-25D,7-in-1,Electronics,PP 50D-25D,7_in_1_100off_blackfriday,6343,6579,3490,204,4,5398,4656
-2026-11-25,20:40,20,Wed,UY || Electronics || 25 Nov || WV 15D || Black Friday,Electronics range,Electronics,WV 15D,uy_electronics_carousel_balckfriday_25nov,5823,6070,3821,261,6,8587,4486
-2026-11-24,21:10,21,Tue,UY || BFW || 24 Nov || PP60D-30D || Black Friday,BFW,Beauty,PP60D-30D,bfw_blackfriday,1334,1318,742,25,1,304,925
-2026-11-24,20:40,20,Tue,UY || BFW || 24 Nov || PP10,BFW,Beauty,PP10,bfw_blackfriday,2423,2387,1484,70,0,0,1646
+2026-11-27,20:30,20,Fri,UY || Strips || 27 Nov || PP 10D,Wax strips,Beauty,PP 10D,strips_50off_blackfriday_27thnov,503,423,260,12,1,379,273
+2026-11-27,15:15,15,Fri,UY || Black Friday || 27 Nov || CA Oct,All products,Sitewide,CA Oct,uy_blackfriday_carousel,1983,1926,1087,58,0,0,1379
+2026-11-27,12:00,12,Fri,UY || Black Friday || 27 Nov || 10D WV,All products,Sitewide,10D WV,blackfriday_26thnov,5688,5823,3553,322,16,20043,3884
+2026-11-27,00:00,0,Fri,UY || Black Friday || 26 Nov,All products,Sitewide,,blackfriday_26thnov,9636,9047,4634,245,3,1557,5929
+2026-11-26,20:40,20,Thu,UY || 7 in 1 || 26 Nov || PP 5D,7-in-1,Electronics,PP 5D,7_in_1_100off_blackfriday,1982,2031,1397,192,8,10540,1404
+2026-11-26,20:15,20,Thu,UY || Strips || 26 Nov || PP 60-26D,Wax strips,Beauty,PP 60-26D,strips_50off_blackfriday,1352,1190,614,19,3,987,778
+2026-11-25,21:40,21,Wed,UY || 7 in 1 || 25 Nov || PP 50D-25D,7-in-1,Electronics,PP 50D-25D,7_in_1_100off_blackfriday,6343,6579,3500,204,4,5398,4656
+2026-11-25,20:40,20,Wed,UY || Electronics || 25 Nov || WV 15D || Black Friday,Electronics range,Electronics,WV 15D,uy_electronics_carousel_balckfriday_25nov,5823,6070,3837,261,6,8587,4486
+2026-11-24,21:10,21,Tue,UY || BFW || 24 Nov || PP60D-30D || Black Friday,BFW,Beauty,PP60D-30D,bfw_blackfriday,1334,1318,744,25,1,304,925
+2026-11-24,20:40,20,Tue,UY || BFW || 24 Nov || PP10,BFW,Beauty,PP10,bfw_blackfriday,2423,2387,1490,70,0,0,1646
 2026-11-24,18:35,18,Tue,UY || BFW || 24 Nov || ATC 10D,BFW,Beauty,ATC 10D,uy_bfw_carousel_blackfriday,500,413,285,9,0,0,307
-2026-11-23,20:15,20,Mon,UY || FHR || 23 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_blackfriday_atc_23nov,703,706,502,58,4,3236,502
-2026-11-21,19:00,19,Sat,UY || 7 in 1 || 21 Nov || ATC 10D,7-in-1,Electronics,ATC 10D,uy_7in1_carousel_100rsoff_21nov,1458,1551,1069,211,1,1480,1109
-2026-11-19,21:10,21,Thu,UY || HRS || 19 Nov || PP 10D,HRS,Beauty,PP 10D,hrs_50off_atc,289,288,160,8,0,0,225
-2026-11-19,20:45,20,Thu,UY || 7 in 1 || 16 Nov || PP 34D,7-in-1,Electronics,PP 34D,7_in_1_100off_16nov,6440,5959,3636,89,1,1360,4779
+2026-11-23,20:15,20,Mon,UY || FHR || 23 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_blackfriday_atc_23nov,703,706,503,59,4,3236,502
+2026-11-21,19:00,19,Sat,UY || 7 in 1 || 21 Nov || ATC 10D,7-in-1,Electronics,ATC 10D,uy_7in1_carousel_100rsoff_21nov,1458,1551,1071,211,1,1480,1109
+2026-11-19,21:10,21,Thu,UY || HRS || 19 Nov || PP 10D,HRS,Beauty,PP 10D,hrs_50off_atc,289,288,161,8,0,0,225
+2026-11-19,20:45,20,Thu,UY || 7 in 1 || 16 Nov || PP 34D,7-in-1,Electronics,PP 34D,7_in_1_100off_16nov,6440,5959,3642,89,1,1360,4779
 2026-11-19,20:03,20,Thu,UY || HRS || 19 Nov || ATC 10D,HRS,Beauty,ATC 10D,uy_hrs_carouse_12oct,94,102,70,3,0,0,76
-2026-11-18,20:40,20,Wed,UY || FHR || 18 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_50off_atc_18nov,449,465,300,25,2,1698,335
-2026-11-18,18:40,18,Wed,UY || FHR || 18 Nov || ATC 10D,FHR,Electronics,ATC 10D,uy_fhr_carousel_18nov,283,284,206,21,0,0,208
+2026-11-18,20:40,20,Wed,UY || FHR || 18 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_50off_atc_18nov,449,465,302,25,2,1698,335
+2026-11-18,18:40,18,Wed,UY || FHR || 18 Nov || ATC 10D,FHR,Electronics,ATC 10D,uy_fhr_carousel_18nov,283,284,208,21,0,0,208
 2026-11-17,20:20,20,Tue,UY || Strips || 17 Nov || PP 10d,Wax strips,Beauty,PP 10d,strips_50off_8thoct,638,568,343,13,0,0,375
 2026-11-17,18:16,18,Tue,UY || Strips || 17 Nov || ATC 10D,Wax strips,Beauty,ATC 10D,uy_strips_carousel_17nov,195,190,127,3,0,0,132
-2026-11-16,20:30,20,Mon,UY || 7 in 1 || 16 Nov || PP 5D,7-in-1,Electronics,PP 5D,7_in_1_100off_16nov,3401,1673,1089,79,2,2700,1606
+2026-11-16,20:30,20,Mon,UY || 7 in 1 || 16 Nov || PP 5D,7-in-1,Electronics,PP 5D,7_in_1_100off_16nov,3401,1673,1092,79,2,2700,1606
 2026-11-16,19:20,19,Mon,UY || BBW || 16 Nov || 10D,BBW,Beauty,10D,uy_bbw_carousel,207,212,122,11,0,0,151
-2026-11-14,20:30,20,Sat,UY || BFW || 14 Nov || PP10,BFW,Beauty,PP10,bfw_50off,1164,1058,683,27,0,0,731
-2026-11-14,18:30,18,Sat,UY || BFW || 14 Nov || ATC 10D,BFW,Beauty,ATC 10D,uy_bfw_carouse_4nov,243,210,135,5,1,384,155
+2026-11-14,20:30,20,Sat,UY || BFW || 14 Nov || PP10,BFW,Beauty,PP10,bfw_50off,1164,1058,687,27,0,0,731
+2026-11-14,18:30,18,Sat,UY || BFW || 14 Nov || ATC 10D,BFW,Beauty,ATC 10D,uy_bfw_carouse_4nov,243,210,136,5,1,384,155
 2026-11-13,20:20,20,Fri,UY || FHR || 13 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_50off_atc_9oct,631,670,431,31,2,2099,462
-2026-11-12,20:20,20,Thu,UY || Electronics || 12 Nov || WV 15D,Electronics range,Electronics,WV 15D,uy_electronics_carousel_12nov,5226,5153,3324,166,4,4408,3810
+2026-11-12,20:20,20,Thu,UY || Electronics || 12 Nov || WV 15D,Electronics range,Electronics,WV 15D,uy_electronics_carousel_12nov,5226,5153,3324,169,4,4408,3810
 2026-11-11,20:40,20,Wed,UY || 7 in 1 || 11 Nov || PP 5D,7-in-1,Electronics,PP 5D,7_in_1_100off_lto_6nov,2752,2856,1832,80,4,5400,1947
 2026-11-11,17:30,17,Wed,UY || 7 in 1 || 11 Nov || ATC 10D,7-in-1,Electronics,ATC 10D,uy_7in1_carousel_100rsoff_11nov,1227,1215,840,81,5,6960,943
 2026-11-10,19:15,19,Tue,UY || Callus || 10 Nov || PP 30D,Callus remover,Electronics,PP 30D,uy_callus_carousel_23rdoct_1,221,231,157,15,1,799,170

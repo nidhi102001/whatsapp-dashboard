@@ -86,6 +86,13 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr
 .wkhead{display:grid;grid-template-columns:92px 70px 1.1fr 1.3fr 2fr 128px 14px;gap:10px;padding:8px 16px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
 .refresh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.refresh .k{font-size:13px}
 @media(max-width:760px){.wkhead{display:none}.sr>button{grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px}.sr .d{grid-column:1;grid-row:1}.sr .tm{grid-column:2;grid-row:1;justify-self:end;font-weight:600}.sr .pr,.sr .who,.sr .off{grid-column:1/-1}.sr .st{grid-column:1/-1;justify-self:start;text-align:left}.sr .chev{display:none}.sr .d b{display:inline;margin-right:6px}.sr .d small{display:inline}.sr .more{padding:4px 14px 14px}}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btn.act{font-size:13px;padding:5px 12px;text-decoration:none;color:var(--ink);display:inline-block}.btn.act.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.act.ghost{color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
+.fcard{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}.fcard.bad{border-color:var(--bad)}.fcard.warn{border-color:var(--warn)}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.swap>div{background:var(--bg);border-radius:9px;padding:8px 10px;min-width:0}.swap small{display:block;color:var(--muted);font-size:12px}.swap b{display:block}.swap code{font-size:11px;color:var(--muted)}
+.golive{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 12px 118px}.golive .k{font-size:13px}
+@media(max-width:760px){.golive{padding:0 14px 12px}.swap{grid-template-columns:1fr}.swap>span{display:none}}
 details.foot{color:var(--muted);font-size:13px}details.foot li{margin:4px 0}
 .err{background:var(--bad-soft);color:var(--bad);padding:12px 14px;border-radius:10px}
 @media(max-width:640px){.bar{grid-template-columns:1fr auto;gap:3px 10px}.bar .t{grid-column:1/-1;grid-row:2}.day{grid-template-columns:44px 1fr;gap:10px;padding:12px 10px}.cmp{margin:0}.tabs{display:grid;grid-template-columns:1fr 1fr;position:static}.tabs button{padding:9px 6px}.kpis{grid-template-columns:1fr 1fr}.card{padding:14px}.kpi b{font-size:1.4rem}}
@@ -103,6 +110,7 @@ details.foot{color:var(--muted);font-size:13px}details.foot li{margin:4px 0}
     <button role="tab" data-tab="flows">Flow results</button>
   </nav>
   <div class="err" id="err" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
   <div class="filters" id="filters">
     <label>Dates<select id="preset">
       <option value="this_month">This month</option><option value="last_month">Last month</option><option value="last_7">Last 7 days</option>
@@ -137,7 +145,7 @@ const int = (v) => Math.round(v).toLocaleString('en-IN'), inr = (v) => '₹' + i
 const inrS = (v) => v >= 1e5 ? '₹' + +(v / 1e5).toFixed(1) + 'L' : v >= 1e3 ? '₹' + +(v / 1e3).toFixed(1) + 'K' : '₹' + Math.round(v);
 const roas = (o) => o.cost > 0 ? o.sales / o.cost : 0, x = (v) => v.toFixed(2) + '×', aov = (o) => o.orders ? o.sales / o.orders : 0;
 const ms = (d) => Date.parse(d + 'T00:00:00Z'), add = (d, n) => new Date(ms(d) + n * 864e5).toISOString().slice(0, 10), gap = (a, b) => Math.round((ms(b) - ms(a)) / 864e5);
-const today = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+const today = () => window.__TODAY || new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
 const fd = (d, o) => new Date(ms(d)).toLocaleDateString('en-GB', { timeZone: 'UTC', ...(o || { day: 'numeric', month: 'short' }) });
 const clock = (t) => { const [a, b] = t.split(':').map(Number); return (a % 12 || 12) + ':' + String(b).padStart(2, '0') + (a < 12 ? ' AM' : ' PM'); };
 const plural = (n, w) => int(n) + ' ' + w + (n === 1 ? '' : 's');
@@ -275,33 +283,48 @@ function bestTable() {
     table([['', 'w'], ['Best time', ''], ['Best day', ''], ['Best audience', '']], rows, 'No campaigns yet.'));
 }
 
+// ---------- actions: open KwikEngage, ask Claude, mark resolved ----------
+const KE_C = 'https://app.kwikengage.ai/campaigns', KE_F = 'https://app.kwikengage.ai/automation-flows';
+const DONE_KEY = 'uy-whatsapp-done';
+const done = () => { try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}'); } catch (e) { return {}; } };
+const setDone = (id, on) => { const d = done(); if (on) d[id] = today(); else delete d[id]; try { localStorage.setItem(DONE_KEY, JSON.stringify(d)); } catch (e) { /* private mode */ } render(); };
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 4000); }
+function ask(text) { const ok = () => toast('Copied. Paste it into Claude and I’ll do it with you.'); if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, () => prompt('Copy this and paste it into Claude:', text)); else prompt('Copy this and paste it into Claude:', text); }
+function actions(list, id) {
+  return h('div', { class: 'acts' }, list.map((a) => a.href ? h('a', { class: 'btn act', href: a.href, target: '_blank', rel: 'noopener' }, a.label + ' ↗') : h('button', { class: 'btn act' + (a.main ? ' main' : ''), onclick: () => ask(a.ask) }, a.label)),
+    id && h('button', { class: 'btn act ghost', onclick: () => setDone(id, true) }, 'Mark resolved'));
+}
+
 // ---------- flow message check ----------
-function season(d) { const f = P.festivals.find((z) => z.start <= d && z.end >= d && ['Christmas', 'New Year'].includes(z.name)); return f || null; }
+function season(d) { return P.festivals.find((z) => z.start <= d && z.end >= d && ['Christmas', 'New Year'].includes(z.name)) || null; }
+const msgName = (tpl) => !tpl ? 'No message' : /christmas/.test(tpl) ? 'Christmas message' : /newyear/.test(tpl) ? 'New Year message' : /pay_?day/.test(tpl) ? 'Pay Day message' : /blackfriday|_bf_/.test(tpl) ? 'Black Friday message' : 'Regular offer message';
 function flowCheck() {
   const t = today(), now = season(t), next = P.festivals.find((z) => ['Christmas', 'New Year'].includes(z.name) && z.start > t && gap(t, z.start) <= 10), payday = num(t.slice(8)) <= 7;
   return F.filter((f) => f.status === 'live' && f.category !== 'Order updates').map((f) => {
-    const T = P.flowTemplates[f.flow] || {}, tpl = f.template, o = { ...f, level: 'good', word: 'OK', todo: '' };
+    const T = P.flowTemplates[f.flow] || {}, tpl = f.template, o = { ...f, level: 'good', word: 'OK', to: '', when: '', why: '' };
     const pay = /pay_?day/.test(tpl), fest = /christmas/.test(tpl) ? 'Christmas' : /newyear/.test(tpl) ? 'New Year' : '';
-    if (fest && (!now || now.name !== fest) && !(next && next.name === fest)) { o.level = 'bad'; o.word = 'Change now'; o.todo = 'Still the ' + fest + ' message, and ' + fest + ' is over.' + (now && T[now.name] ? ' Switch to ' + T[now.name] + '.' : ''); }
-    else if (now && T[now.name] && tpl !== T[now.name]) { o.level = 'bad'; o.word = 'Change now'; o.todo = now.name + ' is on. Switch to ' + T[now.name] + '.'; }
-    else if (pay && !payday) { o.level = 'bad'; o.word = 'Change now'; o.todo = 'This is the Pay Day message, and Pay Day ended on the 7th.' + (next && T[next.name] ? ' From ' + fd(next.start) + ' use ' + T[next.name] + '.' : ' Switch to the regular offer message.'); }
-    else if (next && T[next.name] && tpl !== T[next.name]) { o.level = 'warn'; o.word = 'Get ready'; o.todo = 'On ' + fd(next.start) + ' switch to ' + T[next.name] + '.'; }
-    else if ((now || next) && !T[(now || next).name]) { o.level = ''; o.word = 'No festive version'; o.todo = 'No ' + (now || next).name + ' message made for this flow.'; }
+    if (fest && (!now || now.name !== fest) && !(next && next.name === fest)) Object.assign(o, { level: 'bad', word: 'Change now', to: now && T[now.name] || '', when: 'Now', why: fest + ' is over, but this flow still sends the ' + fest + ' message.' });
+    else if (now && T[now.name] && tpl !== T[now.name]) Object.assign(o, { level: 'bad', word: 'Change now', to: T[now.name], when: 'Now', why: now.name + ' runs ' + fd(now.start) + ' – ' + fd(now.end) + '. Customers see the ' + now.name + ' offer on the website, so the message should match it.' });
+    else if (pay && !payday) Object.assign(o, { level: 'bad', word: 'Change now', to: next && T[next.name] || '', when: next && T[next.name] ? 'Now, or at the latest on ' + fd(next.start) : 'Now', why: 'Pay Day ended on the 7th, but this flow still sends the Pay Day offer. Customers may look for a Pay Day deal that isn’t on the website any more.' });
+    else if (next && T[next.name] && tpl !== T[next.name]) Object.assign(o, { level: 'warn', word: 'Get ready', to: T[next.name], when: 'On ' + fd(next.start, { weekday: 'short', day: 'numeric', month: 'short' }), why: next.name + ' starts on ' + fd(next.start) + '. Switch on the day so the message matches the website offer.' });
+    else if ((now || next) && !T[(now || next).name]) Object.assign(o, { level: '', word: 'Stays as is', why: 'No ' + (now || next).name + ' message was made for this flow, so it keeps its regular message.' });
     return o;
   }).sort((a, b) => ['bad', 'warn', '', 'good'].indexOf(a.level) - ['bad', 'warn', '', 'good'].indexOf(b.level) || a.flow.localeCompare(b.flow));
 }
+const flowAsk = (f) => 'In KwikEngage, open the flow "' + f.flow + '" and change its WhatsApp message template from ' + f.template + ' to ' + f.to + '. Don’t change anything else in the flow. Show me before you save.';
 function alerts() {
   const t = today(), out = [], chk = flowCheck(), bad = chk.filter((f) => f.level === 'bad'), warn = chk.filter((f) => f.level === 'warn');
-  if (bad.length) out.push(['bad', 'Change now', plural(bad.length, 'live flow') + (bad.length === 1 ? ' doesn’t' : ' don’t') + ' match the current offer', bad.map((f) => f.flow).join(', '), 'flows']);
+  const add1 = (o) => out.push(o);
+  if (bad.length) add1({ id: 'flows-now-' + bad.map((f) => f.template).join('|'), level: 'bad', tag: 'Change now', title: plural(bad.length, 'live flow') + ' send the wrong message', detail: bad.map((f) => f.flow + ': ' + msgName(f.template) + (f.to ? ' → ' + msgName(f.to) : '')).join(' · '),
+    acts: [{ label: 'See what to change', tab: 'flows' }, { label: 'Ask Claude to switch them', main: 1, ask: 'In KwikEngage, switch these flows to the right message. Don’t change anything else, and show me before you save:\n' + bad.filter((f) => f.to).map((f) => '- ' + f.flow + ': ' + f.template + ' → ' + f.to).join('\n') + (bad.some((f) => !f.to) ? '\nFor these there is no planned message yet, so suggest one first: ' + bad.filter((f) => !f.to).map((f) => f.flow).join(', ') : '') }, { label: 'Open flows in KwikEngage', href: KE_F }] });
   const full = add(lastDay(), -1), old = group(FD.filter((r) => r.date >= add(full, -10) && r.date <= full), (r) => r.flow);
-  old.forEach((rows, name) => { const a = sum(rows.filter((r) => r.date > add(full, -3))).sent / 3, b = sum(rows.filter((r) => r.date <= add(full, -4))).sent / 7, f = F.find((z) => z.flow === name); if (f && f.status === 'live' && f.category !== 'Order updates' && b > 50 && a < b * .4) out.push(['bad', 'Check', name + ' is sending far fewer messages', int(a) + ' a day now, ' + int(b) + ' a day the week before. ' + (P.flowNotes && P.flowNotes[name] || ''), 'flows']); });
-  group(FD.filter((r) => r.date >= add(lastDay(), -29) && r.category !== 'Order updates'), (r) => r.flow).forEach((rows, name) => { const s = sum(rows); if (s.cost > 1000 && roas(s) < 1) out.push(['warn', 'Losing', name + ' costs more than it sells', inr(s.cost) + ' spent, ' + inr(s.sales) + ' sales in the last 30 days', 'flows']); });
-  const dw = DR.filter((d) => d.status === 'draft' && d.date >= t), ds = DR.filter((d) => d.status === 'draft' && d.date && d.date < t);
-  if (ds.length) out.push(['bad', 'Not sent', plural(ds.length, 'draft') + ' passed ' + (ds.length === 1 ? 'its' : 'their') + ' send time without being published', ds.map((d) => d.name).join(', '), 'schedule']);
-  if (dw.length) out.push(['acc', 'Review', plural(dw.length, 'draft') + ' waiting for you in KwikEngage', dw.map((d) => d.name + ' (' + fd(d.date) + ', ' + clock(d.time) + ')').join(', '), 'schedule']);
-  const miss = SENDS.filter((s) => s.state === 'missed' && s.date >= add(t, -7));
-  if (miss.length) out.push(['warn', 'Not sent', plural(miss.length, 'planned campaign') + ' in the last 7 days didn’t go out', miss.map((s) => s.name).join(', '), 'schedule']);
-  if (warn.length) out.push(['warn', 'Get ready', plural(warn.length, 'flow') + ' to switch to the festive message', warn[0].todo.split(' switch')[0] + ': ' + warn.map((f) => f.flow).join(', '), 'flows']);
+  old.forEach((rows, name) => { const a = sum(rows.filter((r) => r.date > add(full, -3))).sent / 3, b = sum(rows.filter((r) => r.date <= add(full, -4))).sent / 7, f = F.find((z) => z.flow === name); if (f && f.status === 'live' && f.category !== 'Order updates' && b > 50 && a < b * .4) add1({ id: 'drop-' + name + '-' + full.slice(0, 7), level: 'bad', tag: 'Check', title: name + ' is sending far fewer messages', detail: int(a) + ' a day now, ' + int(b) + ' a day the week before. ' + (P.flowNotes && P.flowNotes[name] || ''), acts: [{ label: 'Ask Claude why', main: 1, ask: 'The KwikEngage flow "' + name + '" dropped from about ' + int(b) + ' to ' + int(a) + ' messages a day. Look at its trigger and filters (read only) and tell me why, and what to change if it wasn’t on purpose.' }, { label: 'Open flows in KwikEngage', href: KE_F }] }); });
+  group(FD.filter((r) => r.date >= add(lastDay(), -29) && r.category !== 'Order updates'), (r) => r.flow).forEach((rows, name) => { const s = sum(rows); if (s.cost > 1000 && roas(s) < 1) add1({ id: 'losing-' + name + '-' + lastDay().slice(0, 7), level: 'warn', tag: 'Losing', title: name + ' costs more than it sells', detail: inr(s.cost) + ' spent, ' + inr(s.sales) + ' sales in the last 30 days.', acts: [{ label: 'Ask Claude what to do', main: 1, ask: 'The KwikEngage flow "' + name + '" spent ' + inr(s.cost) + ' and sold ' + inr(s.sales) + ' in the last 30 days. Look at its message and trigger (read only) and suggest whether to change the message, narrow who gets it, or switch it off. Don’t change anything yet.' }, { label: 'Open flows in KwikEngage', href: KE_F }] }); });
+  DR.filter((d) => d.status === 'draft' && d.date && d.date < t).forEach((d) => add1({ id: 'stale-' + d.name, level: 'bad', tag: 'Not sent', title: d.name + ' was never published', detail: 'It was due ' + fd(d.date, { weekday: 'short', day: 'numeric', month: 'short' }) + ' at ' + clock(d.time) + '. Delete it, or move it to a new date and publish it.', acts: [{ label: 'Ask Claude to delete it', main: 1, ask: 'Delete the KwikEngage draft campaign "' + d.name + '". It was never published and its date has passed. Show me the draft before you delete it.' }, { label: 'Open campaigns in KwikEngage', href: KE_C }] }));
+  DR.filter((d) => d.status === 'draft' && d.date >= t).forEach((d) => add1({ id: 'draft-' + d.name, level: 'acc', tag: d.date === t ? 'Today' : 'Review', title: d.name + ' is ready to publish', detail: 'Goes out ' + (d.date === t ? 'today' : fd(d.date, { weekday: 'short', day: 'numeric', month: 'short' })) + ' at ' + clock(d.time) + ', template ' + d.template + '.', acts: [{ label: 'Ask Claude to publish it', main: 1, ask: 'Publish the KwikEngage draft "' + d.name + '" for ' + fd(d.date, { day: 'numeric', month: 'short' }) + ' at ' + clock(d.time) + '. First show me its audience, template and message, and wait for my yes.' }, { label: 'Open campaigns in KwikEngage', href: KE_C }] }));
+  SENDS.filter((s) => s.state === 'missed' && s.date >= add(t, -7)).forEach((s) => add1({ id: 'missed-' + s.name, level: 'warn', tag: 'Not sent', title: s.name + ' didn’t go out', detail: 'Planned for ' + fd(s.date, { weekday: 'short', day: 'numeric', month: 'short' }) + '. The next send to these people will reach back to cover them.', acts: [] }));
+  if (warn.length) add1({ id: 'flows-ready-' + warn.map((f) => f.to).join('|'), level: 'warn', tag: 'Get ready', title: plural(warn.length, 'flow') + ' to switch ' + warn[0].when.replace(/^On/, 'on'), detail: warn.map((f) => f.flow + ' → ' + msgName(f.to)).join(' · '), acts: [{ label: 'See what to change', tab: 'flows' }, { label: 'Ask Claude to switch them', main: 1, ask: 'On ' + warn[0].when.replace('On ', '') + ', switch these KwikEngage flows to the new message. Don’t change anything else, and show me before you save:\n' + warn.map((f) => '- ' + f.flow + ': ' + f.template + ' → ' + f.to).join('\n') }] });
+  out.forEach((o) => { o.acts = o.acts.map((a) => a.tab ? { ...a, go: 1 } : a); });
   return out;
 }
 
@@ -354,7 +377,10 @@ function home() {
   const al = alerts(), t = today(), nx = SENDS.filter((s) => s.date >= t && s.state !== 'sent' && s.state !== 'queued').slice(0, 5);
   return h('section', {}, kpis(all, pv, 'Campaigns and flows together'),
     card('Campaigns and flows compared', 'ROAS for the dates you picked', h('div', { class: 'vs' }, side('Flows', 'var(--flows)', fs, 'flows', plural(fs.orders, 'order') + ' · ' + (all.sales ? Math.round(fs.sales / all.sales * 100) : 0) + '% of sales, ' + (all.cost ? Math.round(fs.cost / all.cost * 100) : 0) + '% of spend'), side('Campaigns', 'var(--camps)', cs, 'campaigns', plural(cs.orders, 'order') + ' from ' + plural(cs.n, 'campaign') + ' · ' + (all.sales ? Math.round(cs.sales / all.sales * 100) : 0) + '% of sales, ' + (all.cost ? Math.round(cs.cost / all.cost * 100) : 0) + '% of spend'))),
-    card('What needs your attention', '', al.length ? h('ul', { class: 'todo' }, al.map((a) => h('li', {}, h('span', { class: 'pill ' + a[0] }, a[1]), h('div', {}, h('p', {}, h('b', {}, a[2])), h('small', {}, a[3]))))) : h('p', { class: 'note' }, 'Nothing right now.')),
+    (() => { const d = done(), open_ = al.filter((a) => !d[a.id]), fixed = al.filter((a) => d[a.id]);
+      const item = (a, isDone) => h('li', {}, h('span', { class: 'pill ' + (isDone ? 'good' : a.level) }, isDone ? '✓ Resolved' : a.tag), h('div', { style: 'flex:1;min-width:0' }, h('p', {}, h('b', {}, a.title)), h('small', {}, a.detail),
+        isDone ? h('div', { class: 'acts' }, h('button', { class: 'btn act ghost', onclick: () => setDone(a.id, false) }, 'Undo')) : h('div', { class: 'acts' }, a.acts.map((c) => c.go ? h('button', { class: 'btn act', onclick: () => go(c.tab) }, c.label) : c.href ? h('a', { class: 'btn act', href: c.href, target: '_blank', rel: 'noopener' }, c.label + ' ↗') : h('button', { class: 'btn act' + (c.main ? ' main' : ''), onclick: () => ask(c.ask) }, c.label)), h('button', { class: 'btn act ghost', onclick: () => setDone(a.id, true) }, 'Mark resolved'))));
+      return card('What needs your attention', 'Ask Claude copies a ready instruction: paste it into Claude and I make the change in KwikEngage with you. Mark resolved hides an item on this device; it comes back only if the problem changes.', open_.length ? h('ul', { class: 'todo' }, open_.map((a) => item(a, false))) : h('p', { class: 'note' }, 'All clear.'), fixed.length > 0 && h('details', { class: 'k' }, h('summary', {}, 'Resolved (' + fixed.length + ')'), h('ul', { class: 'todo' }, fixed.map((a) => item(a, true))))); })(),
     h('div', { class: 'two' }, card('Sales by day', '', legend(), chart([{ name: 'Flows', rows: f, color: 'var(--flows)' }, { name: 'Campaigns', rows: c, color: 'var(--camps)' }], r)),
       card('Next campaigns', '', nx.length ? h('ul', { class: 'todo', style: 'margin:0' }, nx.map((s) => h('li', {}, h('span', { class: 'pill ' + (s.state === 'draft' ? 'acc' : '') }, s.date === t ? 'Today' : fd(s.date)), h('div', {}, h('p', {}, h('b', {}, s.c.products.join(', ')), ' · ' + s.offer), h('small', {}, (s.list[0].time ? clock(s.list[0].time) + ' · ' : '') + s.list.map((a) => WHO[a.code]).join(', ') + (s.state === 'draft' ? ' · draft ready' : '')))))) : 'Nothing planned.', h('p', { style: 'margin:8px 0 0' }, h('button', { class: 'btn', onclick: () => go('schedule') }, 'See full schedule')))),
     card('Sales by product', 'Campaigns and flows together, with what was spent and the ROAS', legend(), prodBars([{ rows: f, color: 'var(--flows)' }, { rows: c, color: 'var(--camps)' }])));
@@ -384,6 +410,10 @@ function sendRow(s, cutRow) {
       h('span', { class: 'pr' }, h('b', {}, s.c.products.join(', ')), ' ', h('span', { class: 'pill acc' }, s.kind === 'Combo' ? 'Combos' : 'Offer')),
       h('span', { class: 'who' }, who), h('span', { class: 'off' }, s.offer),
       h('span', { class: 'st' }, h('span', { class: 'pill ' + st[0] }, st[1]), sub), h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')),
+    s.date === t && !cutRow && (s.state === 'draft' || s.state === 'today') && h('div', { class: 'golive' },
+      h('button', { class: 'btn act main', onclick: () => ask(s.state === 'draft' ? 'Publish today’s KwikEngage draft "' + s.name + '" for ' + clock(s.draft.time) + '. First show me its audience, template and message, and wait for my yes.' : 'Make today’s planned campaign "' + s.name + '" in KwikEngage (segment ' + s.list.map((a) => a.seg).join(' + ') + ', template ' + (s.template || 'as planned') + ', at ' + clock(s.list[0].time) + '), following the daily drafts rules. Then show it to me and publish it only after my yes.') }, 'Go live today'),
+      s.state === 'draft' && h('a', { class: 'btn act', href: KE_C, target: '_blank', rel: 'noopener' }, 'Publish in KwikEngage ↗'),
+      h('span', { class: 'k' }, s.state === 'draft' ? 'The draft is ready.' : 'No draft yet.')),
     more);
 }
 function weekOf(d) { return add(d, -((new Date(ms(d)).getUTCDay() + 6) % 7)); }
@@ -437,7 +467,15 @@ function flows() {
   const list = [...group(f, (q) => q.id)].map(([id, g]) => ({ ...g[0], s: sum(g) })).sort((a, b) => b.s.sales - a.s.sales || b.s.cost - a.s.cost);
   const stages = [...group(f, (q) => q.stage)].map(([k, g]) => ({ k, s: sum(g) })).sort((a, b) => b.s.sales - a.s.sales);
   return h('section', {}, kpis(s, r.ps && sum(within(FD, r.ps, r.pe)), plural(live, 'flow') + ' live now'),
-    card('Does each flow match the season and offer?', 'Checks the message each live flow sends today. Change messages in KwikEngage; this page picks it up at the next update.', table([['Flow', 'w'], ['Status', ''], ['Message now', 'w'], ['What to do', 'w']], chk.map((q) => [q.flow, h('span', { class: 'pill ' + q.level }, q.word), h('code', {}, q.template || '—'), q.todo || '—']), 'No live flows match these filters.')),
+    (() => { const groups = [['bad', 'Change now'], ['warn', 'Get ready'], ['', 'Stays as is'], ['good', 'All good']];
+      const fcard = (f) => h('div', { class: 'fcard ' + f.level }, h('div', { class: 'row' }, h('b', {}, f.flow), h('span', { class: 'grow' }), h('span', { class: 'pill ' + f.level }, f.word)),
+        f.to ? h('div', { class: 'swap' }, h('div', {}, h('small', {}, 'Sends now'), h('b', {}, msgName(f.template)), h('code', {}, f.template)), h('span', { 'aria-hidden': 'true' }, '→'), h('div', {}, h('small', {}, 'Should send · ' + f.when), h('b', {}, msgName(f.to)), h('code', {}, f.to))) : h('div', { class: 'swap', style: 'grid-template-columns:1fr' }, h('div', {}, h('small', {}, 'Sends now'), h('b', {}, msgName(f.template)), h('code', {}, f.template || '—'))),
+        f.why && h('div', { class: 'k' }, f.why),
+        (f.level === 'bad' || f.level === 'warn') && f.to && h('div', { class: 'acts' }, h('button', { class: 'btn act main', onclick: () => ask(flowAsk(f)) }, 'Make this change'), h('a', { class: 'btn act', href: KE_F, target: '_blank', rel: 'noopener' }, 'Do it in KwikEngage ↗')),
+        f.level === 'bad' && !f.to && h('div', { class: 'acts' }, h('button', { class: 'btn act main', onclick: () => ask('The KwikEngage flow "' + f.flow + '" still sends ' + f.template + ' (' + msgName(f.template) + '), which no longer matches the website. Look at the approved templates for this product (read only) and suggest which one it should send now. Don’t change anything until I say yes.') }, 'Ask Claude what to send'), h('a', { class: 'btn act', href: KE_F, target: '_blank', rel: 'noopener' }, 'Do it in KwikEngage ↗')),
+        (f.level === 'bad' || f.level === 'warn') && f.to && h('details', { class: 'k' }, h('summary', {}, 'How to do it yourself'), h('ol', { style: 'margin:6px 0 0;padding-left:18px' }, h('li', {}, 'In KwikEngage, open Flows and click the flow ', h('b', {}, f.flow), '.'), h('li', {}, 'Open its WhatsApp message step.'), h('li', {}, 'Change the template to ', h('code', {}, f.to), '.'), h('li', {}, 'Save. This page shows the change after the next refresh.'))));
+      const live = chk; return card('Do the flows match the season and offer?', 'Each live flow, what it sends now, and what it should send. “Make this change” copies an instruction for Claude; I’ll show you the change before saving it.',
+        groups.map(([lv, name]) => { const g = live.filter((f) => f.level === lv); if (!g.length) return null; const body = h('div', { class: 'fc' }, g.map(fcard)); return lv === 'good' || lv === '' ? h('details', { style: 'margin-top:12px' }, h('summary', { style: 'cursor:pointer;font-weight:600' }, name + ' (' + g.length + ')'), h('div', { style: 'margin-top:10px' }, body)) : h('div', { style: 'margin-top:12px' }, h('h3', { style: 'margin-bottom:8px' }, name + ' (' + g.length + ')'), body); })); })(),
     h('div', { class: 'two' }, card('Flow sales by day', '', chart([{ name: 'Flows', rows: f, color: 'var(--flows)' }], r)), card('Results by step', 'Where the person was when the flow reached them', table([['Step', 'w'], ['Spent', 'n'], ['Sales', 'n'], ['Orders', 'n'], ['ROAS', 'n']], stages.map((q) => [q.k, inr(q.s.cost), inr(q.s.sales), int(q.s.orders), q.k === 'Order updates' ? '—' : rp(q.s)]), 'No flow messages in these dates.'))),
     card('Flow sales by product', '', prodBars([{ rows: f, color: 'var(--flows)' }])),
     card('Every flow', 'Most sales first. KwikEngage gives no numbers for checkout flows, so they aren’t listed.', table([['Flow', 'w'], ['Messages', 'n'], ['Clicks', 'n'], ['Orders', 'n'], ['Spent', 'n'], ['Sales', 'n'], ['ROAS', 'n']], list.map((q) => [[q.flow, q.status !== 'live' && h('small', {}, 'Switched off')], int(q.s.sent), int(q.s.clicked), int(q.s.orders), inr(q.s.cost), inr(q.s.sales), q.category === 'Order updates' ? '—' : rp(q.s)]), 'No flow messages in these dates.')));

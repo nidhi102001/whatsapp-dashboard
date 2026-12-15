@@ -3895,6 +3895,18 @@
   "Strips - Checkout": {
    "Christmas": "uy_lfs_christmas_checkout_dec",
    "New Year": "uy_lfs_newyear_checkout_dec"
+  },
+  "HRS - Product Page": {
+   "Christmas": "uy_hrs_christmas_pageview_dec",
+   "New Year": "uy_hrs_newyear_pageview_dec"
+  },
+  "HRS - Cart": {
+   "Christmas": "uy_hrs_christmas_cart_dec",
+   "New Year": "uy_hrs_newyear_cart_dec"
+  },
+  "HRS - Checkout": {
+   "Christmas": "uy_hrs_christmas_checkout_dec",
+   "New Year": "uy_hrs_newyear_checkout_dec"
   }
  },
  "flowNotes": {

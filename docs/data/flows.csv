@@ -1,7 +1,7 @@
 id,flow,product,category,stage,status,template
-f01,7in1 - Cart,7-in-1,Electronics,Cart,live,7_in_1_100off_payday_7dec
-f02,7in1 - Checkout,7-in-1,Electronics,Checkout,live,7_in_1_100off_checkout_payday_7dec
-f03,7in1 - Product Page,7-in-1,Electronics,Product page,live,7_in_1_pageview_payday_7dec
+f01,7in1 - Cart,7-in-1,Electronics,Cart,live,uy_7in1_christmas_cart_dec_v2
+f02,7in1 - Checkout,7-in-1,Electronics,Checkout,live,uy_7in1_christmas_checkout_dec_v2
+f03,7in1 - Product Page,7-in-1,Electronics,Product page,live,uy_7in1_christmas_pageview_dec_v2
 f04,All - Cart,All products,Sitewide,Cart,live,add_to_cart_16oct_nostop
 f05,All - Cart Headless,All products,Sitewide,Cart,disabled,checkout_allproduct_9dec
 f06,All - Checkout,All products,Sitewide,Checkout,live,checkout_allproduct_22oct
@@ -9,16 +9,16 @@ f07,All - Checkout Headless,All products,Sitewide,Checkout,live,allproduct_check
 f08,All - Homepage,All products,Sitewide,Homepage,live,homepage_21oct_nostop
 f09,All - Product Page,All products,Sitewide,Product page,live,productpage_12march26_nostop
 f10,All - Product Page 2,All products,Sitewide,Product page,live,all_product_page_22oct_nostop
-f11,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_50off_atc
-f12,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_50off_atc
-f13,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_50off_atc
+f11,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_christmas_cart_dec_v2
+f12,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_christmas_checkout_dec_v2
+f13,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_christmas_pageview_dec_v2
 f14,BYOB_999_Flow,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes_6oct
 f15,DualHead - Cart,DualHead,Electronics,Cart,live,dual_head_30off_payday_7dec
 f16,DualHead - Checkout,DualHead,Electronics,Checkout,live,dual_head_30off_payday_7dec
 f17,DualHead - Product Page,DualHead,Electronics,Product page,live,dual_head_30off_payday_7dec
-f18,FHR - Cart,FHR,Electronics,Cart,live,uy_fhr_50off_payday_7dec
-f19,FHR - Checkout,FHR,Electronics,Checkout,live,uy_fhr_50off_seasonplans_dec
-f20,FHR - Product Page,FHR,Electronics,Product page,live,uy_fhr_50off_payday_7dec
+f18,FHR - Cart,FHR,Electronics,Cart,live,uy_fhr_christmas_cart_dec
+f19,FHR - Checkout,FHR,Electronics,Checkout,live,uy_fhr_christmas_checkout_dec
+f20,FHR - Product Page,FHR,Electronics,Product page,live,uy_fhr_christmas_pageview_dec
 f21,FuzzOff - Cart,FuzzOff,Electronics,Cart,live,fuzz_off_trimmer_21oct_nostop
 f22,FuzzOff - Checkout,FuzzOff,Electronics,Checkout,live,fuzz_off_trimmer_21oct_nostop
 f23,FuzzOff - Product Page,FuzzOff,Electronics,Product page,live,fuzz_off_trimmer_21oct_nostop
@@ -28,12 +28,12 @@ f26,GelRetinol - Cart,Gel moisturiser,Beauty,Cart,disabled,gelretinol_atc_15oct
 f27,GelRetinol - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelretinol_pageview_15oct
 f28,GelVitC - Cart,Gel moisturiser,Beauty,Cart,disabled,gelvitc_atc
 f29,GelVitC - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelvitc_pageview
-f30,HRS - Cart,HRS,Beauty,Cart,live,hrs_50off_checkout_7oct
-f31,HRS - Checkout,HRS,Beauty,Checkout,live,hrs_50off_checkout_7oct
-f32,HRS - Product Page,HRS,Beauty,Product page,live,hrs_50off_lto_flow
-f33,Strips - Cart,Wax strips,Beauty,Cart,live,uy_strips_50off_lto_flow
-f34,Strips - Checkout,Wax strips,Beauty,Checkout,live,uy_strips_50off_lto_flow
-f35,Strips - Product Page,Wax strips,Beauty,Product page,live,uy_strips_pageview_hinglish_flow
+f30,HRS - Cart,HRS,Beauty,Cart,live,uy_hrs_christmas_cart_dec
+f31,HRS - Checkout,HRS,Beauty,Checkout,live,uy_hrs_christmas_checkout_dec
+f32,HRS - Product Page,HRS,Beauty,Product page,live,uy_hrs_christmas_pageview_dec
+f33,Strips - Cart,Wax strips,Beauty,Cart,live,uy_lfs_christmas_cart_dec
+f34,Strips - Checkout,Wax strips,Beauty,Checkout,live,uy_lfs_christmas_checkout_dec
+f35,Strips - Product Page,Wax strips,Beauty,Product page,live,uy_lfs_christmas_pageview_dec
 f36,Utility - Order Cancelled,Order updates,Order updates,Order updates,live,order_cancelled_13_3_26
 f37,Utility - Order Confirmed,Order updates,Order updates,Order updates,live,order_confirm_final_12march
 f38,Utility - Order Delivered,Order updates,Order updates,Order updates,live,order_deliverd_11_march

@@ -3907,6 +3907,24 @@
   "HRS - Checkout": {
    "Christmas": "uy_hrs_christmas_checkout_dec",
    "New Year": "uy_hrs_newyear_checkout_dec"
+  },
+  "All - Homepage": {
+   "Christmas": "uy_all_christmas_homepage_dec"
+  },
+  "All - Cart": {
+   "Christmas": "uy_all_christmas_cart_dec"
+  },
+  "All - Product Page": {
+   "Christmas": "uy_all_christmas_product_dec"
+  },
+  "All - Product Page 2": {
+   "Christmas": "uy_all_christmas_collection_dec"
+  },
+  "All - Checkout": {
+   "Christmas": "uy_all_christmas_checkout_dec"
+  },
+  "All - Checkout Headless": {
+   "Christmas": "uy_all_christmas_checkout_upi_dec"
   }
  },
  "flowNotes": {

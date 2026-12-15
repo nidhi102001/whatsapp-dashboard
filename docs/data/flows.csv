@@ -2,13 +2,13 @@ id,flow,product,category,stage,status,template
 f01,7in1 - Cart,7-in-1,Electronics,Cart,live,uy_7in1_christmas_cart_dec_v2
 f02,7in1 - Checkout,7-in-1,Electronics,Checkout,live,uy_7in1_christmas_checkout_dec_v2
 f03,7in1 - Product Page,7-in-1,Electronics,Product page,live,uy_7in1_christmas_pageview_dec_v2
-f04,All - Cart,All products,Sitewide,Cart,live,add_to_cart_16oct_nostop
+f04,All - Cart,All products,Sitewide,Cart,live,uy_all_christmas_cart_dec
 f05,All - Cart Headless,All products,Sitewide,Cart,disabled,checkout_allproduct_9dec
-f06,All - Checkout,All products,Sitewide,Checkout,live,checkout_allproduct_22oct
-f07,All - Checkout Headless,All products,Sitewide,Checkout,live,allproduct_checkout_upi_9dec
-f08,All - Homepage,All products,Sitewide,Homepage,live,homepage_21oct_nostop
-f09,All - Product Page,All products,Sitewide,Product page,live,productpage_12march26_nostop
-f10,All - Product Page 2,All products,Sitewide,Product page,live,all_product_page_22oct_nostop
+f06,All - Checkout,All products,Sitewide,Checkout,live,uy_all_christmas_checkout_dec
+f07,All - Checkout Headless,All products,Sitewide,Checkout,live,uy_all_christmas_checkout_upi_dec
+f08,All - Homepage,All products,Sitewide,Homepage,live,uy_all_christmas_homepage_dec
+f09,All - Product Page,All products,Sitewide,Product page,live,uy_all_christmas_product_dec
+f10,All - Product Page 2,All products,Sitewide,Product page,live,uy_all_christmas_collection_dec
 f11,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_christmas_cart_dec_v2
 f12,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_christmas_checkout_dec_v2
 f13,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_christmas_pageview_dec_v2

@@ -13,9 +13,9 @@ f11,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_christmas_cart_dec_v2
 f12,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_christmas_checkout_dec_v2
 f13,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_christmas_pageview_dec_v2
 f14,BYOB_999_Flow,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes_6oct
-f15,DualHead - Cart,DualHead,Electronics,Cart,live,dual_head_30off_payday_7dec
-f16,DualHead - Checkout,DualHead,Electronics,Checkout,live,dual_head_30off_payday_7dec
-f17,DualHead - Product Page,DualHead,Electronics,Product page,live,dual_head_30off_payday_7dec
+f15,DualHead - Cart,DualHead,Electronics,Cart,live,dual_head_30off_seasonplans_dec
+f16,DualHead - Checkout,DualHead,Electronics,Checkout,live,dual_head_30off_seasonplans_dec
+f17,DualHead - Product Page,DualHead,Electronics,Product page,live,dual_head_30off_seasonplans_dec
 f18,FHR - Cart,FHR,Electronics,Cart,live,uy_fhr_christmas_cart_dec
 f19,FHR - Checkout,FHR,Electronics,Checkout,live,uy_fhr_christmas_checkout_dec
 f20,FHR - Product Page,FHR,Electronics,Product page,live,uy_fhr_christmas_pageview_dec

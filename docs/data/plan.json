@@ -611,10 +611,10 @@
      "code": "ATC",
      "kind": "Combo",
      "offer": "Christmas: 7-in-1 combos",
-     "frm": "2026-12-12",
+     "frm": "2026-12-05",
      "to": "2026-12-16",
-     "days": 5,
-     "segment": "7in1 - Cart 5D",
+     "days": 12,
+     "segment": "7in1 - Cart 12D",
      "keys": [
       "7in1|Added to cart"
      ],
@@ -622,10 +622,10 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_carousel_dec",
-     "change": "Moved from 15 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹6.22 back for every ₹1).",
+     "change": "Moved from 15 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹4.38 back for every ₹1). Widened on 16 Dec to include the people missed when the 12 Dec send didn’t go out.",
      "time": "18:30",
      "timeWhy": "Best time for 7-in-1 cart visitors: 5 orders from 3 campaigns sent between 6 and 7 PM",
-     "est": 610
+     "est": 1460
     },
     {
      "send": "C017-Discount",
@@ -635,10 +635,10 @@
      "code": "PP",
      "kind": "Discount",
      "offer": "Christmas: ₹100 off 7-in-1 code",
-     "frm": "2026-12-12",
+     "frm": "2026-12-08",
      "to": "2026-12-16",
-     "days": 5,
-     "segment": "7in1 - ProductPage 5D",
+     "days": 9,
+     "segment": "7in1 - ProductPage 9D",
      "keys": [
       "7in1|Product page visitors"
      ],
@@ -646,10 +646,10 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_100off_dec",
-     "change": "Moved from 15 Dec to Thursday, a strong day for 7-in-1.",
+     "change": "Moved from 15 Dec to Thursday, a strong day for 7-in-1. Widened on 16 Dec to include the people missed when the 12 Dec send didn’t go out.",
      "time": "20:30",
      "timeWhy": "Best time for 7-in-1 product page visitors: 35 orders from 10 campaigns sent between 8 and 9 PM",
-     "est": 1220
+     "est": 2200
     }
    ]
   },
@@ -843,7 +843,7 @@
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
      "template": "uy_7in1_christmas_carousel_dec",
-     "change": "Moved from 22 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹6.22 back for every ₹1).",
+     "change": "Moved from 22 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹4.38 back for every ₹1).",
      "time": "18:30",
      "timeWhy": "Best time for 7-in-1 cart visitors: 5 orders from 3 campaigns sent between 6 and 7 PM",
      "est": 610
@@ -3849,7 +3849,7 @@
   "oldSends": 41,
   "newSends": 17,
   "oldCost": 22030,
-  "newCost": 10560
+  "newCost": 12390
  },
  "flowTemplates": {
   "7in1 - Product Page": {

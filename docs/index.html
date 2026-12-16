@@ -128,7 +128,7 @@ details.foot{color:var(--muted);font-size:13px}details.foot li{margin:4px 0}
     <li>Results come from KwikEngage. Orders and sales are the ones KwikEngage credits to WhatsApp. A campaign's sales count on the day it was sent.</li>
     <li>ROAS is sales divided by WhatsApp message cost: 3.00× means ₹3 back for every ₹1.</li>
     <li>"All products" counts everything. Some messages aren't about one product (Pay Day, Black Friday, the "All" flows, order updates), so they only count there and not under Electronics or Beauty.</li>
-    <li>KwikEngage reports no numbers for checkout flows, so flow sales are a little higher than shown.</li>
+    <li>Sales and orders match KwikEngage's own totals, with Smart Retry counted once. For checkout flows, sales are the abandoned checkouts KwikEngage counts as recovered.</li>
     <li>A planned send is marked "Sent" when a campaign with the same name appears in KwikEngage. No ticking needed.</li>
     <li>Planned costs are estimates, based on what the 1–11 December sends cost.</li>
     <li>This page checks for new data every 5 minutes while it's open. KwikEngage itself is read at about 1 PM and 9 PM, when Nidhi's Mac is awake. MakeMeeBold is not included.</li>
@@ -478,7 +478,7 @@ function flows() {
         groups.map(([lv, name]) => { const g = live.filter((f) => f.level === lv); if (!g.length) return null; const body = h('div', { class: 'fc' }, g.map(fcard)); return lv === 'good' || lv === '' ? h('details', { style: 'margin-top:12px' }, h('summary', { style: 'cursor:pointer;font-weight:600' }, name + ' (' + g.length + ')'), h('div', { style: 'margin-top:10px' }, body)) : h('div', { style: 'margin-top:12px' }, h('h3', { style: 'margin-bottom:8px' }, name + ' (' + g.length + ')'), body); })); })(),
     h('div', { class: 'two' }, card('Flow sales by day', '', chart([{ name: 'Flows', rows: f, color: 'var(--flows)' }], r)), card('Results by step', 'Where the person was when the flow reached them', table([['Step', 'w'], ['Spent', 'n'], ['Sales', 'n'], ['Orders', 'n'], ['ROAS', 'n']], stages.map((q) => [q.k, inr(q.s.cost), inr(q.s.sales), int(q.s.orders), q.k === 'Order updates' ? '—' : rp(q.s)]), 'No flow messages in these dates.'))),
     card('Flow sales by product', '', prodBars([{ rows: f, color: 'var(--flows)' }])),
-    card('Every flow', 'Most sales first. KwikEngage gives no numbers for checkout flows, so they aren’t listed.', table([['Flow', 'w'], ['Messages', 'n'], ['Clicks', 'n'], ['Orders', 'n'], ['Spent', 'n'], ['Sales', 'n'], ['ROAS', 'n']], list.map((q) => [[q.flow, q.status !== 'live' && h('small', {}, 'Switched off')], int(q.s.sent), int(q.s.clicked), int(q.s.orders), inr(q.s.cost), inr(q.s.sales), q.category === 'Order updates' ? '—' : rp(q.s)]), 'No flow messages in these dates.')));
+    card('Every flow', 'Most sales first.', table([['Flow', 'w'], ['Messages', 'n'], ['Clicks', 'n'], ['Orders', 'n'], ['Spent', 'n'], ['Sales', 'n'], ['ROAS', 'n']], list.map((q) => [[q.flow, q.status !== 'live' && h('small', {}, 'Switched off')], int(q.s.sent), int(q.s.clicked), int(q.s.orders), inr(q.s.cost), inr(q.s.sales), q.category === 'Order updates' ? '—' : rp(q.s)]), 'No flow messages in these dates.')));
 }
 
 // ---------- controls ----------

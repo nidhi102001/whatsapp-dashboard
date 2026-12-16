@@ -3847,9 +3847,9 @@
   "month": "2026-12",
   "from": "2026-12-12",
   "oldSends": 41,
-  "newSends": 21,
+  "newSends": 17,
   "oldCost": 22030,
-  "newCost": 12300
+  "newCost": 10560
  },
  "flowTemplates": {
   "7in1 - Product Page": {

@@ -448,9 +448,9 @@ function planCard() {
   return h('details', { class: 'card' }, h('summary', { style: 'cursor:pointer' }, h('b', {}, 'Why December looks like this'), h('span', { class: 'k' }, ' · ' + p.newSends + ' sends from 12 Dec for about ' + inr(p.newCost) + ', ' + cut + '% less than the old plan · ' + inr(now.cost) + ' spent so far')),
     h('p', { class: 'note', style: 'margin-top:10px' }, 'Built from November: flows returned ' + x(roas(novF)) + ', campaigns only ' + x(roas(nov)) + '. November campaigns cost ' + inr(nov.cost) + ' in all.'),
     h('ul', { class: 'todo' }, line('More 7-in-1', 'Electronics campaigns returned ' + x(roas(el)) + ' in November with an average order of ' + inr(aov(el)) + '. 7-in-1 cart visitors have returned ' + x(roas(sum(C.filter((r) => r.product === '7-in-1' && audOf(r) === 'ATC')))) + ', so every 7-in-1 send includes them.'),
-      line('Beauty sells the Pack of 2', 'Beauty campaigns returned ' + x(roas(be)) + ' with an average order of ' + inr(aov(be)) + '. Face Wax and Strips go out once for Christmas and once for New Year.'),
-      line('Each send on its best day and time', '7-in-1 on Thursdays and Saturdays, FHR on Mondays, Strips and Face Wax on Thursdays. Open any send to see why its time was picked.'),
-      line('Fewer, cheaper sends', 'No sends to all website visitors in December. HRS and BBW campaigns stop, and FHR, Strips and Face Wax skip cart visitors (under ₹0.60 back for every ₹1); their flows keep running.')));
+      line('Beauty runs on flows only', 'Beauty campaigns returned ' + x(roas(be)) + ' with an average order of ' + inr(aov(be)) + '. Face Wax and Strips campaigns were removed on 16 December because they didn’t cover their message cost.'),
+      line('Each send on its best day and time', '7-in-1 on Thursdays and Saturdays, FHR on Mondays. Open any send to see why its time was picked.'),
+      line('Fewer, cheaper sends', 'No sends to all website visitors in December. HRS, BBW, Strips and Face Wax campaigns stop, and FHR skips cart visitors (under ₹0.60 back for every ₹1). Their flows keep running, except BBW, which has none.')));
 }
 function campaigns() {
   const r = range(), c = within(C, r.s, r.e), s = sum(c);

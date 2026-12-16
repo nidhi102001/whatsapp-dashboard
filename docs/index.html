@@ -228,14 +228,16 @@ function prepPlan() {
     s.hit = byName.get(norm(s.name)); if (s.hit) used.add(s.hit);
     s.draft = !s.hit && DR.find((d) => norm(d.name) === norm(s.name));
     s.state = s.hit ? 'sent' : s.draft ? (s.draft.status === 'draft' ? (s.date < t ? 'stale' : 'draft') : 'queued') : s.date < t ? 'missed' : s.date === t ? 'today' : 'next';
-    s.est = s.list.reduce((n, a) => n + num(a.est), 0);
     // reach everyone since the last send that really went out, at most 15 days back
     s.list.forEach((a) => {
       const cap = add(s.date, -15); let f = a.fixed ? cap : a.frm;
       if (!a.fixed) a.keys.forEach((k) => { if (last[k]) f = last[k]; });
-      a.days = gap(f < cap ? cap : f, s.date); a.seg = code(a.segProduct || a.product) + ' - ' + AUD[a.code] + ' ' + a.days + 'D';
-      if (s.state !== 'missed') a.keys.forEach((k) => { last[k] = s.date; });
+      if (a.planDays == null) a.planDays = a.days || 0; const planned = a.planDays; a.days = gap(f < cap ? cap : f, s.date);
+      a.cost = planned && a.days !== planned ? Math.round(num(a.est) * a.days / planned / 10) * 10 : num(a.est); // same people per day, more or fewer days
+      a.seg = code(a.segProduct || a.product) + ' - ' + AUD[a.code] + ' ' + a.days + 'D';
+      if (s.state !== 'missed' && s.state !== 'stale') a.keys.forEach((k) => { last[k] = s.date; });
     });
+    s.est = s.list.reduce((n, a) => n + a.cost, 0);
   });
   CUTS = (P.cut || []).flatMap((c) => split(c).map((s) => ({ ...s, why: c.why })));
   const start = P.campaigns[0].date; EXTRA = C.filter((r) => r.date >= start && !used.has(r));

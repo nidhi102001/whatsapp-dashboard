@@ -2,42 +2,48 @@ id,flow,product,category,stage,status,template
 f01,7in1 - Cart,7-in-1,Electronics,Cart,live,uy_7in1_christmas_cart_dec_v2
 f02,7in1 - Checkout,7-in-1,Electronics,Checkout,live,uy_7in1_christmas_checkout_dec_v2
 f03,7in1 - Product Page,7-in-1,Electronics,Product page,live,uy_7in1_christmas_pageview_dec_v2
-f04,All - Cart,All products,Sitewide,Cart,live,uy_all_christmas_cart_dec
-f05,All - Cart Headless,All products,Sitewide,Cart,disabled,checkout_allproduct_9dec
-f06,All - Checkout Headless,All products,Sitewide,Checkout,live,uy_all_christmas_checkout_upi_dec
-f07,All - Homepage,All products,Sitewide,Homepage,live,uy_all_christmas_homepage_dec
-f08,All - Product Page,All products,Sitewide,Product page,live,uy_all_christmas_product_dec
-f09,All - Product Page 2,All products,Sitewide,Product page,disabled,uy_all_christmas_collection_dec
-f10,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_christmas_cart_dec_v2
-f11,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_christmas_checkout_dec_v2
-f12,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_christmas_pageview_dec_v2
-f13,BYOB_999_Flow,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes_6oct
-f14,DualHead - Cart,DualHead,Electronics,Cart,live,dual_head_30off_seasonplans_dec
-f15,DualHead - Checkout,DualHead,Electronics,Checkout,live,dual_head_30off_seasonplans_dec
-f16,DualHead - Product Page,DualHead,Electronics,Product page,live,dual_head_30off_seasonplans_dec
-f17,FHR - Cart,FHR,Electronics,Cart,live,uy_fhr_christmas_cart_dec
-f18,FHR - Checkout,FHR,Electronics,Checkout,live,uy_fhr_christmas_checkout_dec
-f19,FHR - Product Page,FHR,Electronics,Product page,live,uy_fhr_christmas_pageview_dec
-f20,FuzzOff - Cart,FuzzOff,Electronics,Cart,live,fuzz_off_trimmer_21oct_nostop
-f21,FuzzOff - Checkout,FuzzOff,Electronics,Checkout,live,fuzz_off_trimmer_21oct_nostop
-f22,FuzzOff - Product Page,FuzzOff,Electronics,Product page,live,fuzz_off_trimmer_21oct_nostop
-f23,GelHyaluronic - Cart,Gel moisturiser,Beauty,Cart,disabled,gelhyaluronic_atc_15oct
-f24,GelHyaluronic - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelhyaluranic_pageview_15oct
-f25,GelRetinol - Cart,Gel moisturiser,Beauty,Cart,disabled,gelretinol_atc_15oct
-f26,GelRetinol - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelretinol_pageview_15oct
-f27,GelVitC - Cart,Gel moisturiser,Beauty,Cart,disabled,gelvitc_atc
-f28,GelVitC - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelvitc_pageview
-f29,HRS - Cart,HRS,Beauty,Cart,live,uy_hrs_christmas_cart_dec
-f30,HRS - Checkout,HRS,Beauty,Checkout,live,uy_hrs_christmas_checkout_dec
-f31,HRS - Product Page,HRS,Beauty,Product page,live,uy_hrs_christmas_pageview_dec
-f32,Strips - Cart,Wax strips,Beauty,Cart,live,uy_lfs_christmas_cart_dec
-f33,Strips - Checkout,Wax strips,Beauty,Checkout,live,uy_lfs_christmas_checkout_dec
-f34,Strips - Product Page,Wax strips,Beauty,Product page,live,uy_lfs_christmas_pageview_dec
-f35,Utility - Order Cancelled,Order updates,Order updates,Order updates,live,order_cancelled_13_3_26
-f36,Utility - Order Confirmed,Order updates,Order updates,Order updates,live,order_confirm_final_12march
-f37,Utility - Order Delivered,Order updates,Order updates,Order updates,live,order_deliverd_11_march
-f38,Utility - Order Fulfilled,Order updates,Order updates,Order updates,live,order_fulfilled_12march
-f39,Utility - Order Shipped,Order updates,Order updates,Order updates,live,order_shipped_nostop
-f40,Utility - Out for Delivery,Order updates,Order updates,Order updates,live,out_for_delivery_19th_aug_26
-f41,Utility - Ready to Pickup,Order updates,Order updates,Order updates,live,ready_to_pickup_20_aug_26
-f42,UY Offer999,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes
+f04,ABC_1,All products,Sitewide,Other,disabled,abc_1_29jan
+f05,All - Cart,All products,Sitewide,Cart,live,uy_all_christmas_cart_dec
+f06,All - Cart Headless,All products,Sitewide,Cart,disabled,checkout_allproduct_9dec
+f07,All - Checkout,All products,Sitewide,Checkout,disabled,uy_all_christmas_checkout_dec
+f08,All - Checkout Headless,All products,Sitewide,Checkout,live,uy_all_christmas_checkout_upi_dec
+f09,All - Homepage,All products,Sitewide,Homepage,live,uy_all_christmas_homepage_dec
+f10,All - Product Page,All products,Sitewide,Product page,live,uy_all_christmas_product_dec
+f11,All - Product Page 2,All products,Sitewide,Product page,disabled,uy_all_christmas_collection_dec
+f12,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_christmas_cart_dec_v2
+f13,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_christmas_checkout_dec_v2
+f14,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_christmas_pageview_dec_v2
+f15,BYOB_999_Flow,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes_6oct
+f16,Checkout All Products_Headless,All products,Sitewide,Checkout,deleted,
+f17,DualHead - Cart,DualHead,Electronics,Cart,live,dual_head_30off_seasonplans_dec
+f18,DualHead - Checkout,DualHead,Electronics,Checkout,live,dual_head_30off_seasonplans_dec
+f19,DualHead - Product Page,DualHead,Electronics,Product page,live,dual_head_30off_seasonplans_dec
+f20,FHR - Cart,FHR,Electronics,Cart,live,uy_fhr_christmas_cart_dec
+f21,FHR - Checkout,FHR,Electronics,Checkout,live,uy_fhr_christmas_checkout_dec
+f22,FHR - Product Page,FHR,Electronics,Product page,live,uy_fhr_christmas_pageview_dec
+f23,FuzzOff - Cart,FuzzOff,Electronics,Cart,live,fuzz_off_trimmer_21oct_nostop
+f24,FuzzOff - Checkout,FuzzOff,Electronics,Checkout,live,fuzz_off_trimmer_21oct_nostop
+f25,FuzzOff - Product Page,FuzzOff,Electronics,Product page,live,fuzz_off_trimmer_21oct_nostop
+f26,GelHyaluronic - Cart,Gel moisturiser,Beauty,Cart,disabled,gelhyaluronic_atc_15oct
+f27,GelHyaluronic - Checkout,Gel moisturiser,Beauty,Checkout,disabled,gelhyaluronic_checkout_15oct
+f28,GelHyaluronic - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelhyaluranic_pageview_15oct
+f29,GelRetinol - Cart,Gel moisturiser,Beauty,Cart,disabled,gelretinol_atc_15oct
+f30,GelRetinol - Checkout,Gel moisturiser,Beauty,Checkout,disabled,gelretinol_checkout_15oct
+f31,GelRetinol - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelretinol_pageview_15oct
+f32,GelVitC - Cart,Gel moisturiser,Beauty,Cart,disabled,gelvitc_atc
+f33,GelVitC - Checkout,Gel moisturiser,Beauty,Checkout,disabled,gelvitc_checkout
+f34,GelVitC - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelvitc_pageview
+f35,HRS - Cart,HRS,Beauty,Cart,live,uy_hrs_christmas_cart_dec
+f36,HRS - Checkout,HRS,Beauty,Checkout,live,uy_hrs_christmas_checkout_dec
+f37,HRS - Product Page,HRS,Beauty,Product page,live,uy_hrs_christmas_pageview_dec
+f38,Strips - Cart,Wax strips,Beauty,Cart,live,uy_lfs_christmas_cart_dec
+f39,Strips - Checkout,Wax strips,Beauty,Checkout,live,uy_lfs_christmas_checkout_dec
+f40,Strips - Product Page,Wax strips,Beauty,Product page,live,uy_lfs_christmas_pageview_dec
+f41,Utility - Order Cancelled,Order updates,Order updates,Order updates,live,order_cancelled_13_3_26
+f42,Utility - Order Confirmed,Order updates,Order updates,Order updates,live,order_confirm_final_12march
+f43,Utility - Order Delivered,Order updates,Order updates,Order updates,live,order_deliverd_11_march
+f44,Utility - Order Fulfilled,Order updates,Order updates,Order updates,live,order_fulfilled_12march
+f45,Utility - Order Shipped,Order updates,Order updates,Order updates,live,order_shipped_nostop
+f46,Utility - Out for Delivery,Order updates,Order updates,Order updates,live,out_for_delivery_19th_aug_26
+f47,Utility - Ready to Pickup,Order updates,Order updates,Order updates,live,ready_to_pickup_20_aug_26
+f48,UY Offer999,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes

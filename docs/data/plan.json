@@ -842,7 +842,7 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
-     "template": "uy_7in1_christmas_carousel_dec",
+     "template": "uy_7in1_christmas_carousel_dec_v2",
      "change": "Moved from 22 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 cart visitors are the best audience (₹4.38 back for every ₹1).",
      "time": "18:30",
      "timeWhy": "Best time for 7-in-1 cart visitors: 5 orders from 3 campaigns sent between 6 and 7 PM",
@@ -866,7 +866,7 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
-     "template": "uy_7in1_christmas_100off_dec",
+     "template": "uy_7in1_christmas_100off_dec_v2",
      "change": "Moved from 22 Dec to Thursday, a strong day for 7-in-1.",
      "time": "20:30",
      "timeWhy": "Best time for 7-in-1 product page visitors: 35 orders from 10 campaigns sent between 8 and 9 PM",
@@ -3843,7 +3843,7 @@
  "flowTemplates": {
   "7in1 - Product Page": {
    "Christmas": "uy_7in1_christmas_pageview_dec_v2",
-   "New Year": "uy_7in1_newyear_pageview_dec"
+   "New Year": "uy_7in1_newyear_pageview_dec_v2"
   },
   "7in1 - Cart": {
    "Christmas": "uy_7in1_christmas_cart_dec_v2",

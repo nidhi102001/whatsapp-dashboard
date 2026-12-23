@@ -1235,116 +1235,6 @@
    ]
   },
   {
-   "id": "C045",
-   "date": "2027-01-08",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "BFW"
-   ],
-   "audiences": [
-    {
-     "send": "C045-Combo",
-     "rid": "C045-1",
-     "product": "BFW",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "BFW combos",
-     "frm": "2027-01-01",
-     "to": "2027-01-07",
-     "days": 7,
-     "segment": "BFW - Cart 7D",
-     "keys": [
-      "BFW|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 100
-    },
-    {
-     "send": "C045-Discount",
-     "rid": "C045-2",
-     "product": "BFW",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off BFW code",
-     "frm": "2027-01-03",
-     "to": "2027-01-07",
-     "days": 5,
-     "segment": "BFW - ProductPage 5D",
-     "keys": [
-      "BFW|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 110
-    }
-   ]
-  },
-  {
-   "id": "C046",
-   "date": "2027-01-08",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "HRS"
-   ],
-   "audiences": [
-    {
-     "send": "C046-Combo",
-     "rid": "C046-1",
-     "product": "HRS",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "HRS combos",
-     "frm": "2027-01-01",
-     "to": "2027-01-07",
-     "days": 7,
-     "segment": "HRS - Cart 7D",
-     "keys": [
-      "HRS|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 40
-    },
-    {
-     "send": "C046-Discount",
-     "rid": "C046-2",
-     "product": "HRS",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off HRS code",
-     "frm": "2027-01-03",
-     "to": "2027-01-07",
-     "days": 5,
-     "segment": "HRS - ProductPage 5D",
-     "keys": [
-      "HRS|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 80
-    }
-   ]
-  },
-  {
    "id": "C047",
    "date": "2027-01-09",
    "occasion": "",
@@ -1455,61 +1345,6 @@
    ]
   },
   {
-   "id": "C049",
-   "date": "2027-01-11",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "Strips"
-   ],
-   "audiences": [
-    {
-     "send": "C049-Combo",
-     "rid": "C049-1",
-     "product": "Strips",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Strips combos",
-     "frm": "2027-01-01",
-     "to": "2027-01-10",
-     "days": 10,
-     "segment": "Strips - Cart 10D",
-     "keys": [
-      "Strips|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "time": "20:30",
-     "timeWhy": "Best time for Wax strips: 3 orders from 6 campaigns sent between 8 and 9 PM",
-     "est": 100
-    },
-    {
-     "send": "C049-Discount",
-     "rid": "C049-2",
-     "product": "Strips",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off Strips code",
-     "frm": "2027-01-03",
-     "to": "2027-01-10",
-     "days": 8,
-     "segment": "Strips - ProductPage 8D",
-     "keys": [
-      "Strips|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "time": "20:30",
-     "timeWhy": "Best time for Wax strips product page visitors: 3 orders from 5 campaigns sent between 8 and 9 PM",
-     "est": 160
-    }
-   ]
-  },
-  {
    "id": "C050",
    "date": "2027-01-11",
    "occasion": "",
@@ -1609,48 +1444,13 @@
    ]
   },
   {
-   "id": "C053",
-   "date": "2027-01-13",
-   "occasion": "Lohri",
-   "label": "",
-   "products": [
-    "Beauty"
-   ],
-   "audiences": [
-    {
-     "send": "C053-Discount",
-     "rid": "C053-1",
-     "product": "Beauty",
-     "stage": "Website visitors who didn't buy",
-     "code": "SITE",
-     "kind": "Discount",
-     "offer": "Lohri: Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
-     "frm": "2027-01-07",
-     "to": "2027-01-12",
-     "days": 6,
-     "segment": "Beauty - Website 6D",
-     "keys": [
-      "ALL|Website visitors who didn't buy"
-     ],
-     "fixed": false,
-     "pcode": "BEAUTY",
-     "exclude": "Anyone who has bought from us",
-     "time": "20:30",
-     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 3000
-    }
-   ]
-  },
-  {
    "id": "C054",
    "date": "2027-01-14",
    "occasion": "Makar Sankranti",
    "label": "Sankranti bestsellers",
    "products": [
     "7-in-1",
-    "FHR",
-    "BFW",
-    "Strips"
+    "FHR"
    ],
    "audiences": [
     {
@@ -1660,7 +1460,7 @@
      "stage": "Added to cart",
      "code": "ATC",
      "kind": "Combo",
-     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
+     "offer": "Makar Sankranti: combos on 7-in-1, FHR",
      "frm": "2027-01-09",
      "to": "2027-01-13",
      "days": 5,
@@ -1670,10 +1470,11 @@
      ],
      "fixed": false,
      "pcode": "7IN1",
-     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR",
      "time": "18:30",
      "timeWhy": "Best time for 7-in-1 cart visitors: 5 orders from 3 campaigns sent between 6 and 7 PM",
-     "est": 610
+     "est": 610,
+     "change": "BFW and Strips taken out: their campaigns cost more than they bring in."
     },
     {
      "send": "C054-Combo",
@@ -1682,7 +1483,7 @@
      "stage": "Added to cart",
      "code": "ATC",
      "kind": "Combo",
-     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
+     "offer": "Makar Sankranti: combos on 7-in-1, FHR",
      "frm": "2027-01-10",
      "to": "2027-01-13",
      "days": 4,
@@ -1692,109 +1493,11 @@
      ],
      "fixed": false,
      "pcode": "FHR",
-     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
+     "exclude": "Anyone who has bought any of: 7-in-1, FHR",
      "time": "20:30",
      "timeWhy": "Best time for FHR: 12 orders from 10 campaigns sent between 8 and 9 PM",
-     "est": 80
-    },
-    {
-     "send": "C054-Combo",
-     "rid": "C054-3",
-     "product": "BFW",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
-     "frm": "2027-01-08",
-     "to": "2027-01-13",
-     "days": 6,
-     "segment": "BFW - Cart 6D",
-     "keys": [
-      "BFW|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 80
-    },
-    {
-     "send": "C054-Combo",
-     "rid": "C054-4",
-     "product": "Strips",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Makar Sankranti: combos on 7-in-1, FHR, BFW, Strips",
-     "frm": "2027-01-11",
-     "to": "2027-01-13",
-     "days": 3,
-     "segment": "Strips - Cart 3D",
-     "keys": [
-      "Strips|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought any of: 7-in-1, FHR, BFW, Strips",
-     "time": "20:30",
-     "timeWhy": "Best time for Wax strips: 3 orders from 6 campaigns sent between 8 and 9 PM",
-     "est": 30
-    }
-   ]
-  },
-  {
-   "id": "C055",
-   "date": "2027-01-14",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "HRS"
-   ],
-   "audiences": [
-    {
-     "send": "C055-Combo",
-     "rid": "C055-1",
-     "product": "HRS",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "HRS combos",
-     "frm": "2027-01-08",
-     "to": "2027-01-13",
-     "days": 6,
-     "segment": "HRS - Cart 6D",
-     "keys": [
-      "HRS|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 30
-    },
-    {
-     "send": "C055-Discount",
-     "rid": "C055-2",
-     "product": "HRS",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off HRS code",
-     "frm": "2027-01-08",
-     "to": "2027-01-13",
-     "days": 6,
-     "segment": "HRS - ProductPage 6D",
-     "keys": [
-      "HRS|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 90
+     "est": 80,
+     "change": "BFW and Strips taken out: their campaigns cost more than they bring in."
     }
    ]
   },
@@ -1898,61 +1601,6 @@
    ]
   },
   {
-   "id": "C059",
-   "date": "2027-01-18",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "BFW"
-   ],
-   "audiences": [
-    {
-     "send": "C059-Combo",
-     "rid": "C059-1",
-     "product": "BFW",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "BFW combos",
-     "frm": "2027-01-14",
-     "to": "2027-01-17",
-     "days": 4,
-     "segment": "BFW - Cart 4D",
-     "keys": [
-      "BFW|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 60
-    },
-    {
-     "send": "C059-Discount",
-     "rid": "C059-2",
-     "product": "BFW",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off BFW code",
-     "frm": "2027-01-08",
-     "to": "2027-01-17",
-     "days": 10,
-     "segment": "BFW - ProductPage 10D",
-     "keys": [
-      "BFW|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 220
-    }
-   ]
-  },
-  {
    "id": "C060",
    "date": "2027-01-19",
    "occasion": "",
@@ -2015,116 +1663,6 @@
      "time": "19:30",
      "timeWhy": "Best time for FHR product page visitors: 4 orders from 3 campaigns sent between 7 and 8 PM",
      "est": 140
-    }
-   ]
-  },
-  {
-   "id": "C062",
-   "date": "2027-01-20",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "Strips"
-   ],
-   "audiences": [
-    {
-     "send": "C062-Combo",
-     "rid": "C062-1",
-     "product": "Strips",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "Strips combos",
-     "frm": "2027-01-14",
-     "to": "2027-01-19",
-     "days": 6,
-     "segment": "Strips - Cart 6D",
-     "keys": [
-      "Strips|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "time": "20:30",
-     "timeWhy": "Best time for Wax strips: 3 orders from 6 campaigns sent between 8 and 9 PM",
-     "est": 60
-    },
-    {
-     "send": "C062-Discount",
-     "rid": "C062-2",
-     "product": "Strips",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off Strips code",
-     "frm": "2027-01-11",
-     "to": "2027-01-19",
-     "days": 9,
-     "segment": "Strips - ProductPage 9D",
-     "keys": [
-      "Strips|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "time": "20:30",
-     "timeWhy": "Best time for Wax strips product page visitors: 3 orders from 5 campaigns sent between 8 and 9 PM",
-     "est": 180
-    }
-   ]
-  },
-  {
-   "id": "C063",
-   "date": "2027-01-21",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "HRS"
-   ],
-   "audiences": [
-    {
-     "send": "C063-Combo",
-     "rid": "C063-1",
-     "product": "HRS",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "HRS combos",
-     "frm": "2027-01-14",
-     "to": "2027-01-20",
-     "days": 7,
-     "segment": "HRS - Cart 7D",
-     "keys": [
-      "HRS|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 40
-    },
-    {
-     "send": "C063-Discount",
-     "rid": "C063-2",
-     "product": "HRS",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off HRS code",
-     "frm": "2027-01-14",
-     "to": "2027-01-20",
-     "days": 7,
-     "segment": "HRS - ProductPage 7D",
-     "keys": [
-      "HRS|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 100
     }
    ]
   },
@@ -2272,61 +1810,6 @@
    ]
   },
   {
-   "id": "C067",
-   "date": "2027-01-25",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "BFW"
-   ],
-   "audiences": [
-    {
-     "send": "C067-Combo",
-     "rid": "C067-1",
-     "product": "BFW",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "BFW combos",
-     "frm": "2027-01-18",
-     "to": "2027-01-24",
-     "days": 7,
-     "segment": "BFW - Cart 7D",
-     "keys": [
-      "BFW|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 100
-    },
-    {
-     "send": "C067-Discount",
-     "rid": "C067-2",
-     "product": "BFW",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off BFW code",
-     "frm": "2027-01-18",
-     "to": "2027-01-24",
-     "days": 7,
-     "segment": "BFW - ProductPage 7D",
-     "keys": [
-      "BFW|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "BFW",
-     "exclude": "Anyone who has bought BFW",
-     "time": "20:30",
-     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 150
-    }
-   ]
-  },
-  {
    "id": "C068",
    "date": "2027-01-25",
    "occasion": "",
@@ -2453,94 +1936,6 @@
    ]
   },
   {
-   "id": "C071",
-   "date": "2027-01-27",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "Strips"
-   ],
-   "audiences": [
-    {
-     "send": "C071-Discount",
-     "rid": "C071-1",
-     "product": "Strips",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off Strips code",
-     "frm": "2027-01-20",
-     "to": "2027-01-26",
-     "days": 7,
-     "segment": "Strips - ProductPage 7D",
-     "keys": [
-      "Strips|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "STRIPS",
-     "exclude": "Anyone who has bought Strips",
-     "time": "20:30",
-     "timeWhy": "Best time for Wax strips product page visitors: 3 orders from 5 campaigns sent between 8 and 9 PM",
-     "est": 140
-    }
-   ]
-  },
-  {
-   "id": "C072",
-   "date": "2027-01-28",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "HRS"
-   ],
-   "audiences": [
-    {
-     "send": "C072-Combo",
-     "rid": "C072-1",
-     "product": "HRS",
-     "stage": "Added to cart",
-     "code": "ATC",
-     "kind": "Combo",
-     "offer": "HRS combos",
-     "frm": "2027-01-26",
-     "to": "2027-01-27",
-     "days": 2,
-     "segment": "HRS - Cart 2D",
-     "keys": [
-      "HRS|Added to cart"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 10
-    },
-    {
-     "send": "C072-Discount",
-     "rid": "C072-2",
-     "product": "HRS",
-     "stage": "Product page visitors",
-     "code": "PP",
-     "kind": "Discount",
-     "offer": "₹50 off HRS code",
-     "frm": "2027-01-21",
-     "to": "2027-01-27",
-     "days": 7,
-     "segment": "HRS - ProductPage 7D",
-     "keys": [
-      "HRS|Product page visitors"
-     ],
-     "fixed": false,
-     "pcode": "HRS",
-     "exclude": "Anyone who has bought HRS",
-     "time": "20:30",
-     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 100
-    }
-   ]
-  },
-  {
    "id": "C073",
    "date": "2027-01-28",
    "occasion": "",
@@ -2570,39 +1965,6 @@
      "time": "20:30",
      "timeWhy": "Best time for 7-in-1 product page visitors: 35 orders from 10 campaigns sent between 8 and 9 PM",
      "est": 1220
-    }
-   ]
-  },
-  {
-   "id": "C074",
-   "date": "2027-01-29",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "Beauty"
-   ],
-   "audiences": [
-    {
-     "send": "C074-Discount",
-     "rid": "C074-1",
-     "product": "Beauty",
-     "stage": "Website visitors who didn't buy",
-     "code": "SITE",
-     "kind": "Discount",
-     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
-     "frm": "2027-01-22",
-     "to": "2027-01-28",
-     "days": 7,
-     "segment": "Beauty - Website 7D",
-     "keys": [
-      "ALL|Website visitors who didn't buy"
-     ],
-     "fixed": false,
-     "pcode": "BEAUTY",
-     "exclude": "Anyone who has bought from us",
-     "time": "20:30",
-     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 3500
     }
    ]
   },
@@ -3856,6 +3218,612 @@
     }
    ],
    "why": "The last Beauty send to website visitors (11 Dec) reached 3,555 people, cost ₹2,642 and brought no orders. The flows already message people who look at beauty products."
+  },
+  {
+   "id": "C045",
+   "date": "2027-01-08",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C045-Combo",
+     "rid": "C045-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-07",
+     "days": 7,
+     "segment": "BFW - Cart 7D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 100
+    },
+    {
+     "send": "C045-Discount",
+     "rid": "C045-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2027-01-03",
+     "to": "2027-01-07",
+     "days": 5,
+     "segment": "BFW - ProductPage 5D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 110
+    }
+   ],
+   "why": "BFW campaigns since October cost ₹5,699 and brought ₹1,726 (3 orders). The BFW flows keep running."
+  },
+  {
+   "id": "C046",
+   "date": "2027-01-08",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C046-Combo",
+     "rid": "C046-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-07",
+     "days": 7,
+     "segment": "HRS - Cart 7D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 40
+    },
+    {
+     "send": "C046-Discount",
+     "rid": "C046-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-03",
+     "to": "2027-01-07",
+     "days": 5,
+     "segment": "HRS - ProductPage 5D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 80
+    }
+   ],
+   "why": "HRS campaigns since October cost ₹1,173 and brought no orders. The HRS flows keep running."
+  },
+  {
+   "id": "C049",
+   "date": "2027-01-11",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C049-Combo",
+     "rid": "C049-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Strips combos",
+     "frm": "2027-01-01",
+     "to": "2027-01-10",
+     "days": 10,
+     "segment": "Strips - Cart 10D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips: 3 orders from 6 campaigns sent between 8 and 9 PM",
+     "est": 100
+    },
+    {
+     "send": "C049-Discount",
+     "rid": "C049-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2027-01-03",
+     "to": "2027-01-10",
+     "days": 8,
+     "segment": "Strips - ProductPage 8D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 3 orders from 5 campaigns sent between 8 and 9 PM",
+     "est": 160
+    }
+   ],
+   "why": "Strips campaigns since October cost ₹3,961 and brought ₹1,471 (4 orders). The Strips flows keep running."
+  },
+  {
+   "id": "C053",
+   "date": "2027-01-13",
+   "occasion": "Lohri",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C053-Discount",
+     "rid": "C053-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Lohri: Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2027-01-07",
+     "to": "2027-01-12",
+     "days": 6,
+     "segment": "Beauty - Website 6D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 3000
+    }
+   ],
+   "why": "Beauty campaigns since October cost ₹8,429 and brought ₹678 (2 orders). The product flows keep running."
+  },
+  {
+   "id": "C055",
+   "date": "2027-01-14",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C055-Combo",
+     "rid": "C055-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-08",
+     "to": "2027-01-13",
+     "days": 6,
+     "segment": "HRS - Cart 6D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 30
+    },
+    {
+     "send": "C055-Discount",
+     "rid": "C055-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-08",
+     "to": "2027-01-13",
+     "days": 6,
+     "segment": "HRS - ProductPage 6D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 90
+    }
+   ],
+   "why": "HRS campaigns since October cost ₹1,173 and brought no orders. The HRS flows keep running."
+  },
+  {
+   "id": "C059",
+   "date": "2027-01-18",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C059-Combo",
+     "rid": "C059-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-17",
+     "days": 4,
+     "segment": "BFW - Cart 4D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 60
+    },
+    {
+     "send": "C059-Discount",
+     "rid": "C059-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2027-01-08",
+     "to": "2027-01-17",
+     "days": 10,
+     "segment": "BFW - ProductPage 10D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 220
+    }
+   ],
+   "why": "BFW campaigns since October cost ₹5,699 and brought ₹1,726 (3 orders). The BFW flows keep running."
+  },
+  {
+   "id": "C062",
+   "date": "2027-01-20",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C062-Combo",
+     "rid": "C062-1",
+     "product": "Strips",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "Strips combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-19",
+     "days": 6,
+     "segment": "Strips - Cart 6D",
+     "keys": [
+      "Strips|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips: 3 orders from 6 campaigns sent between 8 and 9 PM",
+     "est": 60
+    },
+    {
+     "send": "C062-Discount",
+     "rid": "C062-2",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2027-01-11",
+     "to": "2027-01-19",
+     "days": 9,
+     "segment": "Strips - ProductPage 9D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 3 orders from 5 campaigns sent between 8 and 9 PM",
+     "est": 180
+    }
+   ],
+   "why": "Strips campaigns since October cost ₹3,961 and brought ₹1,471 (4 orders). The Strips flows keep running."
+  },
+  {
+   "id": "C063",
+   "date": "2027-01-21",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C063-Combo",
+     "rid": "C063-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-14",
+     "to": "2027-01-20",
+     "days": 7,
+     "segment": "HRS - Cart 7D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 40
+    },
+    {
+     "send": "C063-Discount",
+     "rid": "C063-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-14",
+     "to": "2027-01-20",
+     "days": 7,
+     "segment": "HRS - ProductPage 7D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 100
+    }
+   ],
+   "why": "HRS campaigns since October cost ₹1,173 and brought no orders. The HRS flows keep running."
+  },
+  {
+   "id": "C067",
+   "date": "2027-01-25",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "BFW"
+   ],
+   "audiences": [
+    {
+     "send": "C067-Combo",
+     "rid": "C067-1",
+     "product": "BFW",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "BFW combos",
+     "frm": "2027-01-18",
+     "to": "2027-01-24",
+     "days": 7,
+     "segment": "BFW - Cart 7D",
+     "keys": [
+      "BFW|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 100
+    },
+    {
+     "send": "C067-Discount",
+     "rid": "C067-2",
+     "product": "BFW",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off BFW code",
+     "frm": "2027-01-18",
+     "to": "2027-01-24",
+     "days": 7,
+     "segment": "BFW - ProductPage 7D",
+     "keys": [
+      "BFW|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "BFW",
+     "exclude": "Anyone who has bought BFW",
+     "time": "20:30",
+     "timeWhy": "Too few BFW campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 150
+    }
+   ],
+   "why": "BFW campaigns since October cost ₹5,699 and brought ₹1,726 (3 orders). The BFW flows keep running."
+  },
+  {
+   "id": "C071",
+   "date": "2027-01-27",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Strips"
+   ],
+   "audiences": [
+    {
+     "send": "C071-Discount",
+     "rid": "C071-1",
+     "product": "Strips",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off Strips code",
+     "frm": "2027-01-20",
+     "to": "2027-01-26",
+     "days": 7,
+     "segment": "Strips - ProductPage 7D",
+     "keys": [
+      "Strips|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "STRIPS",
+     "exclude": "Anyone who has bought Strips",
+     "time": "20:30",
+     "timeWhy": "Best time for Wax strips product page visitors: 3 orders from 5 campaigns sent between 8 and 9 PM",
+     "est": 140
+    }
+   ],
+   "why": "Strips campaigns since October cost ₹3,961 and brought ₹1,471 (4 orders). The Strips flows keep running."
+  },
+  {
+   "id": "C072",
+   "date": "2027-01-28",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "HRS"
+   ],
+   "audiences": [
+    {
+     "send": "C072-Combo",
+     "rid": "C072-1",
+     "product": "HRS",
+     "stage": "Added to cart",
+     "code": "ATC",
+     "kind": "Combo",
+     "offer": "HRS combos",
+     "frm": "2027-01-26",
+     "to": "2027-01-27",
+     "days": 2,
+     "segment": "HRS - Cart 2D",
+     "keys": [
+      "HRS|Added to cart"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 10
+    },
+    {
+     "send": "C072-Discount",
+     "rid": "C072-2",
+     "product": "HRS",
+     "stage": "Product page visitors",
+     "code": "PP",
+     "kind": "Discount",
+     "offer": "₹50 off HRS code",
+     "frm": "2027-01-21",
+     "to": "2027-01-27",
+     "days": 7,
+     "segment": "HRS - ProductPage 7D",
+     "keys": [
+      "HRS|Product page visitors"
+     ],
+     "fixed": false,
+     "pcode": "HRS",
+     "exclude": "Anyone who has bought HRS",
+     "time": "20:30",
+     "timeWhy": "Too few HRS campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 100
+    }
+   ],
+   "why": "HRS campaigns since October cost ₹1,173 and brought no orders. The HRS flows keep running."
+  },
+  {
+   "id": "C074",
+   "date": "2027-01-29",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C074-Discount",
+     "rid": "C074-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2027-01-22",
+     "to": "2027-01-28",
+     "days": 7,
+     "segment": "Beauty - Website 7D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 3500
+    }
+   ],
+   "why": "Beauty campaigns since October cost ₹8,429 and brought ₹678 (2 orders). The product flows keep running."
   }
  ],
  "rules": {

@@ -1,9 +1,9 @@
 date,time,hour,weekday,campaign,product,category,audience,template,sent,delivered,read,clicked,orders,sales,cost
-2026-12-21,19:30,19,Mon,FHR - ProductPage - 21 Dec 26 - Christmas,FHR,Electronics,ProductPage,uy_fhr_christmas_50off_dec,933,726,380,37,0,0,697
+2026-12-21,19:30,19,Mon,FHR - ProductPage - 21 Dec 26 - Christmas,FHR,Electronics,ProductPage,uy_fhr_christmas_50off_dec,933,730,384,38,0,0,701
 2026-12-18,21:30,21,Fri,7in1 - Checkout - 18 Dec 26 - Christmas,7-in-1,Electronics,Checkout,uy_7in1_christmas_carousel_dec,43,32,18,2,0,0,31
-2026-12-17,20:30,20,Thu,7in1 - ProductPage - 17 Dec 26 - Christmas,7-in-1,Electronics,ProductPage,uy_7in1_christmas_100off_dec,4523,3690,2123,234,6,7980,3542
-2026-12-17,18:30,18,Thu,7in1 - Cart - 17 Dec 26 - Christmas,7-in-1,Electronics,Cart,uy_7in1_christmas_carousel_dec,1523,1207,759,69,0,0,1159
-2026-12-11,20:30,20,Fri,Beauty - Website - 11 Dec 26,Beauty range,Beauty,Website,uy_beauty_singles_11dec,3555,2752,1581,31,0,0,2642
+2026-12-17,20:30,20,Thu,7in1 - ProductPage - 17 Dec 26 - Christmas,7-in-1,Electronics,ProductPage,uy_7in1_christmas_100off_dec,4523,3690,2126,234,6,7980,3542
+2026-12-17,18:30,18,Thu,7in1 - Cart - 17 Dec 26 - Christmas,7-in-1,Electronics,Cart,uy_7in1_christmas_carousel_dec,1523,1207,760,69,0,0,1159
+2026-12-11,20:30,20,Fri,Beauty - Website - 11 Dec 26,Beauty range,Beauty,Website,uy_beauty_singles_11dec,3555,2752,1582,31,0,0,2642
 2026-12-10,20:35,20,Thu,HRS - ProductPage - 10 Dec 26,HRS,Beauty,ProductPage,hrs_50off_atc,137,117,65,2,0,0,112
 2026-12-10,18:30,18,Thu,HRS - Cart - 10 Dec 26,HRS,Beauty,Cart,uy_hrs_carouse_12oct,73,58,35,8,0,0,56
 2026-12-09,20:35,20,Wed,FHR - ProductPage - 09 Dec 26,FHR,Electronics,ProductPage,uy_fhr_50off_atc_18nov,235,186,114,9,0,0,179

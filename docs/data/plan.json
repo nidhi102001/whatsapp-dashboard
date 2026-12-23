@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "campaigns": [
   {
    "id": "C001",
@@ -1037,13 +1037,13 @@
    ],
    "audiences": [
     {
-     "send": "C040-Discount",
+     "send": "C040-Cart",
      "rid": "C040-1",
      "product": "All products",
      "stage": "Added to cart",
      "code": "ATC",
      "kind": "Discount",
-     "offer": "New Year + Pay Day: discount on all products",
+     "offer": "New Year + Pay Day: ₹50 off on ₹1,599+, ₹100 off on ₹1,999+",
      "frm": "2026-12-17",
      "to": "2026-12-31",
      "days": 15,
@@ -1060,18 +1060,20 @@
      ],
      "fixed": true,
      "pcode": "ALL",
-     "exclude": "Anyone who has bought from us",
+     "exclude": "Anyone who has bought from us, and the segment \"All - Checkout 15D\" (they get the checkout message an hour earlier)",
      "time": "22:30",
-     "timeWhy": "Best time for All products: 20 orders from 3 campaigns sent between 10 and 11 PM"
+     "timeWhy": "Best time for All products: 20 orders from 3 campaigns sent between 10 and 11 PM",
+     "template": "uy_all_newyear_payday_cart_jan",
+     "change": "Now its own campaign with its own message. Image: all-newyear-12.png."
     },
     {
-     "send": "C040-Discount",
+     "send": "C040-Checkout",
      "rid": "C040-2",
      "product": "All products",
      "stage": "Checkout drop-offs",
      "code": "CHK",
      "kind": "Discount",
-     "offer": "New Year + Pay Day: discount on all products",
+     "offer": "New Year + Pay Day: ₹50 off on ₹1,599+, ₹100 off on ₹1,999+",
      "frm": "2026-12-17",
      "to": "2026-12-31",
      "days": 15,
@@ -1083,7 +1085,9 @@
      "pcode": "ALL",
      "exclude": "Anyone who has bought from us",
      "time": "21:30",
-     "timeWhy": "Best time for All products checkout drop-offs: 11 orders from 3 campaigns sent between 9 and 10 PM"
+     "timeWhy": "Best time for All products checkout drop-offs: 11 orders from 3 campaigns sent between 9 and 10 PM",
+     "template": "uy_all_newyear_payday_checkout_jan",
+     "change": "Now its own campaign with its own message. Image: all-newyear-13.jpg."
     }
    ]
   },
@@ -1091,20 +1095,19 @@
    "id": "C041",
    "date": "2027-01-02",
    "occasion": "New Year",
-   "label": "New Year electronics",
+   "label": "New Year Callus Remover",
    "products": [
-    "Callus",
-    "Electronics"
+    "Callus"
    ],
    "audiences": [
     {
-     "send": "C041-Discount",
+     "send": "C041-Callus",
      "rid": "C041-1",
      "product": "Callus",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "New Year: discount on Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "offer": "New Year: Callus Remover at ₹849, 43% off",
      "frm": "2026-12-19",
      "to": "2027-01-01",
      "days": 14,
@@ -1117,16 +1120,29 @@
      "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
      "time": "17:30",
      "timeWhy": "Too few Callus remover campaigns yet, so this uses Electronics. Best time for Electronics: 3 orders from 3 campaigns sent between 5 and 6 PM",
-     "est": 80
-    },
+     "est": 80,
+     "template": "uy_callus_newyear_jan",
+     "change": "Now its own campaign with its own message. Image: callus-newyear.png. Check the price is still ₹849 before sending."
+    }
+   ]
+  },
+  {
+   "id": "D003",
+   "date": "2027-01-02",
+   "occasion": "New Year",
+   "label": "New Year electronics",
+   "products": [
+    "Electronics"
+   ],
+   "audiences": [
     {
-     "send": "C041-Discount",
+     "send": "D003-Discount",
      "rid": "C041-2",
      "product": "Electronics",
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "New Year: discount on Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "offer": "New Year: up to 35% off trimmers",
      "frm": "2026-12-18",
      "to": "2027-01-01",
      "days": 15,
@@ -1136,10 +1152,12 @@
      ],
      "fixed": false,
      "pcode": "ELECTRONICS",
-     "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush",
+     "exclude": "Anyone who has bought any of: Callus Remover, Dual Head Trimmer, Fuzz Off, Electric Bath Brush, and the Callus - ProductPage segment used that day (they get the Callus message at 5:30 PM)",
      "time": "20:30",
      "timeWhy": "Best time for Electronics range: 16 orders from 3 campaigns sent between 8 and 9 PM",
-     "est": 400
+     "est": 400,
+     "template": "uy_electronics_newyear_jan",
+     "change": "Now its own campaign with its own message. Image: electronics-new-year-sale.png. Check the four prices before sending."
     }
    ]
   },
@@ -1159,7 +1177,7 @@
      "stage": "Product page visitors",
      "code": "PP",
      "kind": "Discount",
-     "offer": "Pay Day: discount on all products",
+     "offer": "Pay Day: ₹50 off on ₹1,599+, ₹100 off on ₹1,999+",
      "frm": "2026-12-19",
      "to": "2027-01-02",
      "days": 15,
@@ -1178,40 +1196,9 @@
      "pcode": "ALL",
      "exclude": "Anyone who has bought from us",
      "time": "22:30",
-     "timeWhy": "Best time for All products: 20 orders from 3 campaigns sent between 10 and 11 PM"
-    }
-   ]
-  },
-  {
-   "id": "C043",
-   "date": "2027-01-06",
-   "occasion": "",
-   "label": "",
-   "products": [
-    "Beauty"
-   ],
-   "audiences": [
-    {
-     "send": "C043-Discount",
-     "rid": "C043-1",
-     "product": "Beauty",
-     "stage": "Website visitors who didn't buy",
-     "code": "SITE",
-     "kind": "Discount",
-     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
-     "frm": "2026-12-22",
-     "to": "2027-01-05",
-     "days": 15,
-     "segment": "Beauty - Website 15D",
-     "keys": [
-      "ALL|Website visitors who didn't buy"
-     ],
-     "fixed": false,
-     "pcode": "BEAUTY",
-     "exclude": "Anyone who has bought from us",
-     "time": "20:30",
-     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
-     "est": 7500
+     "timeWhy": "Best time for All products: 20 orders from 3 campaigns sent between 10 and 11 PM",
+     "template": "uy_all_newyear_payday_product_jan",
+     "change": "New message. Image: all-newyear-13.jpg."
     }
    ]
   },
@@ -3835,6 +3822,40 @@
     }
    ],
    "why": "Strips campaigns to product page visitors brought back only ₹0.31 for every ₹1 since October. The Strips flows stay on."
+  },
+  {
+   "id": "C043",
+   "date": "2027-01-06",
+   "occasion": "",
+   "label": "",
+   "products": [
+    "Beauty"
+   ],
+   "audiences": [
+    {
+     "send": "C043-Discount",
+     "rid": "C043-1",
+     "product": "Beauty",
+     "stage": "Website visitors who didn't buy",
+     "code": "SITE",
+     "kind": "Discount",
+     "offer": "Beauty discount (BFW, Strips, HRS, BBW, pimple patches, nose strips, sunscreen, body lotions, moisturisers, serum)",
+     "frm": "2026-12-22",
+     "to": "2027-01-05",
+     "days": 15,
+     "segment": "Beauty - Website 15D",
+     "keys": [
+      "ALL|Website visitors who didn't buy"
+     ],
+     "fixed": false,
+     "pcode": "BEAUTY",
+     "exclude": "Anyone who has bought from us",
+     "time": "20:30",
+     "timeWhy": "Too few Beauty range campaigns yet, so this uses Beauty. Best time for Beauty: 3 orders from 16 campaigns sent between 8 and 9 PM",
+     "est": 7500
+    }
+   ],
+   "why": "The last Beauty send to website visitors (11 Dec) reached 3,555 people, cost ₹2,642 and brought no orders. The flows already message people who look at beauty products."
   }
  ],
  "rules": {

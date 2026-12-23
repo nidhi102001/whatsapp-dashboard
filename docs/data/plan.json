@@ -901,7 +901,7 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
-     "template": "uy_7in1_newyear_carousel_dec",
+     "template": "uy_7in1_newyear_carousel_dec_v2",
      "change": "New: replaces the eight-audience Christmas electronics send.",
      "time": "18:30",
      "timeWhy": "Best time for 7-in-1 cart visitors: 5 orders from 3 campaigns sent between 6 and 7 PM",
@@ -925,7 +925,7 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
-     "template": "uy_7in1_newyear_100off_dec",
+     "template": "uy_7in1_newyear_100off_dec_v2",
      "change": "New: replaces the eight-audience Christmas electronics send.",
      "time": "20:30",
      "timeWhy": "Best time for 7-in-1 product page visitors: 35 orders from 10 campaigns sent between 8 and 9 PM",
@@ -995,7 +995,7 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
-     "template": "uy_7in1_newyear_carousel_dec",
+     "template": "uy_7in1_newyear_carousel_dec_v2",
      "change": "Moved from 30 Dec to Thursday, a strong day for 7-in-1.",
      "time": "18:30",
      "timeWhy": "Best time for 7-in-1 cart visitors: 5 orders from 3 campaigns sent between 6 and 7 PM",
@@ -1019,7 +1019,7 @@
      "fixed": false,
      "pcode": "7IN1",
      "exclude": "Anyone who has bought 7-in-1",
-     "template": "uy_7in1_newyear_100off_dec",
+     "template": "uy_7in1_newyear_100off_dec_v2",
      "change": "Moved from 30 Dec to Thursday, a strong day for 7-in-1. Added: 7-in-1 is your best seller.",
      "time": "20:30",
      "timeWhy": "Best time for 7-in-1 product page visitors: 35 orders from 10 campaigns sent between 8 and 9 PM",
@@ -3847,11 +3847,11 @@
   },
   "7in1 - Cart": {
    "Christmas": "uy_7in1_christmas_cart_dec_v2",
-   "New Year": "uy_7in1_newyear_cart_dec"
+   "New Year": "uy_7in1_newyear_cart_dec_v2"
   },
   "7in1 - Checkout": {
    "Christmas": "uy_7in1_christmas_checkout_dec_v2",
-   "New Year": "uy_7in1_newyear_checkout_dec"
+   "New Year": "uy_7in1_newyear_checkout_dec_v2"
   },
   "FHR - Product Page": {
    "Christmas": "uy_fhr_christmas_pageview_dec",
@@ -3902,7 +3902,8 @@
    "New Year": "uy_hrs_newyear_checkout_dec"
   },
   "All - Homepage": {
-   "Christmas": "uy_all_christmas_homepage_dec"
+   "Christmas": "uy_all_homepage_bestsellers_dec",
+   "New Year": "uy_all_homepage_bestsellers_dec"
   },
   "All - Cart": {
    "Christmas": "uy_all_christmas_cart_dec"

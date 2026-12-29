@@ -1,12 +1,12 @@
 date,time,hour,weekday,campaign,product,category,audience,template,sent,delivered,read,clicked,orders,sales,cost
-2026-12-28,19:30,19,Mon,FHR - ProductPage - 28 Dec 26 - New Year,FHR,Electronics,ProductPage,uy_fhr_newyear_50off_dec,603,446,247,18,0,0,428
-2026-12-24,20:30,20,Thu,7in1 - ProductPage - 24 Dec 26 - Christmas,7-in-1,Electronics,ProductPage,uy_7in1_christmas_100off_dec_v2,2323,1820,1086,113,2,2558,1747
+2026-12-28,19:30,19,Mon,FHR - ProductPage - 28 Dec 26 - New Year,FHR,Electronics,ProductPage,uy_fhr_newyear_50off_dec,603,479,260,19,0,0,460
+2026-12-24,20:30,20,Thu,7in1 - ProductPage - 24 Dec 26 - Christmas,7-in-1,Electronics,ProductPage,uy_7in1_christmas_100off_dec_v2,2323,1820,1090,113,2,2558,1747
 2026-12-24,18:30,18,Thu,7in1 - Cart - 24 Dec 26 - Christmas,7-in-1,Electronics,Cart,uy_7in1_christmas_carousel_dec_v2,842,654,389,74,3,4027,628
-2026-12-21,19:30,19,Mon,FHR - ProductPage - 21 Dec 26 - Christmas,FHR,Electronics,ProductPage,uy_fhr_christmas_50off_dec,933,745,430,46,0,0,715
+2026-12-21,19:30,19,Mon,FHR - ProductPage - 21 Dec 26 - Christmas,FHR,Electronics,ProductPage,uy_fhr_christmas_50off_dec,933,745,431,46,0,0,715
 2026-12-18,21:30,21,Fri,7in1 - Checkout - 18 Dec 26 - Christmas,7-in-1,Electronics,Checkout,uy_7in1_christmas_carousel_dec,43,32,18,2,0,0,31
-2026-12-17,20:30,20,Thu,7in1 - ProductPage - 17 Dec 26 - Christmas,7-in-1,Electronics,ProductPage,uy_7in1_christmas_100off_dec,4523,3691,2183,240,6,7980,3543
+2026-12-17,20:30,20,Thu,7in1 - ProductPage - 17 Dec 26 - Christmas,7-in-1,Electronics,ProductPage,uy_7in1_christmas_100off_dec,4523,3691,2186,241,6,7980,3543
 2026-12-17,18:30,18,Thu,7in1 - Cart - 17 Dec 26 - Christmas,7-in-1,Electronics,Cart,uy_7in1_christmas_carousel_dec,1523,1207,772,69,0,0,1159
-2026-12-11,20:30,20,Fri,Beauty - Website - 11 Dec 26,Beauty range,Beauty,Website,uy_beauty_singles_11dec,3555,2752,1607,32,0,0,2642
+2026-12-11,20:30,20,Fri,Beauty - Website - 11 Dec 26,Beauty range,Beauty,Website,uy_beauty_singles_11dec,3555,2752,1608,32,0,0,2642
 2026-12-10,20:35,20,Thu,HRS - ProductPage - 10 Dec 26,HRS,Beauty,ProductPage,hrs_50off_atc,137,117,66,2,0,0,112
 2026-12-10,18:30,18,Thu,HRS - Cart - 10 Dec 26,HRS,Beauty,Cart,uy_hrs_carouse_12oct,73,58,35,8,0,0,56
 2026-12-09,20:35,20,Wed,FHR - ProductPage - 09 Dec 26,FHR,Electronics,ProductPage,uy_fhr_50off_atc_18nov,235,186,116,9,0,0,179
@@ -15,16 +15,16 @@ date,time,hour,weekday,campaign,product,category,audience,template,sent,delivere
 2026-12-08,20:30,20,Tue,BFW - ProductPage - 08 Dec 26,BFW,Beauty,ProductPage,bfw_50off,163,117,58,1,0,0,112
 2026-12-08,20:30,20,Tue,7in1 - ProductPage - 08 Dec 26,7-in-1,Electronics,ProductPage,7_in_1_100off_16nov,1184,863,521,37,5,6616,828
 2026-12-08,18:30,18,Tue,BFW - Cart - 08 Dec 26,BFW,Beauty,Cart,uy_bfw_carouse_4nov,123,100,59,1,0,0,96
-2026-12-07,20:00,20,Mon,All - Buyers 60-180D - 07 Dec 26 - Pay Day,All products,Sitewide,Buyers 60-180D,uy_payday_winback_7dec,8829,6189,3328,85,1,538,5941
+2026-12-07,20:00,20,Mon,All - Buyers 60-180D - 07 Dec 26 - Pay Day,All products,Sitewide,Buyers 60-180D,uy_payday_winback_7dec,8829,6189,3329,85,1,538,5941
 2026-12-07,19:20,19,Mon,All - Website - 07 Dec 26 - Pay Day,All products,Sitewide,Website,uy_payday_29oct,1162,915,565,44,1,1379,878
 2026-12-06,18:05,18,Sun,FHR - ProductPage - 06 Dec 26,FHR,Electronics,ProductPage,uy_fhr_50off_atc_18nov,119,93,58,5,0,0,89
 2026-12-06,16:15,16,Sun,FHR - Cart - 06 Dec 26,FHR,Electronics,Cart,uy_fhr_carousel_18nov,145,104,66,4,0,0,100
 2026-12-05,18:25,18,Sat,7in1 - ProductPage - 05 Dec 26,7-in-1,Electronics,ProductPage,7_in_1_100off_16nov,562,417,251,17,0,0,400
 2026-12-05,16:30,16,Sat,7in1 - Cart - 05 Dec 26,7-in-1,Electronics,Cart,uy_7in1_carousel_100rsoff_11nov,624,508,313,55,3,3920,488
-2026-12-03,22:38,22,Thu,All - ProductPage - 04 Dec 26 - Pay Day,All products,Sitewide,ProductPage,uy_payday_29oct,10159,8156,4615,329,9,11967,7830
-2026-12-01,21:30,21,Tue,All - Cart+Checkout - 01 Dec 26 - Pay Day,All products,Sitewide,Cart+Checkout,uy_payday_29oct,4398,3313,2003,226,5,4742,3214
+2026-12-03,22:38,22,Thu,All - ProductPage - 04 Dec 26 - Pay Day,All products,Sitewide,ProductPage,uy_payday_29oct,10159,8156,4618,329,9,11967,7830
+2026-12-01,21:30,21,Tue,All - Cart+Checkout - 01 Dec 26 - Pay Day,All products,Sitewide,Cart+Checkout,uy_payday_29oct,4398,3313,2005,226,5,4742,3214
 2026-11-30,19:30,19,Mon,UY || BBW || 30 Nov || 15D PP,BBW,Beauty,15D PP,uy_bbw_carousel,295,214,142,12,1,539,205
-2026-11-29,20:30,20,Sun,UY || FHR || 29 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_blackfriday_atc_23nov,787,562,386,57,1,859,540
+2026-11-29,20:30,20,Sun,UY || FHR || 29 Nov || Product Page 5D,FHR,Electronics,Product Page 5D,uy_fhr_blackfriday_atc_23nov,787,562,387,57,1,859,540
 2026-11-29,18:30,18,Sun,UY || FHR || 29 Nov || ATC 10D,FHR,Electronics,ATC 10D,uy_fhr_carousel_18nov,282,198,130,9,1,829,190
 2026-11-27,20:30,20,Fri,UY || Strips || 27 Nov || PP 10D,Wax strips,Beauty,PP 10D,strips_50off_blackfriday_27thnov,503,284,174,9,1,379,273
 2026-11-27,15:15,15,Fri,UY || Black Friday || 27 Nov || CA Oct,All products,Sitewide,CA Oct,uy_blackfriday_carousel,1983,1436,818,37,0,0,1379

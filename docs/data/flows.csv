@@ -7,12 +7,12 @@ f05,All - Cart,All products,Sitewide,Cart,live,uy_all_newyear_cart_dec
 f06,All - Cart Headless,All products,Sitewide,Cart,disabled,checkout_allproduct_9dec
 f07,All - Checkout,All products,Sitewide,Checkout,disabled,uy_all_christmas_checkout_dec
 f08,All - Checkout Headless,All products,Sitewide,Checkout,live,uy_all_newyear_checkout_upi_dec
-f09,All - Homepage,All products,Sitewide,Homepage,live,uy_all_homepage_bestsellers_dec
-f10,All - Product Page,All products,Sitewide,Product page,live,uy_all_newyear_product_dec
-f11,All - Product Page 2,All products,Sitewide,Product page,disabled,uy_all_christmas_collection_dec
+f09,All - Collection Page,All products,Sitewide,Other,live,uy_all_newyear_collection_dec
+f10,All - Homepage,All products,Sitewide,Homepage,live,uy_all_yearend_homepage_35off_dec
+f11,All - Product Page,All products,Sitewide,Product page,live,uy_all_newyear_product_dec
 f12,BFW - Cart,BFW,Beauty,Cart,live,uy_bfw_newyear_cart_dec_v2
 f13,BFW - Checkout,BFW,Beauty,Checkout,live,uy_bfw_newyear_checkout_dec_v2
-f14,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_single_pageview_dec
+f14,BFW - Product Page,BFW,Beauty,Product page,live,uy_bfw_newyear_pageview_dec_v2
 f15,BYOB_999_Flow,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes_6oct
 f16,Checkout All Products_Headless,All products,Sitewide,Checkout,deleted,
 f17,DualHead - Cart,DualHead,Electronics,Cart,live,dual_head_30off_seasonplans_dec

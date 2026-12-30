@@ -36,14 +36,17 @@ f34,GelVitC - Product Page,Gel moisturiser,Beauty,Product page,disabled,gelvitc_
 f35,HRS - Cart,HRS,Beauty,Cart,live,uy_hrs_newyear_cart_dec
 f36,HRS - Checkout,HRS,Beauty,Checkout,live,uy_hrs_newyear_checkout_dec
 f37,HRS - Product Page,HRS,Beauty,Product page,live,uy_hrs_newyear_pageview_dec
-f38,Strips - Cart,Wax strips,Beauty,Cart,live,uy_lfs_newyear_cart_dec
-f39,Strips - Checkout,Wax strips,Beauty,Checkout,live,uy_lfs_newyear_checkout_dec
-f40,Strips - Product Page,Wax strips,Beauty,Product page,live,uy_lfs_newyear_pageview_dec
-f41,Utility - Order Cancelled,Order updates,Order updates,Order updates,live,order_cancelled_13_3_26
-f42,Utility - Order Confirmed,Order updates,Order updates,Order updates,live,order_confirm_final_12march
-f43,Utility - Order Delivered,Order updates,Order updates,Order updates,live,order_deliverd_11_march
-f44,Utility - Order Fulfilled,Order updates,Order updates,Order updates,live,order_fulfilled_12march
-f45,Utility - Order Shipped,Order updates,Order updates,Order updates,live,order_shipped_nostop
-f46,Utility - Out for Delivery,Order updates,Order updates,Order updates,live,out_for_delivery_19th_aug_26
-f47,Utility - Ready to Pickup,Order updates,Order updates,Order updates,live,ready_to_pickup_20_aug_26
-f48,UY Offer999,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes
+f38,Lip Balm - Cart,All products,Sitewide,Cart,draft,uy_lipbalm_cart_50off_dec
+f39,Lip Balm - Checkout,All products,Sitewide,Checkout,draft,uy_lipbalm_checkout_50off_dec
+f40,Lip Balm - Product Page,All products,Sitewide,Product page,draft,uy_lipbalm_pageview_dec
+f41,Strips - Cart,Wax strips,Beauty,Cart,live,uy_lfs_newyear_cart_dec
+f42,Strips - Checkout,Wax strips,Beauty,Checkout,live,uy_lfs_newyear_checkout_dec
+f43,Strips - Product Page,Wax strips,Beauty,Product page,live,uy_lfs_newyear_pageview_dec
+f44,Utility - Order Cancelled,Order updates,Order updates,Order updates,live,order_cancelled_13_3_26
+f45,Utility - Order Confirmed,Order updates,Order updates,Order updates,live,order_confirm_final_12march
+f46,Utility - Order Delivered,Order updates,Order updates,Order updates,live,order_deliverd_11_march
+f47,Utility - Order Fulfilled,Order updates,Order updates,Order updates,live,order_fulfilled_12march
+f48,Utility - Order Shipped,Order updates,Order updates,Order updates,live,order_shipped_nostop
+f49,Utility - Out for Delivery,Order updates,Order updates,Order updates,live,out_for_delivery_19th_aug_26
+f50,Utility - Ready to Pickup,Order updates,Order updates,Order updates,live,ready_to_pickup_20_aug_26
+f51,UY Offer999,All products,Sitewide,Other,disabled,uy_atc_999offer_wetwipes
